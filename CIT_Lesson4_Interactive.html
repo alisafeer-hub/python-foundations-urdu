@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CIT Lesson 4 — Loops & Repetition (Interactive Slides)</title>
+<title>Lesson 4 — Loops &amp; Repetition (Interactive Slides)</title>
 <style>
   :root {
     --bg: #0b161b;
@@ -251,166 +251,365 @@
   .ov-card.current { border-color: var(--orange); background: var(--orange-soft); }
   .ov-num { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
   .ov-title { font-size: 13.5px; font-weight: 600; margin-top: 4px; }
-
-  .lab-box { background: var(--bg-input); border: 1px solid var(--border-bright); border-radius: 10px; padding: 16px 18px; margin-top: 12px; }
-  .lab-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .lab-input { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 7px 11px; border-radius: 6px; font-family: var(--mono); font-size: 13px; width: 90px; }
-  .lab-btn { background: var(--cyan-soft); border: 1px solid var(--cyan); color: var(--cyan); padding: 7px 14px; border-radius: 6px; font-family: var(--mono); font-size: 12.5px; cursor: pointer; font-weight: 600; }
-  .lab-btn:hover { background: var(--cyan); color: #071418; }
-  .lab-out { font-family: var(--mono); font-size: 13px; color: var(--green); margin-top: 10px; background: rgba(82,209,143,0.08); padding: 10px 12px; border-radius: 6px; border: 1px solid rgba(82,209,143,0.22); white-space: pre-wrap; }
-  .bug-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; cursor: pointer; transition: border-color 0.15s; }
-  .bug-card:hover { border-color: var(--orange); }
-  .bug-card .fix { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--green); font-size: 13px; }
-  .bug-card.open .fix { display: block; }
-  .check-list { display: grid; gap: 8px; margin-top: 10px; }
-  .check-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .check-item.done { border-color: rgba(82,209,143,0.45); background: rgba(82,209,143,0.08); }
-  .check-box { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--border-bright); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--green); flex-shrink: 0; }
-  .footer-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-top: 1px solid var(--border); background: var(--bg-elev); gap: 12px; }
-  .nav-btn { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 8px 16px; border-radius: 7px; font-family: var(--mono); font-size: 12px; cursor: pointer; }
-  .nav-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
-  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .overview { position: fixed; inset: 0; background: rgba(7,15,19,0.92); z-index: 500; padding: 30px; overflow-y: auto; display: none; }
-  .overview.open { display: block; }
-  .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-width: 1100px; margin: 18px auto 0; }
-  .ov-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; text-align: left; color: var(--text); }
-  .ov-card:hover, .ov-card.active { border-color: var(--cyan); background: var(--cyan-soft); }
 </style>
 </head>
 <body>
 <div class="app">
+
   <header class="topbar">
     <div class="brand">
       <span class="brand-bars"><span></span><span></span><span></span></span>
-      <span>CIT PYTHON · LESSON 4</span>
+      <span>PYTHON FOUNDATIONS · LESSON 4</span>
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html" title="Back to Course Hub">← Hub</a>
       <a class="icon-btn" href="CIT_Lesson4_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 4 Urdu Visual Explainer">▶ Video (Urdu)</a>
       <button class="icon-btn" id="overviewBtn" title="Slide Overview (G)">G · Grid</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
-      <span class="counter" id="slideCounter">01 / 10</span>
+      <span class="counter" id="slideCounter">01 / 13</span>
     </div>
   </header>
 
   <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
 
   <main class="stage">
-<section class="slide active" data-title="Welcome & Roadmap">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active" data-title="Welcome &amp; Roadmap">
       <div class="hero">
         <span class="hero-badge">LESSON 4 · LOOPS &amp; REPETITION</span>
-        <h1>Loops &amp; <span class="accent">Repetition</span><br>Stop Copying &amp; Pasting Code</h1>
-        <p class="lead">Use <code>for</code>, <code>range()</code>, <code>while</code>, <code>break</code>, and <code>continue</code> to automate repetitive tasks cleanly.</p>
-      </div>
-    </section>
-<section class="slide" data-title="Why Loops?">
-      <div class="kicker">CONCEPT 01</div><h2>Why Do We Need Loops?</h2>
-      <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
-        <div class="card"><strong style="color:var(--red);">✗ Without Loops</strong><pre class="code">print("Salam!")
-print("Salam!")
-print("Salam!")
-# ...500 lines!</pre></div>
-        <div class="card"><strong style="color:var(--green);">✓ With a Loop</strong><pre class="code">for i in range(500):
-    print("Salam!")</pre></div>
-      </div>
-    </section>
-<section class="slide" data-title="for & range()">
-      <div class="kicker">CONCEPT 02</div><h2><code>for</code> Loops &amp; <code>range()</code></h2>
-      <p style="color:var(--text-muted);">Remember: the <strong>stop</strong> number in <code>range(start, stop, step)</code> is always excluded.</p>
-      <div class="lab-box">
-        <div class="lab-row">
-          <label>start <input class="lab-input" id="rStart" type="number" value="0"></label>
-          <label>stop <input class="lab-input" id="rStop" type="number" value="5"></label>
-          <label>step <input class="lab-input" id="rStep" type="number" value="1"></label>
-          <button class="lab-btn" onclick="runRange()">Run range()</button>
+        <h1>Loops &amp; <span class="accent">for / while</span><br>Teaching Code to Repeat</h1>
+        <p>In Lesson 3, Python learned to make decisions. Today it learns how to repeat actions accurately hundreds or millions of times—without copying and pasting a single line.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goSlide(1)">Start Lesson →</button>
+          <button class="btn btn-orange" onclick="goSlide(11)">Jump to Guessing Game</button>
+          <button class="btn" onclick="toggleOverview()">View All 13 Slides</button>
         </div>
-        <div class="lab-out" id="rOut">[0, 1, 2, 3, 4]</div>
       </div>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="card cyan-top"><h3>1. <code>for</code> Loops</h3><p><code>range(start, stop, step)</code> and looping over lists &amp; strings.</p></div>
+        <div class="card orange-top"><h3>2. Patterns</h3><p>Accumulator running totals, counters, and <code>while</code> loops.</p></div>
+        <div class="card cyan-top"><h3>3. Control</h3><p><code>break</code> vs <code>continue</code>, infinite loop traps &amp; trace tables.</p></div>
+        <div class="card green-top"><h3>4. Live Project</h3><p>Interactive Number Guessing Game &amp; Loop Checklist.</p></div>
+      </div>
+      <div class="takeaway"><strong>Warm-Up Thought:</strong> Imagine sending a greeting message to 500 students. Would you write 500 <code>print()</code> lines by hand—or write 2 lines using a loop?</div>
     </section>
-<section class="slide" data-title="Running Totals">
-      <div class="kicker">PATTERN 01</div><h2>Accumulator Pattern (Running Totals)</h2>
-      <pre class="code">total = 0  # Initialize OUTSIDE the loop
-for marks in [70, 85, 90]:
+
+    <!-- SLIDE 2: WHY LOOPS -->
+    <section class="slide" data-title="Why Loops? (No Copy-Paste)">
+      <div>
+        <div class="eyebrow">02 · THE BIG IDEA</div>
+        <h1 class="slide-title">Why Do We Need Loops?</h1>
+        <p class="slide-sub">Loops automate repetitive work cleanly, prevent human mistakes, and let you scale from 5 items to 5 million effortlessly.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card red-top">
+          <span class="badge red">WITHOUT LOOPS ✗</span>
+          <div class="code-pre">print(<span class="str">"Salam, Student 1!"</span>)
+print(<span class="str">"Salam, Student 2!"</span>)
+print(<span class="str">"Salam, Student 3!"</span>)
+print(<span class="str">"Salam, Student 4!"</span>)
+<span class="cm"># ... imagine writing 500 lines!</span></div>
+          <p class="muted" style="margin-top:8px;">Hard to read, slow to edit, and full of copy-paste typos.</p>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">WITH A LOOP ✓</span>
+          <div class="code-pre"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">501</span>):
+    print(<span class="str">f"Salam, Student {i}!"</span>)</div>
+          <p class="muted" style="margin-top:8px;">Change <code>501</code> to <code>10001</code> and it handles ten thousand students in milliseconds.</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Golden Rule:</strong> Every loop body uses <strong>4 spaces (1 Tab)</strong> indentation—just like <code>if</code> statements from Lesson 3.</div>
+    </section>
+
+    <!-- SLIDE 3: FOR & RANGE -->
+    <section class="slide" data-title="for Loops &amp; range()">
+      <div>
+        <div class="eyebrow">03 · COUNTED REPETITION</div>
+        <h1 class="slide-title"><code>for</code> Loops &amp; Live <code>range()</code> Lab</h1>
+        <p class="slide-sub">Remember the #1 rule of <code>range(start, stop, step)</code>: the <strong>stop number is always excluded</strong>.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">SYNTAX</span>
+          <div class="code-pre"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">5</span>):
+    print(i)  <span class="cm"># 0, 1, 2, 3, 4</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">6</span>):
+    print(i)  <span class="cm"># 1, 2, 3, 4, 5</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">2</span>, <span class="num">11</span>, <span class="num">2</span>):
+    print(i)  <span class="cm"># 2, 4, 6, 8, 10</span></div>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">INTERACTIVE LAB</span>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin:10px 0;">
+            <label style="font-family:var(--mono); font-size:12px;">start<br><input id="rStart" type="number" value="0" style="width:74px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+            <label style="font-family:var(--mono); font-size:12px;">stop<br><input id="rStop" type="number" value="5" style="width:74px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+            <label style="font-family:var(--mono); font-size:12px;">step<br><input id="rStep" type="number" value="1" style="width:74px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+          </div>
+          <button class="btn btn-primary" onclick="updateRange()">Run range()</button>
+          <div class="code-pre" id="rangeOut" style="margin-top:12px;">[0, 1, 2, 3, 4]  (5 numbers)</div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Quick Tip:</strong> Need numbers <code>1</code> through <code>10</code>? Write <code>range(1, 11)</code>—not <code>range(1, 10)</code>.</div>
+    </section>
+
+    <!-- SLIDE 4: LOOPING OVER TEXT & LISTS -->
+    <section class="slide" data-title="Looping Strings &amp; Lists">
+      <div>
+        <div class="eyebrow">04 · ITERATION</div>
+        <h1 class="slide-title">Looping Over Strings &amp; Lists</h1>
+        <p class="slide-sub">You don't always need <code>range()</code>—Python lets you loop directly over every item or character.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">OVER A LIST</span>
+          <div class="code-pre">cities = [<span class="str">"Karachi"</span>, <span class="str">"Lahore"</span>, <span class="str">"Quetta"</span>]
+<span class="kw">for</span> city <span class="kw">in</span> cities:
+    print(<span class="str">"Visit"</span>, city)</div>
+          <p class="muted" style="margin-top:8px;">Output: <code>Visit Karachi</code>, <code>Visit Lahore</code>, <code>Visit Quetta</code>.</p>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">OVER A STRING</span>
+          <div class="code-pre"><span class="kw">for</span> ch <span class="kw">in</span> <span class="str">"CODE"</span>:
+    print(ch)
+<span class="cm"># Prints: C, O, D, E (one per line)</span></div>
+          <p class="muted" style="margin-top:8px;">Great for counting vowels, checking passwords, or formatting text.</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Naming Tip:</strong> Pick clear singular names—<code>for city in cities:</code> reads like plain English!</div>
+    </section>
+
+    <!-- SLIDE 5: RUNNING TOTALS -->
+    <section class="slide" data-title="Running Totals (Accumulator)">
+      <div>
+        <div class="eyebrow">05 · ACCUMULATOR PATTERN</div>
+        <h1 class="slide-title">Running Totals &amp; Counters</h1>
+        <p class="slide-sub">To add up bills, marks, or votes, initialize your total <strong>OUTSIDE</strong> the loop and update it inside.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card green-top">
+          <span class="badge green">CORRECT ✓</span>
+          <div class="code-pre">total = <span class="num">0</span>  <span class="cm"># OUTSIDE the loop!</span>
+<span class="kw">for</span> marks <span class="kw">in</span> [<span class="num">70</span>, <span class="num">85</span>, <span class="num">90</span>]:
     total += marks
-print("Total:", total)  # 245</pre>
-      <p style="color:var(--text-muted); margin-top:10px;">If you put <code>total = 0</code> <em>inside</em> the loop, it resets every turn!</p>
+print(<span class="str">"Total:"</span>, total)  <span class="cm"># 245</span></div>
+        </div>
+        <div class="card red-top">
+          <span class="badge red">CLASSIC TRAP ✗</span>
+          <div class="code-pre"><span class="kw">for</span> marks <span class="kw">in</span> [<span class="num">70</span>, <span class="num">85</span>, <span class="num">90</span>]:
+    total = <span class="num">0</span>  <span class="cm"># Resets EVERY turn!</span>
+    total += marks
+print(<span class="str">"Total:"</span>, total)  <span class="cm"># 90 (wrong!)</span></div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Remember:</strong> <code>total += marks</code> is clean shorthand for <code>total = total + marks</code>.</div>
     </section>
-<section class="slide" data-title="while Loops">
-      <div class="kicker">CONCEPT 03</div><h2><code>while</code> Loops &amp; Infinite Loop Trap</h2>
-      <pre class="code">count = 1
-while count &lt;= 5:
-    print("Step", count)
-    count += 1  # Forget this = infinite loop!</pre>
-      <p style="color:var(--text-muted); margin-top:10px;">Use <code>for</code> when you know how many times to repeat; use <code>while</code> when repeating until a condition changes.</p>
+
+    <!-- SLIDE 6: WHILE LOOPS -->
+    <section class="slide" data-title="while Loops">
+      <div>
+        <div class="eyebrow">06 · CONDITION-BASED LOOPS</div>
+        <h1 class="slide-title"><code>while</code> Loops &amp; When to Use Them</h1>
+        <p class="slide-sub">Use <code>while</code> when you <strong>don't know</strong> in advance how many turns are needed—keep going while a condition stays <code>True</code>.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">COUNTDOWN EXAMPLE</span>
+          <div class="code-pre">count = <span class="num">3</span>
+<span class="kw">while</span> count &gt; <span class="num">0</span>:
+    print(count)
+    count -= <span class="num">1</span>  <span class="cm"># moves toward False!</span>
+print(<span class="str">"Go!"</span>)</div>
+        </div>
+        <div class="card red-top">
+          <span class="badge red">INFINITE LOOP TRAP ⚠</span>
+          <div class="code-pre">count = <span class="num">1</span>
+<span class="kw">while</span> count &lt;= <span class="num">5</span>:
+    print(<span class="str">"Stuck forever!"</span>)
+    <span class="cm"># Forgot count += 1!</span></div>
+          <p class="muted" style="margin-top:8px;">Stuck? Press <strong><code>Ctrl + C</code></strong> in the terminal to stop immediately.</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Cheat Sheet:</strong> Known count → <code>for</code> loop. Unknown count / waiting for user input → <code>while</code> loop.</div>
     </section>
-<section class="slide" data-title="break vs continue">
-      <div class="kicker">CONCEPT 04</div><h2><code>break</code> vs <code>continue</code></h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
-        <div class="card"><strong style="color:var(--red);">break</strong><p>Stops the entire loop immediately and exits.</p><pre class="code">if num == 5:
-    break  # Stop!</pre></div>
-        <div class="card"><strong style="color:var(--orange);">continue</strong><p>Skips only the current turn and jumps to the next iteration.</p><pre class="code">if num == 3:
-    continue  # Skip 3</pre></div>
+
+    <!-- SLIDE 7: BREAK VS CONTINUE -->
+    <section class="slide" data-title="break vs continue">
+      <div>
+        <div class="eyebrow">07 · LOOP CONTROL</div>
+        <h1 class="slide-title"><code>break</code> vs <code>continue</code></h1>
+        <p class="slide-sub">Two keywords that let you steer a loop from inside its body.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card red-top">
+          <span class="badge red">BREAK · EXIT NOW</span>
+          <div class="code-pre"><span class="kw">for</span> n <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="kw">if</span> n == <span class="num">4</span>:
+        <span class="kw">break</span>
+    print(n)
+<span class="cm"># Output: 1, 2, 3</span></div>
+          <p class="muted" style="margin-top:8px;">Stops the <strong>entire loop</strong> right away—great when you found what you searched for.</p>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">CONTINUE · SKIP ONE</span>
+          <div class="code-pre"><span class="kw">for</span> n <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="kw">if</span> n == <span class="num">4</span>:
+        <span class="kw">continue</span>
+    print(n)
+<span class="cm"># Output: 1, 2, 3, 5</span></div>
+          <p class="muted" style="margin-top:8px;">Skips <strong>only this turn</strong> and jumps straight to the next iteration.</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Real-Life Analogy:</strong> <code>break</code> = leave the stadium early. <code>continue</code> = skip one song and play the next.</div>
+    </section>
+
+    <!-- SLIDE 8: INTERACTIVE DRY-RUN TRACE TABLE -->
+    <section class="slide" data-title="Dry-Run Trace Table">
+      <div>
+        <div class="eyebrow">08 · DEBUGGING SUPERPOWER</div>
+        <h1 class="slide-title">Dry-Run Trace Table Stepper</h1>
+        <p class="slide-sub">Before running tricky loops, trace variable values line-by-line on paper to catch off-by-one bugs early.</p>
+      </div>
+      <div class="card cyan-top">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <code style="font-size:13px;">total = 0; for i in range(1, 5): total += i</code>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="traceNext()">Next Iteration →</button>
+            <button class="btn" onclick="traceReset()">Reset</button>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-family:var(--mono); font-size:13px;">
+          <thead><tr style="border-bottom:1px solid var(--border-bright); text-align:left; color:var(--cyan);">
+            <th style="padding:8px;">Turn</th><th style="padding:8px;">i</th><th style="padding:8px;">Calculation</th><th style="padding:8px;">total (after)</th>
+          </tr></thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+      </div>
+      <div class="takeaway"><strong>Pro Habit:</strong> Top programmers always dry-run one loop with 3 small values before trusting big inputs.</div>
+    </section>
+
+    <!-- SLIDE 9: QUICK QUIZ -->
+    <section class="slide" data-title="Quick Drill: Predict Output">
+      <div>
+        <div class="eyebrow">09 · CHECKPOINT</div>
+        <h1 class="slide-title">Quick Drill: What Prints?</h1>
+        <p class="slide-sub">Click an answer to check your understanding before moving to the mini-project.</p>
+      </div>
+      <div class="card orange-top" id="l4QuizBox"></div>
+      <div class="takeaway"><strong>Tip:</strong> Count carefully—does <code>range()</code> include the stop value? Does <code>continue</code> skip the <code>print()</code>?</div>
+    </section>
+
+    <!-- SLIDE 10: BUG SPOTTER -->
+    <section class="slide" data-title="4 Common Loop Bugs">
+      <div>
+        <div class="eyebrow">10 · COMMON MISTAKES</div>
+        <h1 class="slide-title">Spot &amp; Fix the 4 Loop Bugs</h1>
+        <p class="slide-sub">Click any buggy card to reveal the exact fix.</p>
+      </div>
+      <div class="grid-2-eq" id="l4Bugs"></div>
+      <div class="takeaway"><strong>Debug Rule:</strong> Read the <strong>last line</strong> of the red error first, then check colon <code>:</code>, indentation, and loop update.</div>
+    </section>
+
+    <!-- SLIDE 11: TIMES TABLE & NESTED LOOPS -->
+    <section class="slide" data-title="Bonus: Multiplication Table">
+      <div>
+        <div class="eyebrow">11 · PRACTICAL LAB</div>
+        <h1 class="slide-title">Live Multiplication Table Generator</h1>
+        <p class="slide-sub">A classic first loop program—3 lines of Python print any times table cleanly.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">PYTHON CODE</span>
+          <div class="code-pre">n = int(input(<span class="str">"Enter table number: "</span>))
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">11</span>):
+    print(<span class="str">f"{n} × {i} = {n * i}"</span>)</div>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">TRY IT LIVE</span>
+          <div style="display:flex; gap:8px; align-items:center; margin:8px 0;">
+            <input id="tblNum" type="number" value="7" min="1" max="20" style="width:78px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text); font-family:var(--mono);">
+            <button class="btn btn-primary" onclick="genTable()">Generate</button>
+          </div>
+          <div class="code-pre" id="tblOut" style="font-size:12.5px; line-height:1.5;"></div>
+        </div>
       </div>
     </section>
-<section class="slide" data-title="Dry-Run Trace Table">
-      <div class="kicker">SKILL 01</div><h2>Dry-Run Trace Table</h2>
-      <p style="color:var(--text-muted);">Step through <code>total += i</code> for <code>range(1, 5)</code>:</p>
-      <div class="lab-box">
-        <button class="lab-btn" onclick="stepTrace()">Next Step →</button>
-        <button class="lab-btn" style="margin-left:6px;" onclick="resetTrace()">Reset</button>
-        <div class="lab-out" id="traceOut">Click "Next Step" to trace i and total.</div>
+
+    <!-- SLIDE 12: LIVE GUESSING GAME -->
+    <section class="slide" data-title="Live Project: Guessing Game">
+      <div>
+        <div class="eyebrow">12 · MINI-PROJECT</div>
+        <h1 class="slide-title">Interactive Number Guessing Game</h1>
+        <p class="slide-sub">Combine <code>while</code>, <code>if/elif/else</code>, and a counter to build a complete game.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">PYTHON CODE</span>
+          <div class="code-pre"><span class="kw">import</span> random
+secret = random.randint(<span class="num">1</span>, <span class="num">20</span>)
+tries = <span class="num">0</span>
+<span class="kw">while</span> <span class="kw">True</span>:
+    guess = int(input(<span class="str">"Guess (1-20): "</span>))
+    tries += <span class="num">1</span>
+    <span class="kw">if</span> guess == secret:
+        print(<span class="str">f"Won in {tries} tries!"</span>)
+        <span class="kw">break</span>
+    print(<span class="str">"Too low!"</span> <span class="kw">if</span> guess &lt; secret <span class="kw">else</span> <span class="str">"Too high!"</span>)</div>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">PLAY RIGHT HERE</span>
+          <p class="muted">I picked a secret number between <strong>1 and 20</strong>.</p>
+          <div style="display:flex; gap:8px; margin:10px 0;">
+            <input id="guessInput" type="number" min="1" max="20" placeholder="1–20" style="width:92px; padding:8px 10px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text); font-family:var(--mono);">
+            <button class="btn btn-primary" onclick="submitGuess()">Guess</button>
+            <button class="btn" onclick="resetGame()">New Game</button>
+          </div>
+          <div class="code-pre" id="guessOut">Enter a number and click Guess!</div>
+        </div>
       </div>
     </section>
-<section class="slide" data-title="Guessing Game">
-      <div class="kicker">MINI-PROJECT</div><h2>Number Guessing Game</h2>
-      <pre class="code">secret = 7
-guess = 0
-while guess != secret:
-    guess = int(input("Guess (1-10): "))
-    if guess &lt; secret:
-        print("Too low!")
-    elif guess &gt; secret:
-        print("Too high!")
-print("You won!")</pre>
-    </section>
-<section class="slide" data-title="Bug Spotter">
-      <div class="kicker">PRACTICE</div><h2>Click Each Card to Reveal the Fix</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
-        <div class="bug-card"><strong>1. Missing colon <code>:</code></strong><br><code>for i in range(5)</code><div class="fix">Add colon: <code>for i in range(5):</code></div></div>
-        <div class="bug-card"><strong>2. Off-by-one stop</strong><br>Expecting 5 from <code>range(5)</code><div class="fix">Use <code>range(1, 6)</code> to include 5.</div></div>
-        <div class="bug-card"><strong>3. Reset inside loop</strong><br><code>total = 0</code> inside <code>for</code><div class="fix">Move <code>total = 0</code> above the loop.</div></div>
-        <div class="bug-card"><strong>4. Infinite <code>while</code></strong><br>Never updating counter<div class="fix">Always update condition (e.g. <code>count += 1</code>).</div></div>
+
+    <!-- SLIDE 13: CHECKLIST & NEXT -->
+    <section class="slide" data-title="Checklist &amp; Next Steps">
+      <div>
+        <div class="eyebrow">13 · WRAP-UP</div>
+        <h1 class="slide-title">Lesson 4 Checklist &amp; Next Lesson</h1>
+        <p class="slide-sub" id="l4Progress">Completed: 0 / 5</p>
+      </div>
+      <div id="l4Checklist" style="display:grid; gap:9px;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a class="btn btn-primary" href="CIT_Lesson4_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 4 Urdu Video</a>
+        <a class="btn btn-orange" href="CIT_Python_Playground_W4_W10.html" style="text-decoration:none;">&lt;/&gt; Practice in Playground</a>
+        <a class="btn" href="CIT_Lesson5_Interactive.html" style="text-decoration:none;">Next: Lesson 5 →</a>
       </div>
     </section>
-<section class="slide" data-title="Checklist & Next">
-      <div class="kicker">WRAP-UP</div><h2>Lesson 4 Checklist</h2>
-      <div class="check-list">
-        <div class="check-item"><div class="check-box"></div>I can write a <code>for</code> loop with <code>range()</code></div>
-        <div class="check-item"><div class="check-box"></div>I can build a running total using <code>total += x</code></div>
-        <div class="check-item"><div class="check-box"></div>I know when to use <code>break</code> vs <code>continue</code></div>
-        <div class="check-item"><div class="check-box"></div>I practiced the Guessing Game in the Playground</div>
-      </div>
-      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="lab-btn" href="CIT_Lesson4_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 4 Urdu Video</a>
-        <a class="lab-btn" href="CIT_Lesson5_Interactive.html" style="text-decoration:none;">Next: Lesson 5 Slides →</a>
-      </div>
-    </section>
+
   </main>
 
-  <footer class="footer-nav">
-    <button class="nav-btn" id="prevBtn">← Prev</button>
-    <span style="font-family:var(--mono); font-size:11.5px; color:var(--text-dim);">← / → Navigate · G Grid · T Theme</span>
-    <button class="nav-btn" id="nextBtn">Next →</button>
-  </footer>
+  
+
+  <nav class="navbar">
+    <button class="btn btn-sm" id="prevBtn" onclick="prevSlide()">← Previous</button>
+    <span class="nav-hint">Shortcuts: ← / → navigate · G grid · T theme</span>
+    <button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </nav>
+
 </div>
 
-<div class="overview" id="overviewModal">
-  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
-    <strong style="font-family:var(--mono); letter-spacing:0.1em; color:var(--cyan);">SLIDE OVERVIEW · CIT PYTHON · LESSON 4</strong>
-    <button class="nav-btn" id="closeOvBtn">✕ Close (Esc)</button>
+<!-- Overview Modal -->
+<div class="modal-bg" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;">Slide Overview — Lesson 3 (13 Slides)</h3>
+      <button class="icon-btn" onclick="toggleOverview()">✕ Close</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
   </div>
-  <div class="ov-grid" id="ovGrid"></div>
 </div>
+
+
 
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
@@ -418,60 +617,162 @@ let cur = 0;
 function goSlide(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-  document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-  document.getElementById('progressFill').style.width = (((cur + 1) / slides.length) * 100) + '%';
-  document.getElementById('prevBtn').disabled = cur === 0;
-  document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+  document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+  const pb = document.getElementById('prevBtn'), nb = document.getElementById('nextBtn');
+  if (pb) pb.disabled = cur === 0;
+  if (nb) nb.disabled = cur === slides.length - 1;
 }
-function renderOverview() {
-  document.getElementById('ovGrid').innerHTML = slides.map((s, i) => `
-    <button class="ov-card ${i===cur?'active':''}" onclick="goSlide(${i}); toggleOv(false);">
-      <div style="font-family:var(--mono); font-size:11px; color:var(--orange);">SLIDE ${String(i+1).padStart(2,'0')}</div>
-      <div style="font-weight:700; margin-top:4px; font-size:14px;">${s.dataset.title || 'Slide '+(i+1)}</div>
-    </button>`).join('');
-}
-function toggleOv(force) {
-  const ov = document.getElementById('overviewModal');
+function toggleOverview(force) {
+  const ov = document.getElementById('overview') || document.getElementById('overviewModal');
+  if (!ov) return;
   const open = force !== undefined ? force : !ov.classList.contains('open');
   ov.classList.toggle('open', open);
-  if (open) renderOverview();
+  const grid = document.getElementById('overviewGrid') || document.getElementById('ovGrid');
+  if (open && grid) {
+    grid.innerHTML = slides.map((s, i) => `
+      <button class="ov-card ${i===cur?'active':''}" onclick="goSlide(${i}); toggleOverview(false);">
+        <div class="ov-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="ov-title">${s.dataset.title || 'Slide '+(i+1)}</div>
+      </button>`).join('');
+  }
 }
-document.getElementById('prevBtn').addEventListener('click', () => goSlide(cur - 1));
-document.getElementById('nextBtn').addEventListener('click', () => goSlide(cur + 1));
-document.getElementById('overviewBtn').addEventListener('click', () => toggleOv());
-document.getElementById('closeOvBtn').addEventListener('click', () => toggleOv(false));
-document.getElementById('themeBtn').addEventListener('click', () => {
+const ob = document.getElementById('overviewBtn'); if (ob) ob.addEventListener('click', () => toggleOverview());
+const cb = document.getElementById('closeOverview') || document.getElementById('closeOvBtn'); if (cb) cb.addEventListener('click', () => toggleOverview(false));
+const pb = document.getElementById('prevBtn'); if (pb) pb.addEventListener('click', () => goSlide(cur - 1));
+const nb = document.getElementById('nextBtn'); if (nb) nb.addEventListener('click', () => goSlide(cur + 1));
+const tb = document.getElementById('themeBtn'); if (tb) tb.addEventListener('click', () => {
   document.body.classList.toggle('light');
-  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+  tb.textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
 });
 document.addEventListener('keydown', (e) => {
   if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowRight') goSlide(cur + 1);
   if (e.key === 'ArrowLeft') goSlide(cur - 1);
-  if (e.key === 'g' || e.key === 'G') toggleOv();
-  if (e.key === 'Escape') toggleOv(false);
-  if (e.key === 't' || e.key === 'T') document.getElementById('themeBtn').click();
+  if (e.key === 'g' || e.key === 'G') toggleOverview();
+  if (e.key === 'Escape') toggleOverview(false);
+  if (e.key === 't' || e.key === 'T' && tb) tb.click();
 });
-document.querySelectorAll('.bug-card').forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
-document.querySelectorAll('.check-item').forEach(el => el.addEventListener('click', () => {
-  el.classList.toggle('done');
-  el.querySelector('.check-box').textContent = el.classList.contains('done') ? '✓' : '';
-}));
 
-function runRange() {
+/* Live range() lab */
+function updateRange() {
   const s = parseInt(document.getElementById('rStart').value, 10) || 0;
   const e = parseInt(document.getElementById('rStop').value, 10) || 0;
-  const st = parseInt(document.getElementById('rStep').value, 10) || 1;
-  if (st === 0) { document.getElementById('rOut').textContent = 'ValueError: step cannot be 0'; return; }
-  const out = [];
-  if (st > 0) { for (let i = s; i < e && out.length < 30; i += st) out.push(i); }
-  else { for (let i = s; i > e && out.length < 30; i += st) out.push(i); }
-  document.getElementById('rOut').textContent = '[' + out.join(', ') + ']';
+  const st = parseInt(document.getElementById('rStep').value, 10);
+  const out = document.getElementById('rangeOut');
+  if (!st) { out.textContent = 'ValueError: range() arg 3 must not be zero'; return; }
+  const arr = [];
+  if (st > 0) for (let i = s; i < e && arr.length < 30; i += st) arr.push(i);
+  else for (let i = s; i > e && arr.length < 30; i += st) arr.push(i);
+  out.textContent = `[${arr.join(', ')}]  (${arr.length} number${arr.length===1?'':'s'})`;
 }
-let tStep = 0; const tRows = ['Start: total = 0', 'i = 1 → total = 0 + 1 = 1', 'i = 2 → total = 1 + 2 = 3', 'i = 3 → total = 3 + 3 = 6', 'i = 4 → total = 6 + 4 = 10 (Done!)'];
-function stepTrace() { if (tStep < tRows.length) tStep++; document.getElementById('traceOut').textContent = tRows.slice(0, tStep).join('\n'); }
-function resetTrace() { tStep = 0; document.getElementById('traceOut').textContent = 'Click "Next Step" to trace i and total.'; }
 
+/* Dry-run trace stepper */
+const TRACE = [
+  ['Start', '—', 'total = 0', '0'],
+  ['1', '1', '0 + 1', '1'],
+  ['2', '2', '1 + 2', '3'],
+  ['3', '3', '3 + 3', '6'],
+  ['4', '4', '6 + 4', '10 (Done!)'],
+];
+let traceIdx = 1;
+function renderTrace() {
+  document.getElementById('traceBody').innerHTML = TRACE.slice(0, traceIdx).map((r, i) => `
+    <tr style="border-bottom:1px solid var(--border); ${i===traceIdx-1?'background:var(--cyan-soft);':''}">
+      <td style="padding:8px;">${r[0]}</td><td style="padding:8px;">${r[1]}</td><td style="padding:8px;">${r[2]}</td><td style="padding:8px; color:var(--green); font-weight:700;">${r[3]}</td>
+    </tr>`).join('');
+}
+function traceNext() { if (traceIdx < TRACE.length) traceIdx++; renderTrace(); }
+function traceReset() { traceIdx = 1; renderTrace(); }
+
+/* Quiz */
+const L4_QUIZ = [
+  { q: 'What does list(range(3)) produce?', opts: ['[1, 2, 3]', '[0, 1, 2]', '[0, 1, 2, 3]'], ans: 1, exp: 'range(3) starts at 0 and stops before 3.' },
+  { q: 'Which keyword skips only the current iteration?', opts: ['break', 'stop', 'continue'], ans: 2, exp: 'continue skips this turn; break exits the loop.' },
+];
+function renderL4Quiz() {
+  document.getElementById('l4QuizBox').innerHTML = L4_QUIZ.map((it, qi) => `
+    <div style="margin-bottom:14px;">
+      <div style="font-weight:700; margin-bottom:8px;">${qi+1}. ${it.q}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${it.opts.map((o, oi) => `<button class="btn" onclick="checkL4Q(${qi},${oi})">${o}</button>`).join('')}
+      </div>
+      <div id="l4qf_${qi}" style="font-size:13px; margin-top:6px;"></div>
+    </div>`).join('');
+}
+function checkL4Q(qi, oi) {
+  const it = L4_QUIZ[qi]; const el = document.getElementById('l4qf_' + qi);
+  el.innerHTML = oi === it.ans ? `<span style="color:var(--green);">✓ Correct! ${it.exp}</span>` : `<span style="color:var(--red);">✗ Not quite — ${it.exp}</span>`;
+}
+
+/* Bug Spotter */
+const L4_BUGS = [
+  ['Missing colon :', 'for i in range(5)', 'Add a colon at the end: for i in range(5):'],
+  ['Off-by-one range()', 'range(1, 5) stops at 4', 'Write range(1, 6) to include 5.'],
+  ['Reset inside loop', 'total = 0 inside for loop', 'Move total = 0 ABOVE the loop.'],
+  ['Infinite while loop', 'Forgot count += 1', 'Always update the loop variable inside while.'],
+];
+let openBugs = new Set();
+function renderL4Bugs() {
+  document.getElementById('l4Bugs').innerHTML = L4_BUGS.map((b, i) => `
+    <div class="card ${openBugs.has(i)?'green-top':'red-top'}" style="cursor:pointer;" onclick="toggleL4Bug(${i})">
+      <span class="badge ${openBugs.has(i)?'green':'red'}">${openBugs.has(i)?'FIX REVEALED ✓':'CLICK TO FIX'}</span>
+      <h3 style="margin:8px 0 4px;">${b[0]}</h3>
+      <div class="code-pre" style="padding:8px 10px;">${b[1]}</div>
+      ${openBugs.has(i)?`<p style="color:var(--green); margin-top:8px; font-size:13.5px;"><strong>Fix:</strong> ${b[2]}</p>`:''}
+    </div>`).join('');
+}
+function toggleL4Bug(i) { if (openBugs.has(i)) openBugs.delete(i); else openBugs.add(i); renderL4Bugs(); }
+
+/* Multiplication table */
+function genTable() {
+  const n = parseInt(document.getElementById('tblNum').value, 10) || 7;
+  const rows = [];
+  for (let i = 1; i <= 10; i++) rows.push(`${n} × ${String(i).padStart(2,' ')} = ${n * i}`);
+  document.getElementById('tblOut').textContent = rows.join('\n');
+}
+
+/* Guessing Game */
+let secret = Math.floor(Math.random() * 20) + 1, tries = 0;
+function submitGuess() {
+  const g = parseInt(document.getElementById('guessInput').value, 10);
+  const out = document.getElementById('guessOut');
+  if (!g || g < 1 || g > 20) { out.textContent = 'Please enter a number from 1 to 20.'; return; }
+  tries++;
+  if (g === secret) out.textContent = `🎉 Correct! ${secret} won in ${tries} tr${tries===1?'y':'ies'}!`;
+  else if (g < secret) out.textContent = `Try #${tries}: ${g} is too LOW! Try higher.`;
+  else out.textContent = `Try #${tries}: ${g} is too HIGH! Try lower.`;
+}
+function resetGame() {
+  secret = Math.floor(Math.random() * 20) + 1; tries = 0;
+  document.getElementById('guessInput').value = '';
+  document.getElementById('guessOut').textContent = 'New secret number picked! Enter 1–20.';
+}
+
+/* Checklist */
+const L4_ITEMS = [
+  'Write a for loop using range(start, stop, step)',
+  'Calculate a running total with total += value',
+  'Use while loops safely without infinite loops',
+  'Explain break vs continue with an example',
+  'Run the Number Guessing Game in VS Code or Playground'
+];
+let l4Done = new Set();
+function renderL4Checklist() {
+  document.getElementById('l4Checklist').innerHTML = L4_ITEMS.map((t, i) => `
+    <div class="check-item ${l4Done.has(i)?'done':''}" onclick="toggleL4Check(${i})">
+      <div class="check-box">${l4Done.has(i)?'✓':''}</div><div style="font-size:14px;">${t}</div>
+    </div>`).join('');
+  document.getElementById('l4Progress').textContent = `Completed: ${l4Done.size} / ${L4_ITEMS.length}`;
+}
+function toggleL4Check(i) { if (l4Done.has(i)) l4Done.delete(i); else l4Done.add(i); renderL4Checklist(); }
+
+updateRange();
+renderTrace();
+renderL4Quiz();
+renderL4Bugs();
+genTable();
+renderL4Checklist();
 goSlide(0);
 </script>
 </body>
