@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 5 — Functions, Return & Scope (Urdu Explainer)</title>
+<title>LESSON 5 — Urdu Visual Explainer</title>
 <style>
   :root {
     --bg: #0b161b; --bg-elev: #102028; --bg-card: #13252e; --bg-input: #070f13;
@@ -90,11 +90,6 @@
   .ch-time { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
   .ch-title { font-size: 13px; font-weight: 600; margin-top: 3px; }
   .note { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
-
-  .chap-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
-  .pill-meta { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); border: 1px solid rgba(82,209,143,0.28); }
-  .pill-meta.cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(82,209,198,0.28); }
-  .pill-meta.orange { background: var(--orange-soft); color: var(--orange); border-color: rgba(239,138,85,0.28); }
 </style>
 </head>
 <body>
@@ -102,25 +97,19 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-bars"><span></span><span></span><span></span></span>
-      <span>PYTHON · URDU EXPLAINER</span>
+      <span>PYTHON FOUNDATIONS · LESSON 5 URDU EXPLAINER</span>
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html">← Hub</a>
-      <a class="icon-btn" href="CIT_Python_Playground_W4_W10.html">&lt;/&gt; Playground</a>
+      <a class="icon-btn" href="CIT_Lesson5_Interactive.html">Lesson 5 Slides →</a>
       <button class="icon-btn" id="themeBtn">☀ Light</button>
     </div>
   </header>
 
-  <section class="head">
-    <div class="eyebrow">PYTHON FOUNDATIONS · LESSON 5 URDU EXPLAINER</div>
-    <h1>Functions, Return & Scope</h1>
-    <p>def syntax, parameters vs arguments, return vs print(), and local vs global scope.</p>
-  </section>
-
-  <div class="chap-strip">
-    <span class="pill-meta">▶ Urdu Voiceover · 1:14</span>
-    <span class="pill-meta cyan">4 Interactive Chapters</span>
-    <span class="pill-meta orange">Roman Urdu &amp; اردو Subtitles</span>
+  <div class="head">
+    <div class="eyebrow">4 CHAPTERS · 1:14 TOTAL · COVERS LESSON 5</div>
+    <h1>Functions, Return &amp; Scope — Urdu Visual Explainer</h1>
+    <p>Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
   </div>
 
   <div class="player">
@@ -129,18 +118,25 @@
       <div class="subtitle-bar" id="subtitleBar"></div>
     </div>
     <div class="controls">
-      <button class="play-btn" id="playBtn">▶ Play</button>
       <input type="range" class="scrubber" id="scrubber" min="0" max="74.5" step="0.1" value="0">
-      <span class="time" id="timeLbl">0:00 / 1:14</span>
-      <button class="chip" id="langBtn">Subtitles: Roman Urdu</button>
-      <button class="chip" id="speedBtn">Speed: 1x</button>
-      <a class="chip" href="CIT_Lesson6_Explainer_Urdu.html" style="text-decoration:none; border-color:rgba(82,209,198,0.4); color:var(--cyan);">Next: Lesson 6 Video →</a>
+      <div class="ctrl-row">
+        <div class="ctrl-left">
+          <button class="play-btn" id="playBtn">▶ Play</button>
+          <span class="time-lbl" id="timeLbl">0:00 / 1:14</span>
+        </div>
+        <div class="ctrl-right">
+          <button class="icon-btn" id="langBtn">Subtitles: Roman Urdu</button>
+          <button class="icon-btn" id="speedBtn">Speed: 1x</button>
+        </div>
+      </div>
     </div>
-    <div class="chapters" id="chapters"></div>
   </div>
-  <div class="status-note" id="audioStatus">Press Play (or Space) for Pakistani Urdu voiceover. Keep <code>lesson5_urdu_explainer.mp3</code> in the same folder.</div>
-  <audio id="audio" preload="metadata" src="lesson5_urdu_explainer.mp3"></audio>
+
+  <div class="chapters" id="chapters"></div>
+  <div class="note" id="audioStatus">Audio file in the same folder: <code>lesson5_urdu_explainer.mp3</code>.</div>
 </div>
+
+<audio id="audio" preload="metadata" src="lesson5_urdu_explainer.mp3"></audio>
 
 <script>
 const DURATION = 74.5;
