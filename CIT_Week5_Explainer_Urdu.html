@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIT Lesson 2 — Urdu Visual Explainer Series (All 14 Slides)</title>
+<style>
+  :root {
+    --bg: #0b161b; --bg-elev: #102028; --bg-card: #13252e; --bg-input: #070f13;
+    --border: #203b47; --border-bright: #2e5464; --text: #eef4f6; --text-muted: #9eb5bc; --text-dim: #6f8a94;
+    --cyan: #52d1c6; --cyan-soft: rgba(82,209,198,0.12);
+    --orange: #ef8a55; --orange-soft: rgba(239,138,85,0.12);
+    --green: #52d18f; --green-soft: rgba(82,209,143,0.12);
+    --red: #f26d6d; --red-soft: rgba(242,109,109,0.12);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body.light {
+    --bg: #f4f7f8; --bg-elev: #ffffff; --bg-card: #ffffff; --bg-input: #eef3f5;
+    --border: #d5e0e4; --border-bright: #b6c8cf; --text: #102028; --text-muted: #46606b; --text-dim: #6a828c;
+    --cyan: #0d8a80; --cyan-soft: rgba(13,138,128,0.08);
+    --orange: #c95f27; --orange-soft: rgba(201,95,39,0.08);
+    --green: #168049; --green-soft: rgba(22,128,73,0.10);
+    --red: #c43b3b; --red-soft: rgba(196,59,59,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 36px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase; }
+  .brand-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .brand-bars span { display: block; width: 3px; height: 14px; background: var(--cyan); transform: skewX(-18deg); border-radius: 1px; }
+  .brand-bars span:nth-child(2) { height: 10px; opacity: 0.85; }
+  .brand-bars span:nth-child(3) { height: 13px; background: var(--orange); }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .icon-btn { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 6px 12px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .head { margin: 20px 0 14px; }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.15em; color: var(--orange); text-transform: uppercase; }
+  .head h1 { margin: 6px 0 4px; font-size: clamp(23px, 3.4vw, 33px); letter-spacing: -0.02em; }
+  .head p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+
+  .part-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .part-tabs { grid-template-columns: 1fr; } }
+  .part-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px 14px; text-align: left; cursor: pointer; }
+  .part-tab:hover { border-color: var(--cyan); }
+  .part-tab.active { border-color: var(--cyan); background: var(--cyan-soft); }
+  .part-kicker { font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: 0.08em; }
+  .part-title { font-size: 14.5px; font-weight: 700; margin: 3px 0; }
+  .part-slides { font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
+
+  .player { background: var(--bg-elev); border: 1px solid var(--border-bright); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.32); }
+  .stage {
+    position: relative; aspect-ratio: 16 / 9; min-height: 310px;
+    background: radial-gradient(circle at 80% 20%, rgba(82,209,198,0.10), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(239,138,85,0.08), transparent 45%), var(--bg-input);
+    padding: 28px 34px 72px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .scene { display: flex; flex-direction: column; gap: 15px; animation: popIn 0.3s ease; }
+  @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .scene-tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
+  .scene h2 { margin: 0; font-size: clamp(20px, 3vw, 32px); line-height: 1.18; }
+  .s-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .s-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .s-grid-2, .s-grid-4 { grid-template-columns: 1fr 1fr; } }
+  .s-card { background: rgba(19,37,46,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; line-height: 1.45; }
+  body.light .s-card { background: #ffffff; }
+  .s-card.ok { border-color: rgba(82,209,143,0.5); background: var(--green-soft); }
+  .s-card.err { border-color: rgba(242,109,109,0.5); background: var(--red-soft); }
+  .s-card.orange { border-top: 2px solid var(--orange); }
+  .s-card.cyan { border-top: 2px solid var(--cyan); }
+  .code-box { background: #050b0e; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; font-family: var(--mono); font-size: clamp(13px, 1.5vw, 17px); line-height: 1.65; color: #e4f2f4; }
+  .kw { color: var(--cyan); } .str { color: #f4b876; } .cm { color: #718e99; font-style: italic; }
+
+  .subtitle-bar { position: absolute; left: 18px; right: 18px; bottom: 12px; background: rgba(6,12,16,0.88); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 8px 14px; text-align: center; font-size: clamp(12.5px, 1.35vw, 15.5px); color: #f3f8f9; line-height: 1.45; }
+  .subtitle-bar.urdu { direction: rtl; font-size: clamp(15px, 1.55vw, 18.5px); }
+
+  .controls { padding: 13px 18px; border-top: 1px solid var(--border); background: var(--bg-card); display: flex; flex-direction: column; gap: 10px; }
+  input[type="range"].scrubber { width: 100%; accent-color: var(--cyan); cursor: pointer; height: 6px; }
+  .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .play-btn { background: var(--cyan); color: #06201f; border: none; border-radius: 8px; padding: 8px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer; font-family: var(--mono); }
+  .time-lbl { font-family: var(--mono); font-size: 12.5px; color: var(--text-muted); }
+
+  .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+  .ch-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 10px 12px; text-align: left; cursor: pointer; }
+  .ch-btn:hover { border-color: var(--cyan); }
+  .ch-btn.active { border-color: var(--orange); background: var(--orange-soft); }
+  .ch-time { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+  .ch-title { font-size: 13px; font-weight: 600; margin-top: 3px; }
+  .note { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars"><span></span><span></span><span></span></span>
+      <span>CIT PYTHON · LESSON 2 URDU SERIES</span>
+    </div>
+    <div class="top-right">
+      <a class="icon-btn" href="index.html">← Hub</a>
+      <a class="icon-btn" href="CIT_Week5_Interactive.html">Lesson 2 Slides →</a>
+      <button class="icon-btn" id="themeBtn">☀ Light</button>
+    </div>
+  </header>
+
+  <div class="head">
+    <div class="eyebrow">2 PARTS · 3:25 TOTAL · COVERS ALL 14 LESSON 2 SLIDES</div>
+    <h1>Variables, Data Types &amp; I/O — Urdu Visual Explainers</h1>
+    <p>Switch between Part 1 &amp; Part 2 below. Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
+  </div>
+
+  <div class="part-tabs" id="partTabs"></div>
+
+  <div class="player">
+    <div class="stage">
+      <div id="sceneHost"></div>
+      <div class="subtitle-bar" id="subtitleBar"></div>
+    </div>
+    <div class="controls">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="109.4" step="0.1" value="0">
+      <div class="ctrl-row">
+        <div class="ctrl-left">
+          <button class="play-btn" id="playBtn">▶ Play</button>
+          <span class="time-lbl" id="timeLbl">0:00 / 1:03</span>
+        </div>
+        <div class="ctrl-right">
+          <button class="icon-btn" id="langBtn">Subtitles: Roman Urdu</button>
+          <button class="icon-btn" id="speedBtn">Speed: 1x</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapters" id="chapters"></div>
+  <div class="note" id="audioStatus">Audio files in the same folder: <code>week5_part1_urdu.mp3</code>, <code>week5_part2_urdu.mp3</code>.</div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+const PARTS = [
+  {
+    id: 0, kicker: 'PART 1 · 1:03', title: 'Variables, Naming, Types & Functions', slides: 'Slides 1–6',
+    src: 'week5_part1_urdu.mp3', duration: 63.1,
+    chapters: [
+      { start: 0, title: 'Variables & RAM Boxes', roman: 'RAM ek table hai; variable ka naam sticky note hai jo value ke box ko point karta hai. = assignment hai!', urdu: 'ریم ایک میز ہے؛ ویری ایبل کا نام اسٹیکی نوٹ ہے جو ویلیو کے باکس کو پوائنٹ کرتا ہے۔ = اسائنمنٹ ہے!',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 1–2</div><h2>Variable = <span style="color:var(--cyan);">Sticky Note</span> on RAM Box</h2><div class="s-grid-2"><div class="s-card cyan"><strong>LABEL (Stack)</strong><br><code>age</code> → points to box</div><div class="s-card orange"><strong>BOX (Heap / RAM)</strong><br><code>20</code> (stored inside)</div></div><div class="code-box"><span class="kw">age</span> = 20  <span class="cm"># Right side value goes INTO left side box</span></div></div>` },
+      { start: 17, title: '4 Naming Rules', roman: 'snake_case use karein, number se start na karein, spaces/symbols se bachein, aur print/input/def na rakhein.', urdu: 'اسنیک کیس استعمال کریں، نمبر سے شروع نہ کریں، اسپیس سے بچیں اور ریزرو نام نہ رکھیں۔',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 3</div><h2>Variable Naming Rules (<code>snake_case</code>)</h2><div class="s-grid-2"><div class="s-card ok"><strong>✓ VALID</strong><br><code>user_name</code>, <code>place_1</code></div><div class="s-card err"><strong>✗ INVALID</strong><br><code>1st_place</code>, <code>total-price</code>, <code>print</code></div></div></div>` },
+      { start: 33, title: '4 Core Data Types', roman: 'str (quotes), int (whole), float (decimal), bool (True/False capital!). "42" quotes ki wajah se text hai.', urdu: 'str (کوٹس)، int (پورے نمبر)، float (اشاریہ)، bool (True/False کیپٹل)۔ "42" ٹیکسٹ ہے۔',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 4–5</div><h2>The 4 Core Data Types</h2><div class="s-grid-4"><div class="s-card cyan"><strong>str</strong><br><code>"42"</code>, <code>"Ali"</code></div><div class="s-card orange"><strong>int</strong><br><code>5</code>, <code>-10</code>, <code>0</code></div><div class="s-card cyan"><strong>float</strong><br><code>3.14</code>, <code>19.99</code></div><div class="s-card ok"><strong>bool</strong><br><code>True</code>, <code>False</code></div></div></div>` },
+      { start: 49, title: 'Built-in vs def Functions', roman: 'print, input, type built-in hain; def likh kar apna custom function banayein — colon : aur indent mat bhoolein!', urdu: 'پرنٹ، ان پٹ، ٹائپ بلٹ ان ہیں؛ def سے اپنا فنکشن بنائیں — کولن : اور انڈینٹ مت بھولیں!',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 6</div><h2>Built-in vs. Custom (<code>def</code>) Functions</h2><div class="code-box"><span class="kw">def</span> greet_user(name):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">f"Hello, {name}!"</span>)<br>greet_user(<span class="str">"Hamza"</span>)</div></div>` }
+    ]
+  },
+  {
+    id: 1, kicker: 'PART 2 · 1:36', title: 'input() Trap, Casting, f-Strings & Calculator', slides: 'Slides 7–14',
+    src: 'week5_part2_urdu.mp3', duration: 51.3,
+    chapters: [
+      { start: 0, title: 'The input() Text Trap', roman: 'input() hamesha text (str) deta hai! "5" + "5" = "55" ban jata hai, 10 nahi!', urdu: 'input() ہمیشہ ٹیکسٹ (str) دیتا ہے! "5" + "5" مل کر "55" بنتا ہے، 10 نہیں!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 7</div><h2>#1 Beginner Trap: <code>input()</code> = Text!</h2><div class="s-grid-2"><div class="s-card err"><strong>✗ Without Casting:</strong><br><code>"5" + "5"</code> → <strong>"55"</strong></div><div class="s-card ok"><strong>✓ With float():</strong><br><code>5.0 + 5.0</code> → <strong>10.0</strong></div></div></div>` },
+      { start: 15, title: 'Type Casting', roman: 'Math ke liye int() ya float() mein wrap karein. "hello" ya "3.14" ko int() mein dalne se ValueError aata hai.', urdu: 'حساب کے لیے int() یا float() میں بند کریں۔ لفظ یا اشاریہ کو int() میں ڈالنے سے ValueError آتا ہے۔',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 8</div><h2>Type Casting: <code>int()</code>, <code>float()</code>, <code>str()</code></h2><div class="code-box">num1 = <span class="kw">float</span>(input(<span class="str">"Enter number: "</span>))<br><span class="cm"># int("3.14") → ValueError! Use float()</span></div></div>` },
+      { start: 27, title: 'f-Strings', roman: 'Quotes se pehle f lagayein aur variables {} mein likhein — f bhool gaye to literal {name} print hoga!', urdu: 'کوٹس سے پہلے f لگائیں اور ویری ایبل {} میں لکھیں — f بھول گئے تو {name} ویسے ہی پرنٹ ہوگا!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 9</div><h2>Formatting Output with <code>f-Strings</code></h2><div class="s-grid-2"><div class="s-card ok"><code>print(f"Score: {score}")</code><br>→ Score: 95</div><div class="s-card err"><code>print("Score: {score}")</code><br>→ Score: {score}</div></div></div>` },
+      { start: 39, title: 'Calculator Projects & Next', roman: 'calculator.py aur def functions wala calculator VS Code mein test karein — ab Lesson 3 if/else ke liye taiyar!', urdu: 'دونوں کیلکولیٹر وی ایس کوڈ میں ٹیسٹ کریں — اب آپ لیسن 3 (if/else) کے لیے بالکل تیار ہیں!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDES 10–14</div><h2>🎉 Build Your <span style="color:var(--green);">Python Calculator!</span></h2><div class="s-grid-2"><div class="s-card cyan"><strong>Version 1:</strong><br><code>num1 = float(input(...))</code> + f-strings</div><div class="s-card orange"><strong>Version 2:</strong><br><code>def add/subtract/multiply/divide</code></div></div></div>` }
+    ]
+  }
+];
+
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playBtn');
+const scrubber = document.getElementById('scrubber');
+const timeLbl = document.getElementById('timeLbl');
+const subBar = document.getElementById('subtitleBar');
+const sceneHost = document.getElementById('sceneHost');
+
+let partIdx = 0, activeChap = -1, showUrdu = false, speedIdx = 1;
+const SPEEDS = [0.75, 1, 1.25];
+let fallbackTimer = null, fallbackPlaying = false, usingFallback = false, currentTime = 0;
+
+function fmt(s) { return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`; }
+function renderTabs() {
+  document.getElementById('partTabs').innerHTML = PARTS.map((p,i) => `
+    <button class="part-tab ${i===partIdx?'active':''}" onclick="loadPart(${i}, false)">
+      <div class="part-kicker">${p.kicker}</div><div class="part-title">${p.title}</div><div class="part-slides">${p.slides}</div>
+    </button>`).join('');
+}
+function renderChapters() {
+  document.getElementById('chapters').innerHTML = PARTS[partIdx].chapters.map((c,i) => `
+    <button class="ch-btn ${i===activeChap?'active':''}" onclick="seekTo(${c.start})">
+      <div class="ch-time">${fmt(c.start)}</div><div class="ch-title">${c.title}</div>
+    </button>`).join('');
+}
+function getChapIdx(t) {
+  const chs = PARTS[partIdx].chapters; let idx = 0;
+  for (let i = 0; i < chs.length; i++) if (t >= chs[i].start) idx = i;
+  return idx;
+}
+function syncUI(t) {
+  const p = PARTS[partIdx];
+  currentTime = Math.max(0, Math.min(p.duration, t));
+  scrubber.max = p.duration; scrubber.value = currentTime;
+  timeLbl.textContent = `${fmt(currentTime)} / ${fmt(p.duration)}`;
+  const idx = getChapIdx(currentTime);
+  if (idx !== activeChap) { activeChap = idx; sceneHost.innerHTML = p.chapters[idx].html; renderChapters(); }
+  subBar.textContent = showUrdu ? p.chapters[idx].urdu : p.chapters[idx].roman;
+  subBar.classList.toggle('urdu', showUrdu);
+}
+function stopFallback() { if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; } fallbackPlaying = false; }
+function loadPart(idx, autoPlay) {
+  stopFallback(); audio.pause(); partIdx = idx; activeChap = -1; usingFallback = false;
+  audio.src = PARTS[idx].src; audio.playbackRate = SPEEDS[speedIdx];
+  playBtn.textContent = '▶ Play'; renderTabs(); syncUI(0);
+  if (autoPlay) togglePlay();
+}
+audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep both .mp3 files in the same folder for Urdu voiceover).'; });
+audio.addEventListener('timeupdate', () => { if (!usingFallback) syncUI(audio.currentTime); });
+audio.addEventListener('ended', () => { if (partIdx < PARTS.length - 1) loadPart(partIdx + 1, true); else playBtn.textContent = '▶ Replay'; });
+function togglePlay() {
+  if (!usingFallback) {
+    if (audio.paused) audio.play().then(() => playBtn.textContent = '❚❚ Pause').catch(() => { usingFallback = true; togglePlay(); });
+    else { audio.pause(); playBtn.textContent = '▶ Play'; }
+  } else {
+    fallbackPlaying = !fallbackPlaying; playBtn.textContent = fallbackPlaying ? '❚❚ Pause' : '▶ Play';
+    if (fallbackPlaying) {
+      if (fallbackTimer) clearInterval(fallbackTimer);
+      fallbackTimer = setInterval(() => {
+        if (currentTime >= PARTS[partIdx].duration) { stopFallback(); if (partIdx < PARTS.length - 1) loadPart(partIdx + 1, true); else playBtn.textContent = '▶ Replay'; return; }
+        syncUI(currentTime + 0.1 * SPEEDS[speedIdx]);
+      }, 100);
+    } else stopFallback();
+  }
+}
+function seekTo(t) { if (!usingFallback) audio.currentTime = t; syncUI(t); }
+playBtn.addEventListener('click', togglePlay);
+scrubber.addEventListener('input', () => seekTo(parseFloat(scrubber.value)));
+document.getElementById('langBtn').addEventListener('click', () => { showUrdu = !showUrdu; document.getElementById('langBtn').textContent = showUrdu ? 'Subtitles: اردو' : 'Subtitles: Roman Urdu'; syncUI(currentTime); });
+document.getElementById('speedBtn').addEventListener('click', () => { speedIdx = (speedIdx + 1) % SPEEDS.length; audio.playbackRate = SPEEDS[speedIdx]; document.getElementById('speedBtn').textContent = `Speed: ${SPEEDS[speedIdx]}x`; });
+document.getElementById('themeBtn').addEventListener('click', () => { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light'; });
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); } if (e.key === 't' || e.key === 'T') document.getElementById('themeBtn').click(); });
+loadPart(0, false);
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIT Lesson 6 — Lists, Tuples & Contact List (Urdu Explainer)</title>
+<style>
+  :root {
+    --bg: #0b161b; --bg-elev: #102028; --bg-card: #13252e; --bg-input: #070f13;
+    --border: #203b47; --border-bright: #2e5464; --text: #eef4f6; --text-muted: #9eb5bc; --text-dim: #6f8a94;
+    --cyan: #52d1c6; --cyan-soft: rgba(82,209,198,0.12);
+    --orange: #ef8a55; --orange-soft: rgba(239,138,85,0.12);
+    --green: #52d18f; --green-soft: rgba(82,209,143,0.12);
+    --red: #f26d6d; --red-soft: rgba(242,109,109,0.12);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body.light {
+    --bg: #f4f7f8; --bg-elev: #ffffff; --bg-card: #ffffff; --bg-input: #eef3f5;
+    --border: #d5e0e4; --border-bright: #b6c8cf; --text: #102028; --text-muted: #46606b; --text-dim: #6a828c;
+    --cyan: #0d8a80; --cyan-soft: rgba(13,138,128,0.08);
+    --orange: #c95f27; --orange-soft: rgba(201,95,39,0.08);
+    --green: #168049; --green-soft: rgba(22,128,73,0.10);
+    --red: #c43b3b; --red-soft: rgba(196,59,59,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 36px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase; }
+  .brand-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .brand-bars span { display: block; width: 3px; height: 14px; background: var(--cyan); transform: skewX(-18deg); border-radius: 1px; }
+  .brand-bars span:nth-child(2) { height: 10px; opacity: 0.85; }
+  .brand-bars span:nth-child(3) { height: 13px; background: var(--orange); }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .icon-btn { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 6px 12px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .head { margin: 20px 0 14px; }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.15em; color: var(--orange); text-transform: uppercase; }
+  .head h1 { margin: 6px 0 4px; font-size: clamp(23px, 3.4vw, 33px); letter-spacing: -0.02em; }
+  .head p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+
+  .part-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .part-tabs { grid-template-columns: 1fr; } }
+  .part-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px 14px; text-align: left; cursor: pointer; }
+  .part-tab:hover { border-color: var(--cyan); }
+  .part-tab.active { border-color: var(--cyan); background: var(--cyan-soft); }
+  .part-kicker { font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: 0.08em; }
+  .part-title { font-size: 14.5px; font-weight: 700; margin: 3px 0; }
+  .part-slides { font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
+
+  .player { background: var(--bg-elev); border: 1px solid var(--border-bright); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.32); }
+  .stage {
+    position: relative; aspect-ratio: 16 / 9; min-height: 310px;
+    background: radial-gradient(circle at 80% 20%, rgba(82,209,198,0.10), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(239,138,85,0.08), transparent 45%), var(--bg-input);
+    padding: 28px 34px 72px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .scene { display: flex; flex-direction: column; gap: 15px; animation: popIn 0.3s ease; }
+  @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .scene-tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
+  .scene h2 { margin: 0; font-size: clamp(20px, 3vw, 32px); line-height: 1.18; }
+  .s-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .s-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .s-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .s-grid-2, .s-grid-3, .s-grid-4 { grid-template-columns: 1fr 1fr; } }
+  .s-card { background: rgba(19,37,46,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; line-height: 1.45; }
+  body.light .s-card { background: #ffffff; }
+  .s-card.ok { border-color: rgba(82,209,143,0.5); background: var(--green-soft); }
+  .s-card.err { border-color: rgba(242,109,109,0.5); background: var(--red-soft); }
+  .s-card.orange { border-top: 2px solid var(--orange); }
+  .s-card.cyan { border-top: 2px solid var(--cyan); }
+  .code-box { background: #050b0e; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; font-family: var(--mono); font-size: clamp(13px, 1.5vw, 17px); line-height: 1.65; color: #e4f2f4; }
+  .kw { color: var(--cyan); } .str { color: #f4b876; } .cm { color: #718e99; font-style: italic; }
+
+  .subtitle-bar { position: absolute; left: 18px; right: 18px; bottom: 12px; background: rgba(6,12,16,0.88); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 8px 14px; text-align: center; font-size: clamp(12.5px, 1.35vw, 15.5px); color: #f3f8f9; line-height: 1.45; }
+  .subtitle-bar.urdu { direction: rtl; font-size: clamp(15px, 1.55vw, 18.5px); }
+
+  .controls { padding: 13px 18px; border-top: 1px solid var(--border); background: var(--bg-card); display: flex; flex-direction: column; gap: 10px; }
+  input[type="range"].scrubber { width: 100%; accent-color: var(--cyan); cursor: pointer; height: 6px; }
+  .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .play-btn { background: var(--cyan); color: #06201f; border: none; border-radius: 8px; padding: 8px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer; font-family: var(--mono); }
+  .time-lbl { font-family: var(--mono); font-size: 12.5px; color: var(--text-muted); }
+
+  .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+  .ch-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 10px 12px; text-align: left; cursor: pointer; }
+  .ch-btn:hover { border-color: var(--cyan); }
+  .ch-btn.active { border-color: var(--orange); background: var(--orange-soft); }
+  .ch-time { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+  .ch-title { font-size: 13px; font-weight: 600; margin-top: 3px; }
+  .note { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+
+  .chap-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .pill-meta { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); border: 1px solid rgba(82,209,143,0.28); }
+  .pill-meta.cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(82,209,198,0.28); }
+  .pill-meta.orange { background: var(--orange-soft); color: var(--orange); border-color: rgba(239,138,85,0.28); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars"><span></span><span></span><span></span></span>
+      <span>PYTHON · URDU EXPLAINER</span>
+    </div>
+    <div class="top-right">
+      <a class="icon-btn" href="index.html">← Hub</a>
+      <a class="icon-btn" href="CIT_Python_Playground_W4_W10.html">&lt;/&gt; Playground</a>
+      <button class="icon-btn" id="themeBtn">☀ Light</button>
+    </div>
+  </header>
+
+  <section class="head">
+    <div class="eyebrow">PYTHON FOUNDATIONS · LESSON 6 URDU EXPLAINER</div>
+    <h1>Lists, Tuples & Contact List</h1>
+    <p>Ordered collections, positive & negative indexing, .append(), tuples, and the Contact List project.</p>
+  </section>
+
+  <div class="chap-strip">
+    <span class="pill-meta">▶ Urdu Voiceover · 1:15</span>
+    <span class="pill-meta cyan">4 Interactive Chapters</span>
+    <span class="pill-meta orange">Roman Urdu &amp; اردو Subtitles</span>
+  </div>
+
+  <div class="player">
+    <div class="stage">
+      <div id="sceneHost"></div>
+      <div class="subtitle-bar" id="subtitleBar"></div>
+    </div>
+    <div class="controls">
+      <button class="play-btn" id="playBtn">▶ Play</button>
+      <input type="range" class="scrubber" id="scrubber" min="0" max="74.9" step="0.1" value="0">
+      <span class="time" id="timeLbl">0:00 / 1:15</span>
+      <button class="chip" id="langBtn">Subtitles: Roman Urdu</button>
+      <button class="chip" id="speedBtn">Speed: 1x</button>
+      <a class="chip" href="CIT_Lesson7_Explainer_Urdu.html" style="text-decoration:none; border-color:rgba(82,209,198,0.4); color:var(--cyan);">Next: Lesson 7 Video →</a>
+    </div>
+    <div class="chapters" id="chapters"></div>
+  </div>
+  <div class="status-note" id="audioStatus">Press Play (or Space) for Pakistani Urdu voiceover. Keep <code>lesson6_urdu_explainer.mp3</code> in the same folder.</div>
+  <audio id="audio" preload="metadata" src="lesson6_urdu_explainer.mp3"></audio>
+</div>
+
+<script>
+const DURATION = 74.9;
+const CHAPTERS = [{"start": 0, "title": "Lists & Indexing", "roman": "List square brackets [] se banti hai. Indexing 0 se shuru hoti hai: items[0] pehla item, aur items[-1] aakhri item deta hai!", "urdu": "لسٹ اسکوائر بریکٹ [] سے بنتی ہے۔ انڈیکسنگ 0 سے شروع ہوتی ہے: items[0] پہلا، اور items[-1] آخری آئٹم دیتا ہے!", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 1 · INDEXING</div><h2>Ordered Lists &amp; Indexing</h2><div class=\"code-box\">cities = [<span class=\"str\">\"Karachi\"</span>, <span class=\"str\">\"Lahore\"</span>, <span class=\"str\">\"Quetta\"</span>]<br>cities[0]   <span class=\"cm\"># \"Karachi\" (first)</span><br>cities[-1]  <span class=\"cm\"># \"Quetta\"  (last)</span></div></div>"}, {"start": 21, "title": "Mutable: append & remove", "roman": "Lists mutable hoti hain — banne ke baad change ho sakti hain. .append() se aakhir mein jorein aur .remove() se hatayein.", "urdu": "لسٹس میوٹیبل ہوتی ہیں — بننے کے بعد بدل سکتی ہیں۔ .append() سے آخر میں جوڑیں اور .remove() سے ہٹائیں۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 2 · MUTABILITY</div><h2>Modifying Lists Easily</h2><div class=\"s-grid-3\"><div class=\"s-card ok\"><strong>.append(x)</strong><br>Adds item to the end</div><div class=\"s-card err\"><strong>.remove(x)</strong><br>Deletes matching item</div><div class=\"s-card cyan\"><strong>list[0:2]</strong><br>Slices a sub-list</div></div></div>"}, {"start": 38, "title": "Tuples (Locked Data)", "roman": "Tuple round brackets () se banta hai aur immutable hota hai — ek bar ban jaye to change nahi ho sakta. Fixed records ke liye best hai!", "urdu": "ٹپل گول بریکٹ () سے بنتا ہے اور امیوٹیبل ہوتا ہے — ایک بار بن جائے تو تبدیل نہیں ہو سکتا۔ فکسڈ ریکارڈز کے لیے بہترین!", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 3 · TUPLES</div><h2>Lists <code>[]</code> vs Tuples <code>()</code></h2><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>List <code>[ ]</code></strong><br>Mutable — can add/edit/remove</div><div class=\"s-card orange\"><strong>Tuple <code>( )</code></strong><br>Immutable — locked safe pairs</div></div></div>"}, {"start": 55, "title": "Contact List Project", "roman": "Contact List mini-project mein har contact ko tuple bana kar list mein rakhte hain, aur for loop se clean print karte hain!", "urdu": "کانٹیکٹ لسٹ پروجیکٹ میں ہر کانٹیکٹ کو ٹپل بنا کر لسٹ میں رکھتے ہیں اور for لوپ سے صاف پرنٹ کرتے ہیں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 4 · MINI-PROJECT</div><h2>Contact List with Tuples inside a List</h2><div class=\"code-box\">contacts = [(<span class=\"str\">\"Ali\"</span>, <span class=\"str\">\"0300-123\"</span>), (<span class=\"str\">\"Sara\"</span>, <span class=\"str\">\"0321-456\"</span>)]<br><span class=\"kw\">for</span> name, phone <span class=\"kw\">in</span> contacts:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(name, <span class=\"str\">\"→\"</span>, phone)</div></div>"}];
+
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playBtn');
+const scrubber = document.getElementById('scrubber');
+const timeLbl = document.getElementById('timeLbl');
+const subBar = document.getElementById('subtitleBar');
+const sceneHost = document.getElementById('sceneHost');
+
+let activeChap = -1, showUrdu = false, speedIdx = 1;
+const SPEEDS = [0.75, 1, 1.25];
+let fallbackTimer = null, fallbackPlaying = false, usingFallback = false, currentTime = 0;
+
+function fmt(s) { return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`; }
+function renderChapters() {
+  document.getElementById('chapters').innerHTML = CHAPTERS.map((c,i) => `
+    <button class="ch-btn ${i===activeChap?'active':''}" onclick="seekTo(${c.start})">
+      <div class="ch-time">${fmt(c.start)}</div><div class="ch-title">${c.title}</div>
+    </button>`).join('');
+}
+function getChapIdx(t) {
+  let idx = 0;
+  for (let i = 0; i < CHAPTERS.length; i++) if (t >= CHAPTERS[i].start) idx = i;
+  return idx;
+}
+function syncUI(t) {
+  currentTime = Math.max(0, Math.min(DURATION, t));
+  scrubber.max = DURATION; scrubber.value = currentTime;
+  timeLbl.textContent = `${fmt(currentTime)} / ${fmt(DURATION)}`;
+  const idx = getChapIdx(currentTime);
+  if (idx !== activeChap) { activeChap = idx; sceneHost.innerHTML = CHAPTERS[idx].html; renderChapters(); }
+  subBar.textContent = showUrdu ? CHAPTERS[idx].urdu : CHAPTERS[idx].roman;
+  subBar.classList.toggle('urdu', showUrdu);
+}
+function stopFallback() { if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; } fallbackPlaying = false; }
+audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep lesson6_urdu_explainer.mp3 in the same folder for Urdu voiceover).'; });
+audio.addEventListener('timeupdate', () => { if (!usingFallback) syncUI(audio.currentTime); });
+audio.addEventListener('ended', () => { playBtn.textContent = '▶ Replay'; });
+function togglePlay() {
+  if (!usingFallback) {
+    if (audio.paused) audio.play().then(() => playBtn.textContent = '❚❚ Pause').catch(() => { usingFallback = true; togglePlay(); });
+    else { audio.pause(); playBtn.textContent = '▶ Play'; }
+  } else {
+    fallbackPlaying = !fallbackPlaying; playBtn.textContent = fallbackPlaying ? '❚❚ Pause' : '▶ Play';
+    if (fallbackPlaying) {
+      if (fallbackTimer) clearInterval(fallbackTimer);
+      fallbackTimer = setInterval(() => {
+        if (currentTime >= DURATION) { stopFallback(); playBtn.textContent = '▶ Replay'; return; }
+        syncUI(currentTime + 0.1 * SPEEDS[speedIdx]);
+      }, 100);
+    } else stopFallback();
+  }
+}
+function seekTo(t) { if (!usingFallback) audio.currentTime = t; syncUI(t); }
+playBtn.addEventListener('click', togglePlay);
+scrubber.addEventListener('input', () => seekTo(parseFloat(scrubber.value)));
+document.getElementById('langBtn').addEventListener('click', () => { showUrdu = !showUrdu; document.getElementById('langBtn').textContent = showUrdu ? 'Subtitles: اردو' : 'Subtitles: Roman Urdu'; syncUI(currentTime); });
+document.getElementById('speedBtn').addEventListener('click', () => { speedIdx = (speedIdx + 1) % SPEEDS.length; audio.playbackRate = SPEEDS[speedIdx]; document.getElementById('speedBtn').textContent = `Speed: ${SPEEDS[speedIdx]}x`; });
+document.getElementById('themeBtn').addEventListener('click', () => { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light'; });
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); } if (e.key === 't' || e.key === 'T') document.getElementById('themeBtn').click(); });
+syncUI(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIT CIT — Interactive Course Hub (Lessons 1–7)</title>
+<style>
+  :root {
+    --bg: #0b161b;
+    --bg-elev: #102028;
+    --bg-card: #13252e;
+    --border: #203b47;
+    --border-bright: #2e5464;
+    --text: #eef4f6;
+    --text-muted: #9eb5bc;
+    --text-dim: #6f8a94;
+    --cyan: #52d1c6;
+    --cyan-soft: rgba(82, 209, 198, 0.14);
+    --orange: #ef8a55;
+    --orange-soft: rgba(239, 138, 85, 0.14);
+    --green: #52d18f;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body.light {
+    --bg: #f4f7f8;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: #d5e0e4;
+    --border-bright: #b6c8cf;
+    --text: #102028;
+    --text-muted: #46606b;
+    --text-dim: #6a828c;
+    --cyan: #0d8a80;
+    --cyan-soft: rgba(13, 138, 128, 0.1);
+    --orange: #c95f27;
+    --orange-soft: rgba(201, 95, 39, 0.1);
+    --green: #168049;
+  }
+  * { box-sizing: border-box; }
+  html, html { scroll-behavior: smooth; }
+body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; }
+
+  /* Topbar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em;
+    color: var(--text-muted); text-transform: uppercase;
+  }
+  .brand-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .brand-bars span { display: block; width: 3px; height: 14px; background: var(--cyan); transform: skewX(-18deg); border-radius: 1px; }
+  .brand-bars span:nth-child(2) { height: 10px; opacity: 0.85; }
+  .brand-bars span:nth-child(3) { height: 13px; background: var(--orange); }
+  .top-actions { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); }
+  .chip-btn {
+    background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text);
+    padding: 6px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center;
+    padding: 46px 0 38px; border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 30px 0; } }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em; color: var(--cyan); text-transform: uppercase; margin-bottom: 10px; }
+  .hero h1 { margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.03em; }
+  .hero p { margin: 14px 0 0; font-size: 16.5px; line-height: 1.55; color: var(--text-muted); max-width: 600px; }
+  .meta-line { margin-top: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); letter-spacing: 0.06em; line-height: 1.6; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-bright);
+    background: var(--bg-card); color: var(--text); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #06201f; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-orange { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
+
+  /* Decorative hero bars */
+  .hero-graphic {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 28px 20px;
+  }
+  .bars-stage { display: flex; align-items: flex-end; gap: 10px; height: 96px; margin-bottom: 14px; }
+  .bars-stage div { width: 12px; border-radius: 3px 3px 0 0; background: var(--cyan); opacity: 0.85; }
+  .bars-stage div.b1 { height: 26%; opacity: 0.45; }
+  .bars-stage div.b2 { height: 42%; opacity: 0.6; }
+  .bars-stage div.b3 { height: 58%; background: var(--orange); opacity: 0.9; }
+  .bars-stage div.b4 { height: 78%; opacity: 0.85; }
+  .bars-stage div.b5 { height: 96%; background: var(--cyan); }
+  .bars-stage div.b6 { height: 68%; background: var(--orange); opacity: 0.75; }
+  .bars-label { font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.08em; text-align: center; }
+
+  /* Sections */
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 34px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .sec-head span { font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    border-top: 3px solid var(--cyan); transition: all 0.16s ease;
+  }
+  .card.orange-top { border-top-color: var(--orange); }
+  .card.green-top { border-top-color: var(--green); }
+  .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-kicker { font-family: var(--mono); font-size: 10.8px; letter-spacing: 0.14em; color: var(--orange); text-transform: uppercase; }
+  .badge {
+    font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 999px;
+    background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(82,209,198,0.28); white-space: nowrap;
+  }
+  .badge.green { background: rgba(82,209,143,0.12); color: var(--green); border-color: rgba(82,209,143,0.3); }
+  .card h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+  .card p { margin: 0; font-size: 13.8px; color: var(--text-muted); line-height: 1.5; flex: 1; }
+  .card-link { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); font-weight: 600; margin-top: 4px; display: inline-block; }
+  .card.orange-top .card-link { color: var(--orange); }
+
+  /* Instructor row */
+  .info-lines { font-family: var(--mono); font-size: 12.5px; color: var(--text-muted); line-height: 1.75; }
+
+  /* Host guide box */
+  .guide-box {
+    background: var(--bg-elev); border: 1px dashed var(--border-bright); border-radius: 10px;
+    padding: 18px 20px; margin-top: 30px; font-size: 13.5px; color: var(--text-muted); line-height: 1.6;
+  }
+  .guide-box code {
+    font-family: var(--mono); font-size: 12px; background: var(--cyan-soft); color: var(--cyan);
+    padding: 2px 6px; border-radius: 4px;
+  }
+
+  /* Card & button icons */
+  .ic { width: 15px; height: 15px; flex-shrink: 0; vertical-align: middle; }
+  .icon-box {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(82,209,198,0.08); color: rgba(145,214,208,0.88);
+    border: none; flex-shrink: 0;
+  }
+  .icon-box svg { width: 17px; height: 17px; opacity: 0.9; }
+  .icon-box.orange { background: rgba(239,138,85,0.08); color: rgba(232,175,142,0.9); }
+  .icon-box.green { background: rgba(82,209,143,0.08); color: rgba(142,217,178,0.9); }
+  body.light .icon-box { color: var(--cyan); background: rgba(13,138,128,0.08); }
+  body.light .icon-box.orange { color: var(--orange); background: rgba(201,95,39,0.08); }
+  body.light .icon-box.green { color: var(--green); background: rgba(22,128,73,0.08); }
+  .card-title-row { display: flex; align-items: center; gap: 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .legend-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+    background: var(--bg-elev); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+  }
+  .legend-pill svg { width: 13px; height: 13px; }
+  .mini-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .mini-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-dim);
+    background: var(--bg-elev); border: 1px solid var(--border); padding: 2px 7px; border-radius: 5px;
+  }
+  .mini-tag.has-video { color: rgba(142,217,178,0.92); border-color: rgba(82,209,143,0.18); background: rgba(82,209,143,0.06); }
+  .mini-tag.has-deck { color: rgba(145,214,208,0.92); border-color: rgba(82,209,198,0.18); background: rgba(82,209,198,0.06); }
+  .mini-tag.has-lab { color: rgba(232,175,142,0.92); border-color: rgba(239,138,85,0.18); background: rgba(239,138,85,0.06); }
+
+  /* Footer */
+  footer {
+    margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);
+  }
+
+  /* Lower-right floating GitHub repo pop-up */
+  .repo-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 999;
+    max-width: 290px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: toastIn 0.35s ease;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .repo-toast.hidden { display: none; }
+  .repo-toast-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .repo-toast-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--text); }
+  .repo-toast-close { background: transparent; border: none; color: var(--text-dim); font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+  .repo-toast-close:hover { color: var(--text); background: rgba(128,128,128,0.12); }
+  .repo-toast p { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+  .repo-toast-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(82,209,198,0.35);
+    border-radius: 7px; padding: 7px 11px; font-family: var(--mono); font-size: 11.5px;
+    font-weight: 600; text-decoration: none; transition: background 0.15s, border-color 0.15s;
+  }
+  .repo-toast-cta:hover { background: var(--cyan); color: #071418; border-color: var(--cyan); }
+  .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+  .card-sub-link { font-family: var(--mono); font-size: 11.5px; color: var(--green); text-decoration: none; }
+  .card-sub-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 520px) { .repo-toast { left: 14px; right: 14px; bottom: 14px; max-width: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars"><span></span><span></span><span></span></span>
+      <span>PYTHON · CIT COURSE HUB</span>
+    </div>
+    <div class="top-actions">
+      <span>LESSONS 1–7 · 7 DECKS · 7 URDU VIDEOS · 1 LAB</span>
+      <button class="chip-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">PYTHON FOUNDATIONS · CIT PROGRAM</div>
+      <h1>Python Foundations</h1>
+      <p>Interactive slide decks and a hands-on practice playground in one place—covering Python basics, variables, operators, loops, functions, lists, tuples, dictionaries, and sets.</p>
+      <div class="meta-line">
+        INSIDE ANY SLIDE DECK: ← / → NEXT &amp; BACK · G SLIDE OVERVIEW · T THEME
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#lessons"><span class="ic" style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span> Browse Lessons →</a>
+        <a class="btn" href="#labs" style="border-color:rgba(82,209,143,0.28); color:rgba(142,217,178,0.95);"><span class="ic" style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span> Urdu Explainers</a>
+        <a class="btn btn-orange" href="CIT_Python_Playground_W4_W10.html"><span class="ic" style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> Playground</a>
+      </div>
+    </div>
+    <div class="hero-graphic" aria-hidden="true">
+      <div class="bars-stage">
+        <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+        <div class="b4"></div><div class="b5"></div><div class="b6"></div>
+      </div>
+      <div class="bars-label">basics → logic → loops → functions → data</div>
+    </div>
+  </section>
+
+  <!-- TEACHING TEAM -->
+  <div class="sec-head">
+    <h2>Teaching Team</h2>
+    <span>Lead Trainer</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><div class="card-kicker">LEAD TRAINER</div><h3>Ali Hassan</h3></div></div>
+      <div class="info-lines">
+        Program: CIT — Intro to Python &amp; Practical AI Tools<br>
+        GitHub: <a href="https://github.com/alisafeer-hub" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); text-decoration:underline; text-underline-offset:3px;">github.com/alisafeer-hub</a><br>
+        LinkedIn: <a href="https://www.linkedin.com/in/alihassan22/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); text-decoration:underline; text-underline-offset:3px;">linkedin.com/in/alihassan22</a>
+      </div>
+    </div>
+    <div class="card orange-top">
+      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div><div class="card-kicker">STUDENT RESOURCES</div><h3>How to use this hub</h3></div></div>
+      <p>Open each lesson deck before or after class, press <strong>G</strong> to jump to any slide, and use the <strong>Python Playground</strong> to practice coding challenges, visualizers, and mini-projects right in your browser—zero installation required.</p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LABS -->
+  <div class="sec-head" id="labs">
+    <h2>Interactive Labs &amp; Practice</h2>
+    <span>Run Python right inside your browser</span>
+  </div>
+  <div class="grid-2">
+    <a class="card orange-top" href="CIT_Python_Playground_W4_W10.html">
+      <div class="card-top">
+        <div class="card-kicker">LESSONS 1–7 · OFFLINE INTERACTIVE LAB</div>
+        <span class="badge">14 challenges + 4 projects</span>
+      </div>
+      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>CIT Python Playground (L1–L7)</h3></div>
+      <p>Interactive concept visualizers, red-error decoder, type-casting lab, order-matters slider, trace table stepper, live Grade Calculator, Guessing Game, Contact List, Grade Tracker, and a free Python sandbox.</p>
+      <span class="card-link">Open Python Playground →</span>
+    </a>
+    <a class="card green-top" href="CIT_Week4_Explainer_Urdu.html">
+      <div class="card-top">
+        <div class="card-kicker">LESSON 1 · URDU EXPLAINER</div>
+        <span class="badge green">All 7 Lessons · Urdu Series</span>
+      </div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Python Basics — Urdu Visual Explainer</h3></div>
+      <p>Complete 3-part animated series (Basics, Setup &amp; VS Code, Bugs &amp; Practice 1–4) with Pakistani Urdu voiceover, Roman Urdu &amp; اردو subtitles, and auto-advance.</p>
+      <span class="card-link">▶ Play Urdu Explainer →</span>
+    </a>
+  </div>
+
+  <!-- COURSE LESSONS -->
+  <div class="sec-head" id="lessons">
+    <h2>Course Lessons (Lessons 1–7)</h2>
+    <span>Icons show what each lesson includes</span>
+  </div>
+  <div class="legend">
+    <span class="legend-pill" style="color:var(--cyan);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Interactive Slides</span>
+    <span class="legend-pill" style="color:var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg> Urdu Explainer Video</span>
+    <span class="legend-pill" style="color:var(--orange);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Coding Playground</span>
+  </div>
+  <div class="grid-3">
+    <a class="card" href="CIT_Week4_Interactive.html">
+      <div class="card-top"><div class="card-kicker">LESSON 1 · PYTHON START</div><span class="badge">15 slides</span></div>
+      <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Intro to Programming &amp; Python Basics</h3></div>
+      <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
+      <p>Recipes, case sensitivity, straight vs. curly quotes, text vs. math, reading red errors, VS Code setup, <code>print()</code>, and comments.</p>
+      <span class="card-link">Open deck →</span>
+    </a>
+    <a class="card" href="CIT_Week5_Interactive.html">
+      <div class="card-top"><div class="card-kicker">LESSON 2 · INTERACTIVE DECK</div><span class="badge">14 slides</span></div>
+      <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Variables, Data Types &amp; I/O</h3></div>
+      <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
+      <p>RAM sticky-note boxes, <code>snake_case</code> rules, <code>str/int/float/bool</code>, built-in vs. <code>def</code> functions, <code>input()</code> trap, type casting, f-strings, and Calculator labs.</p>
+      <span class="card-link">Open deck →</span>
+    </a>
+    <a class="card" href="CIT_Week6_Interactive.html">
+      <div class="card-top"><div class="card-kicker">LESSON 3 · INTERACTIVE DECK</div><span class="badge">13 slides</span></div>
+      <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Operators &amp; Decision-Making</h3></div>
+      <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
+      <p>Indentation &amp; PEP 8, <code>%</code>, <code>//</code>, PEMDAS, <code>==</code> vs <code>=</code>, truth tables, <code>if/elif/else</code>, order traps, nested trees, and the Grade &amp; Scholarship Calculator.</p>
+      <span class="card-link">Open deck →</span>
+    </a>
+    <div class="card">
+      <div class="card-top"><div class="card-kicker">LESSON 4 · INTERACTIVE DECK</div><span class="badge">10 slides</span></div>
+      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Loops &amp; Repetition</h3></div>
+      <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
+      <p><code>for</code> and <code>range()</code>, running totals, <code>while</code> loops, <code>break</code> vs <code>continue</code>, dry-run trace tables, and the Guessing Game.</p>
+      <div class="card-actions"><a class="card-sub-link" href="CIT_Lesson4_Explainer_Urdu.html">▶ Urdu Video</a><a class="card-link" href="CIT_Lesson4_Interactive.html" style="margin-top:0;">Open deck →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="card-kicker">LESSON 5 · INTERACTIVE DECK</div><span class="badge">10 slides</span></div>
+      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Functions, Return &amp; Scope</h3></div>
+      <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
+      <p><code>def</code> syntax, parameters vs arguments, <code>return</code> values vs <code>print()</code>, and local vs global variable scope.</p>
+      <div class="card-actions"><a class="card-sub-link" href="CIT_Lesson5_Explainer_Urdu.html">▶ Urdu Video</a><a class="card-link" href="CIT_Lesson5_Interactive.html" style="margin-top:0;">Open deck →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="card-kicker">LESSON 6 · INTERACTIVE DECK</div><span class="badge">10 slides</span></div>
+      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Lists, Tuples &amp; Contact List</h3></div>
+      <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
+      <p>Ordered collections, positive &amp; negative indexing, <code>append()</code>, tuples inside lists, and the Contact List mini-project.</p>
+      <div class="card-actions"><a class="card-sub-link" href="CIT_Lesson6_Explainer_Urdu.html">▶ Urdu Video</a><a class="card-link" href="CIT_Lesson6_Interactive.html" style="margin-top:0;">Open deck →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="card-kicker">LESSON 7 · INTERACTIVE DECK</div><span class="badge">10 slides</span></div>
+      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Dictionaries &amp; Sets</h3></div>
+      <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
+      <p>Key-value lookup, <code>.get()</code> vs <code>KeyError</code>, removing duplicates with <code>set()</code>, empty <code>set()</code> trap, and the Grade Tracker.</p>
+      <div class="card-actions"><a class="card-sub-link" href="CIT_Lesson7_Explainer_Urdu.html">▶ Urdu Video</a><a class="card-link" href="CIT_Lesson7_Interactive.html" style="margin-top:0;">Open deck →</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>CIT Course · Python Foundations</span>
+    <span>Shortcuts: T theme · All links work offline &amp; on GitHub Pages</span>
+  </footer>
+
+</div>
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    themeBtn.textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+  }
+  themeBtn.addEventListener('click', toggleTheme);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 't' || e.key === 'T') toggleTheme();
+  });
+</script>
+
+<aside class="repo-toast" id="repoToast" aria-label="Star on GitHub">
+  <div class="repo-toast-head">
+    <div class="repo-toast-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>Finding this helpful?</span>
+    </div>
+    <button class="repo-toast-close" id="repoToastClose" title="Dismiss" aria-label="Dismiss popup">×</button>
+  </div>
+  <p>Support the free CIT slides &amp; Urdu explainers by starring the repo on GitHub.</p>
+  <a class="repo-toast-cta" href="https://github.com/alisafeer-hub" target="_blank" rel="noopener noreferrer">★ Like / Star on GitHub →</a>
+</aside>
+<script>
+  (function() {
+    const toast = document.getElementById('repoToast');
+    const closeBtn = document.getElementById('repoToastClose');
+    if (toast && closeBtn) {
+      if (sessionStorage.getItem('repoToastDismissed') === '1') {
+        toast.classList.add('hidden');
+      }
+      closeBtn.addEventListener('click', () => {
+        toast.classList.add('hidden');
+        sessionStorage.setItem('repoToastDismissed', '1');
+      });
+    }
+  })();
+</script>
+</body>
+</html>

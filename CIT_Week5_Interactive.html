@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIT Lesson 2 — Variables, Data Types &amp; I/O (Interactive Slides)</title>
+<style>
+  :root {
+    --bg: #0b161b;
+    --bg-elev: #112028;
+    --bg-card: #13252e;
+    --bg-input: #0a1419;
+    --border: #203b47;
+    --border-bright: #2e5464;
+    --text: #eef4f6;
+    --text-muted: #9eb5bc;
+    --text-dim: #6f8a94;
+    --cyan: #52d1c6;
+    --cyan-soft: rgba(82, 209, 198, 0.14);
+    --cyan-glow: rgba(82, 209, 198, 0.28);
+    --orange: #ef8a55;
+    --orange-soft: rgba(239, 138, 85, 0.14);
+    --green: #52d18f;
+    --green-soft: rgba(82, 209, 143, 0.14);
+    --red: #f26d6d;
+    --red-soft: rgba(242, 109, 109, 0.14);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body.light {
+    --bg: #f4f7f8;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #eef3f5;
+    --border: #d5e0e4;
+    --border-bright: #b6c8cf;
+    --text: #102028;
+    --text-muted: #46606b;
+    --text-dim: #6a828c;
+    --cyan: #0d8a80;
+    --cyan-soft: rgba(13, 138, 128, 0.10);
+    --cyan-glow: rgba(13, 138, 128, 0.22);
+    --orange: #c95f27;
+    --orange-soft: rgba(201, 95, 39, 0.10);
+    --green: #168049;
+    --green-soft: rgba(22, 128, 73, 0.12);
+    --red: #c43b3b;
+    --red-soft: rgba(196, 59, 59, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 20px;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .brand-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 14px;
+  }
+  .brand-bars span {
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: var(--cyan);
+    transform: skewX(-18deg);
+    border-radius: 1px;
+  }
+  .brand-bars span:nth-child(2) { height: 10px; opacity: 0.85; }
+  .brand-bars span:nth-child(3) { height: 13px; background: var(--orange); }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.05em;
+  }
+  .icon-btn:hover { border-color: var(--cyan); color: var(--text); }
+  .icon-btn.active { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+  .counter { color: var(--text); font-weight: 600; }
+
+  /* Progress rail */
+  .progress-rail {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--orange));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Stage */
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+  .slide {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeSlide 0.22s ease;
+  }
+  .slide.active { display: flex; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  h1.slide-title {
+    margin: 0;
+    font-size: clamp(26px, 3.6vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .slide-sub {
+    margin: 6px 0 0;
+    font-size: clamp(14.5px, 1.35vw, 16.5px);
+    color: var(--text-muted);
+    max-width: 820px;
+    line-height: 1.5;
+  }
+
+  /* Takeaway bar */
+  .takeaway {
+    margin-top: 10px;
+    border-left: 3.5px solid var(--orange);
+    background: rgba(255,255,255,0.03);
+    padding: 12px 18px;
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    border-radius: 0 6px 6px 0;
+  }
+  body.light .takeaway { background: rgba(16, 32, 40, 0.04); }
+  .takeaway strong { color: var(--text); }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 860px) {
+    .grid-2, .grid-2-eq, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .app { padding: 0 14px 16px; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card.orange-top { border-top: 3px solid var(--orange); }
+  .card.cyan-top { border-top: 3px solid var(--cyan); }
+  .card.green-top { border-top: 3px solid var(--green); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+  .card p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+  .card.interactive { cursor: pointer; transition: all 0.16s ease; }
+  .card.interactive:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .card.interactive.selected {
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+    box-shadow: 0 0 0 1px var(--cyan-glow);
+  }
+
+  /* Hero */
+  .hero {
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: 36px 0 14px; gap: 16px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    background: var(--cyan-soft); border: 1px solid var(--cyan-glow);
+    font-family: var(--mono); font-size: 12px; color: var(--cyan); letter-spacing: 0.08em;
+  }
+  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0; letter-spacing: -0.03em; }
+  .hero .accent { color: var(--cyan); }
+  .hero p { font-size: 17px; color: var(--text-muted); max-width: 680px; margin: 0; line-height: 1.55; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 16px; border-radius: 7px; border: 1px solid var(--border-bright);
+    background: var(--bg-card); color: var(--text); font-family: var(--sans);
+    font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #082022; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-orange { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
+  .btn-orange:hover { background: rgba(239, 138, 85, 0.24); }
+  .btn-sm { padding: 6px 12px; font-size: 12px; font-family: var(--mono); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Inputs */
+  .field-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .field-row label { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+  input[type="text"], input[type="number"], select {
+    background: var(--bg-input); border: 1px solid var(--border-bright);
+    color: var(--text); font-family: var(--mono); font-size: 14px;
+    padding: 9px 12px; border-radius: 7px; outline: none; width: 100%;
+  }
+  input[type="text"]:focus, input[type="number"]:focus, select:focus { border-color: var(--cyan); }
+
+  /* Code / terminal */
+  .code-pre {
+    background: var(--bg-input); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 14px; font-family: var(--mono);
+    font-size: 13.5px; line-height: 1.55; color: var(--text);
+    overflow-x: auto; margin: 8px 0 0; white-space: pre-wrap;
+  }
+  .kw { color: var(--cyan); font-weight: 600; }
+  .str { color: #f4b876; }
+  body.light .str { color: #b5541a; }
+  .cm { color: var(--text-dim); font-style: italic; }
+  .num { color: #8ad6ff; }
+  body.light .num { color: #0a58a8; }
+
+  .code-panel {
+    background: var(--bg-input); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border); font-family: var(--mono);
+    font-size: 11.5px; color: var(--text-muted); gap: 8px; flex-wrap: wrap;
+  }
+  textarea.code-editor {
+    width: 100%; min-height: 165px; background: transparent; border: none;
+    color: var(--text); font-family: var(--mono); font-size: 13.5px;
+    line-height: 1.55; padding: 13px; resize: vertical; outline: none; tab-size: 4;
+  }
+  .code-actions {
+    display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+    border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .terminal {
+    background: #070e12; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-height: 160px;
+  }
+  body.light .terminal { background: #142229; }
+  .terminal-body {
+    padding: 13px; font-family: var(--mono); font-size: 13px; line-height: 1.55;
+    color: #d7eaef; white-space: pre-wrap; flex: 1; overflow-y: auto; max-height: 240px;
+  }
+  .term-err { color: #ff8c8c; }
+  .term-ok { color: #6ae6a5; }
+  .term-dim { color: #7e98a3; }
+
+  /* Inline badge */
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 11px;
+    padding: 2px 8px; border-radius: 999px; background: var(--cyan-soft);
+    color: var(--cyan); border: 1px solid var(--cyan-glow);
+  }
+  .badge.orange { background: var(--orange-soft); color: var(--orange); border-color: rgba(239,138,85,0.4); }
+  .badge.green { background: var(--green-soft); color: var(--green); border-color: rgba(82,209,143,0.4); }
+  .badge.red { background: var(--red-soft); color: var(--red); border-color: rgba(242,109,109,0.4); }
+
+  /* Status banner */
+  .status-banner {
+    padding: 10px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.45;
+    display: none; border: 1px solid transparent; margin-top: 10px;
+  }
+  .status-banner.show { display: block; }
+  .status-banner.pass { background: var(--green-soft); border-color: rgba(82,209,143,0.45); color: var(--green); }
+  .status-banner.fail { background: var(--red-soft); border-color: rgba(242,109,109,0.45); color: var(--red); }
+  .status-banner.hint { background: var(--orange-soft); border-color: rgba(239,138,85,0.45); color: var(--orange); }
+
+  /* RAM memory visualizer */
+  .ram-stage {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 18px;
+  }
+  @media (max-width: 640px) { .ram-stage { grid-template-columns: 1fr; text-align: center; } }
+  .sticky-note {
+    background: #fef08a; color: #1f2937; padding: 12px 14px; border-radius: 4px;
+    font-family: var(--mono); font-weight: 700; font-size: 15px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.28); transform: rotate(-1.5deg); text-align: center;
+  }
+  .ram-box {
+    background: var(--bg-card); border: 2px solid var(--cyan); border-radius: 10px;
+    padding: 14px; text-align: center; font-family: var(--mono);
+  }
+  .ram-val { font-size: 24px; font-weight: 800; color: var(--cyan); margin: 4px 0; }
+  .ram-arrow { font-family: var(--mono); font-size: 22px; color: var(--orange); text-align: center; }
+
+  /* Quiz */
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; background: var(--bg-input);
+    border: 1px solid var(--border); color: var(--text); padding: 9px 12px;
+    border-radius: 7px; font-family: var(--mono); font-size: 13px; cursor: pointer;
+    margin-top: 7px; transition: all 0.14s ease;
+  }
+  .quiz-opt:hover { border-color: var(--cyan); }
+  .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+  /* Checklist */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
+    padding: 12px 15px; cursor: pointer; margin-bottom: 9px; transition: border-color 0.15s ease;
+  }
+  .check-item:hover { border-color: var(--cyan); }
+  .check-item.done { border-color: rgba(82,209,143,0.5); background: var(--green-soft); }
+  .check-box {
+    width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    margin-top: 2px; font-size: 12px; color: #082022; font-weight: 800;
+  }
+  .check-item.done .check-box { background: var(--green); border-color: var(--green); }
+
+  /* Footer nav */
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); gap: 12px;
+  }
+  .nav-hint { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-align: center; }
+
+  /* Notes drawer & overview modal */
+  .drawer {
+    position: fixed; right: 20px; bottom: 72px; width: min(440px, calc(100vw - 40px));
+    max-height: 50vh; overflow-y: auto; background: var(--bg-elev);
+    border: 1px solid var(--border-bright); border-top: 3px solid var(--orange);
+    border-radius: 10px; padding: 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    display: none; z-index: 40;
+  }
+  .drawer.open { display: block; }
+  .drawer h4 { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; }
+  .drawer p, .drawer li { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin: 4px 0; }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(4,10,13,0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: min(920px, 100%); max-height: 82vh; overflow-y: auto;
+    background: var(--bg-elev); border: 1px solid var(--border-bright); border-radius: 12px; padding: 20px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .ov-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; cursor: pointer; text-align: left; color: var(--text); transition: all 0.15s ease;
+  }
+  .ov-card:hover { border-color: var(--cyan); }
+  .ov-card.current { border-color: var(--orange); background: var(--orange-soft); }
+  .ov-num { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+  .ov-title { font-size: 13.5px; font-weight: 600; margin-top: 4px; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars"><span></span><span></span><span></span></span>
+      <span>CIT PYTHON · LESSON 2</span>
+    </div>
+    <div class="top-right">
+      <a class="icon-btn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;" title="Back to Course Hub">← Hub</a>
+      <a class="icon-btn" href="CIT_Week5_Explainer_Urdu.html" style="text-decoration:none; display:inline-flex; align-items:center; border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 2 Urdu Visual Explainers">▶ Video (Urdu)</a>
+      <button class="icon-btn" id="overviewBtn" title="Slide Overview (G)">G · Grid</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
+      <span class="counter" id="slideCounter">01 / 14</span>
+    </div>
+  </header>
+
+  <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active" data-title="Welcome &amp; Roadmap">
+      <div class="hero">
+        <span class="hero-badge">LESSON 2 · ABSOLUTE BEGINNER PYTHON</span>
+        <h1>Variables, <span class="accent">Data Types</span><br>&amp; User Input / Output</h1>
+        <p>Today we teach Python how to <strong>remember information in RAM</strong>, tell different kinds of data apart, package actions inside <strong>functions</strong>, and talk back and forth with a user.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goSlide(1)">Start Lesson →</button>
+          <button class="btn btn-orange" onclick="goSlide(10)">Jump to Calculator Lab</button>
+          <button class="btn" onclick="toggleOverview()">View All 14 Slides</button>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="card cyan-top"><h3>1. Variables</h3><p>Sticky notes pointing to storage boxes in RAM memory.</p></div>
+        <div class="card orange-top"><h3>2. Data Types</h3><p><code>str</code>, <code>int</code>, <code>float</code>, and <code>bool</code> bins.</p></div>
+        <div class="card cyan-top"><h3>3. Functions &amp; I/O</h3><p><code>input()</code> text trap, type casting, f-strings &amp; <code>def</code>.</p></div>
+        <div class="card green-top"><h3>4. Live Projects</h3><p>Build a simple Python Calculator two different ways.</p></div>
+      </div>
+      <div class="takeaway"><strong>Class Goal:</strong> By the end of this deck, you'll be able to store user input safely, convert text into numbers, and build a working calculator in Python.</div>
+    </section>
+
+    <!-- SLIDE 2: WHAT IS A VARIABLE -->
+    <section class="slide" data-title="What is a Variable? (RAM)">
+      <div>
+        <div class="eyebrow">02 · MEMORY &amp; ASSIGNMENT</div>
+        <h1 class="slide-title">What is a Variable?</h1>
+        <p class="slide-sub">Think of <strong>RAM</strong> as your computer's short-term memory worktable. A variable name is a <strong>sticky note</strong> (Stack) pointing to a <strong>storage box</strong> (Heap) holding the value.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Try Updating the Variable</h3>
+          <div class="field-row">
+            <label for="varNameInput">Variable Name (sticky note label)</label>
+            <input type="text" id="varNameInput" value="age">
+          </div>
+          <div class="field-row">
+            <label for="varValInput">Value (put inside the box)</label>
+            <input type="text" id="varValInput" value="20">
+          </div>
+          <div class="chip-row">
+            <button class="btn btn-sm" onclick="setVarDemo('age','20')">age = 20</button>
+            <button class="btn btn-sm" onclick="setVarDemo('score','100')">score = 100</button>
+            <button class="btn btn-sm" onclick="setVarDemo('student_name','&quot;Ali&quot;')">student_name = "Ali"</button>
+            <button class="btn btn-sm" onclick="setVarDemo('age','21')">Reassign age = 21</button>
+          </div>
+          <div class="code-pre" id="varCodeOut"><span class="kw">age</span> = <span class="num">20</span></div>
+        </div>
+        <div class="card">
+          <h3>Inside Your Computer's RAM</h3>
+          <div class="ram-stage" style="margin-top:8px;">
+            <div>
+              <div class="eyebrow" style="text-align:center;">STACK (LABEL)</div>
+              <div class="sticky-note" id="stickyLabel">age</div>
+            </div>
+            <div class="ram-arrow">→</div>
+            <div class="ram-box">
+              <div class="eyebrow">HEAP (STORAGE BOX)</div>
+              <div class="ram-val" id="heapValue">20</div>
+              <div style="font-size:11.5px; color:var(--text-dim);" id="heapType">type: int</div>
+            </div>
+          </div>
+          <p style="margin-top:12px;">In Python, <code>=</code> does <strong>NOT</strong> mean "equals" like in math class. It is the <strong>ASSIGNMENT operator</strong>: <em>"Take what's on the right, and put it inside the box labeled on the left."</em></p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Key Rule:</strong> When you reassign <code>age = 21</code>, Python replaces the old value inside the box — the sticky note now points to <code>21</code>.</div>
+    </section>
+
+    <!-- SLIDE 3: VARIABLE NAMING RULES -->
+    <section class="slide" data-title="Variable Naming Rules">
+      <div>
+        <div class="eyebrow">03 · SNAKE_CASE &amp; RULES</div>
+        <h1 class="slide-title">Variable Naming Conventions</h1>
+        <p class="slide-sub">Follow these four rules so Python understands your variable names — and humans can read your code instantly.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card cyan-top"><h3>1. Use <code>snake_case</code></h3><p>Lowercase words joined by underscores: <code>user_name</code>, <code>total_price</code>.</p></div>
+        <div class="card orange-top"><h3>2. No Leading Digits</h3><p><code>1st_place</code> crashes! Put digits later: <code>place_1</code>.</p></div>
+        <div class="card cyan-top"><h3>3. No Spaces/Symbols</h3><p>Avoid spaces, <code>$</code>, <code>@</code>, <code>!</code>, or hyphens <code>-</code>.</p></div>
+        <div class="card orange-top"><h3>4. Case &amp; Keywords</h3><p><code>age</code>, <code>Age</code>, <code>AGE</code> are 3 different boxes. Don't use <code>print</code>, <code>input</code>, or <code>def</code>.</p></div>
+      </div>
+      <div class="card">
+        <h3>Interactive Name Checker — Is this a good Python variable name?</h3>
+        <div class="chip-row" style="margin:10px 0;">
+          <input type="text" id="nameCheckInput" placeholder="Try: 1st_place, first_name, total-price, print, user_age" style="flex:1; min-width:220px;">
+          <button class="btn btn-primary" onclick="checkVarName()">Check Name</button>
+        </div>
+        <div class="chip-row">
+          <button class="btn btn-sm" onclick="testNamePreset('user_total_score')">user_total_score</button>
+          <button class="btn btn-sm" onclick="testNamePreset('1st_place')">1st_place</button>
+          <button class="btn btn-sm" onclick="testNamePreset('total-price')">total-price</button>
+          <button class="btn btn-sm" onclick="testNamePreset('print')">print</button>
+          <button class="btn btn-sm" onclick="testNamePreset('x')">x</button>
+          <button class="btn btn-sm" onclick="testNamePreset('first name')">first name</button>
+        </div>
+        <div class="status-banner" id="nameCheckResult"></div>
+      </div>
+      <div class="takeaway"><strong>Pro Tip:</strong> Prefer <code>first_name = "Ali"</code> over <code>x = "Ali"</code>. Descriptive names save you hours when debugging later.</div>
+    </section>
+
+    <!-- SLIDE 4: CORE DATA TYPES -->
+    <section class="slide" data-title="Core Data Types">
+      <div>
+        <div class="eyebrow">04 · SORTING INTO BINS</div>
+        <h1 class="slide-title">The 4 Core Data Types</h1>
+        <p class="slide-sub">Computers store different kinds of information differently in memory. Click any card below to inspect real examples.</p>
+      </div>
+      <div class="grid-4" id="typeCards">
+        <div class="card interactive cyan-top selected" onclick="selectTypeCard(0, this)">
+          <span class="badge">str</span>
+          <h3 style="margin-top:8px;">String (Text)</h3>
+          <p>Anything inside quotes — even numbers like <code>"123"</code> or <code>"42"</code>!</p>
+        </div>
+        <div class="card interactive orange-top" onclick="selectTypeCard(1, this)">
+          <span class="badge orange">int</span>
+          <h3 style="margin-top:8px;">Integer</h3>
+          <p>Whole counting numbers with <strong>no decimal point</strong>: <code>5</code>, <code>-10</code>, <code>0</code>.</p>
+        </div>
+        <div class="card interactive cyan-top" onclick="selectTypeCard(2, this)">
+          <span class="badge">float</span>
+          <h3 style="margin-top:8px;">Float (Decimal)</h3>
+          <p>Numbers <strong>with</strong> a decimal point: <code>3.14</code>, <code>19.99</code>, <code>0.0</code>.</p></div>
+        <div class="card interactive green-top" onclick="selectTypeCard(3, this)">
+          <span class="badge green">bool</span>
+          <h3 style="margin-top:8px;">Boolean (Flag)</h3>
+          <p>Only <code>True</code> or <code>False</code> — <strong>must be capitalized!</strong></p>
+        </div>
+      </div>
+      <div class="card" id="typeDetailBox">
+        <h3 id="typeDetailTitle">String (<code>str</code>) — Plain Text</h3>
+        <p id="typeDetailDesc">Quotes turn <strong>ANYTHING</strong> into text. You cannot do real math with <code>"42"</code> until you convert it to a number.</p>
+        <div class="code-pre" id="typeDetailCode">name = <span class="str">"Ayesha"</span>
+zip_code = <span class="str">"75270"</span>   <span class="cm"># text, NOT math!</span>
+print(type(zip_code))  <span class="cm"># &lt;class 'str'&gt;</span></div>
+      </div>
+      <div class="takeaway"><strong>Classroom Drill:</strong> Is <code>42</code> an integer or a string? <strong>int</strong>. What about <code>"42"</code>? <strong>str</strong> — quotes always win!</div>
+    </section>
+
+    <!-- SLIDE 5: CLASSIFY THE TYPE QUIZ -->
+    <section class="slide" data-title="Quick Drill: Spot the Type">
+      <div>
+        <div class="eyebrow">05 · INTERACTIVE DRILL</div>
+        <h1 class="slide-title">Quick Check: Which Data Type Is It?</h1>
+        <p class="slide-sub">Click the right Python type for each value — watch out for quotes and capitalization!</p>
+      </div>
+      <div class="grid-3" id="typeQuizGrid"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <span style="font-family:var(--mono); font-size:13px; color:var(--cyan);" id="typeQuizScore">Score: 0 / 6 answered</span>
+        <button class="btn btn-sm" onclick="resetTypeQuiz()">Reset Quiz</button>
+      </div>
+      <div class="takeaway"><strong>Remember:</strong> <code>x = "5"</code> and <code>y = 5</code> are <strong>NOT</strong> identical. One is text (<code>str</code>), and the other is a number (<code>int</code>).</div>
+    </section>
+
+    <!-- SLIDE 6: BUILT-IN VS USER-DEFINED FUNCTIONS -->
+    <section class="slide" data-title="Functions: Built-in vs def">
+      <div>
+        <div class="eyebrow">06 · ACTION RECIPES</div>
+        <h1 class="slide-title">What is a Function?</h1>
+        <p class="slide-sub">A function is a <strong>pre-packaged action recipe</strong>: give it inputs (arguments), it runs instructions, and returns or prints a result.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge">BUILT-IN FUNCTIONS</span>
+          <h3 style="margin-top:8px;">Already Ready in Python</h3>
+          <p>Click any built-in tool to see what it does:</p>
+          <div class="chip-row" style="margin:10px 0;">
+            <button class="btn btn-sm" onclick="showBuiltin('print')">print()</button>
+            <button class="btn btn-sm" onclick="showBuiltin('input')">input()</button>
+            <button class="btn btn-sm" onclick="showBuiltin('type')">type()</button>
+            <button class="btn btn-sm" onclick="showBuiltin('int')">int()</button>
+            <button class="btn btn-sm" onclick="showBuiltin('float')">float()</button>
+            <button class="btn btn-sm" onclick="showBuiltin('str')">str()</button>
+          </div>
+          <div class="code-pre" id="builtinOut"><span class="kw">print</span>(<span class="str">"Hello"</span>)
+<span class="cm"># Displays text on the terminal screen.</span></div>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">USER-DEFINED (def)</span>
+          <h3 style="margin-top:8px;">Your Own Custom Recipe</h3>
+          <p>Create reusable actions with the <code>def</code> keyword, a colon <code>:</code>, and indented code:</p>
+          <div class="code-pre"><span class="kw">def</span> greet_user(name):
+    print(<span class="str">f"Hello, {name}!"</span>)
+
+greet_user(<span class="str">"Hamza"</span>)  <span class="cm"># Calls our recipe</span></div>
+          <div class="chip-row" style="margin-top:10px; align-items:center;">
+            <input type="text" id="greetInput" value="Hamza" style="max-width:190px;" placeholder="Type a name">
+            <button class="btn btn-orange btn-sm" onclick="runGreetDemo()">Run greet_user()</button>
+          </div>
+          <div id="greetOut" style="font-family:var(--mono); font-size:13px; color:var(--green); margin-top:8px;">→ Output: Hello, Hamza!</div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Anatomy of <code>def</code>:</strong> Don't forget the <strong>parentheses <code>()</code></strong>, the <strong>colon <code>:</code></strong> at the end of line 1, and <strong>indentation</strong> on the next line!</div>
+    </section>
+
+    <!-- SLIDE 7: THE INPUT() TEXT TRAP -->
+    <section class="slide" data-title="The input() Text Trap">
+      <div>
+        <div class="eyebrow">07 · #1 BEGINNER TRAP</div>
+        <h1 class="slide-title">Warning: <code>input()</code> Always Returns Text!</h1>
+        <p class="slide-sub">Even if a user types numbers, Python hands them to you inside quotes as a <strong>string</strong>. Watch what happens when you add them without converting:</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Simulate User Typing</h3>
+          <div class="grid-2-eq">
+            <div class="field-row">
+              <label for="trapA">First number typed:</label>
+              <input type="text" id="trapA" value="5" oninput="updateTrapDemo()">
+            </div>
+            <div class="field-row">
+              <label for="trapB">Second number typed:</label>
+              <input type="text" id="trapB" value="5" oninput="updateTrapDemo()">
+            </div>
+          </div>
+          <div class="chip-row" style="margin-top:4px;">
+            <button class="btn btn-primary btn-sm" id="trapModeRaw" onclick="setTrapMode(false)">Without Casting (Trap!)</button>
+            <button class="btn btn-sm" id="trapModeCast" onclick="setTrapMode(true)">With float() Casting (Fix!)</button>
+          </div>
+          <div class="code-pre" id="trapCode">a = input(<span class="str">"First: "</span>)   <span class="cm"># "5" (str)</span>
+b = input(<span class="str">"Second: "</span>)  <span class="cm"># "5" (str)</span>
+print(a + b)</div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--red);" id="trapOutputCard">
+          <span class="badge red" id="trapBadge">STRING CONCATENATION</span>
+          <h3 style="margin-top:10px;" id="trapResultTitle">"5" + "5" = "55"</h3>
+          <p id="trapExplain">Python glued the two text strings together side by side instead of adding them! That's called <strong>string concatenation</strong>.</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Golden Rule:</strong> Whenever you need math from <code>input()</code>, wrap it immediately: <code>num = float(input("Enter a number: "))</code>.</div>
+    </section>
+
+    <!-- SLIDE 8: TYPE CASTING LAB -->
+    <section class="slide" data-title="Type Casting (int/float/str)">
+      <div>
+        <div class="eyebrow">08 · TYPE CONVERSION</div>
+        <h1 class="slide-title">Type Casting Converter Lab</h1>
+        <p class="slide-sub">Test converting any value with <code>int()</code>, <code>float()</code>, or <code>str()</code> — including cases that trigger a <code>ValueError</code>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field-row">
+            <label for="castInput">Enter a value (try: 42, 3.14, 19.99, hello, True)</label>
+            <input type="text" id="castInput" value="42" oninput="runCastLab()">
+          </div>
+          <div class="chip-row">
+            <button class="btn btn-sm" onclick="setCastVal('42')">"42"</button>
+            <button class="btn btn-sm" onclick="setCastVal('3.14')">"3.14"</button>
+            <button class="btn btn-sm" onclick="setCastVal('hello')">"hello"</button>
+            <button class="btn btn-sm" onclick="setCastVal('100')">"100"</button>
+            <button class="btn btn-sm" onclick="setCastVal('0')">"0"</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card cyan-top">
+            <div class="eyebrow">int(val)</div>
+            <div style="font-family:var(--mono); font-size:18px; font-weight:700; margin:6px 0;" id="castInt">42</div>
+            <p id="castIntNote" style="font-size:12.5px;">Whole number</p>
+          </div>
+          <div class="card orange-top">
+            <div class="eyebrow">float(val)</div>
+            <div style="font-family:var(--mono); font-size:18px; font-weight:700; margin:6px 0;" id="castFloat">42.0</div>
+            <p id="castFloatNote" style="font-size:12.5px;">Decimal number</p>
+          </div>
+          <div class="card green-top">
+            <div class="eyebrow">str(val)</div>
+            <div style="font-family:var(--mono); font-size:18px; font-weight:700; margin:6px 0;" id="castStr">"42"</div>
+            <p id="castStrNote" style="font-size:12.5px;">Always works!</p>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Watch out:</strong> Calling <code>int("3.14")</code> or <code>int("hello")</code> crashes with a <code>ValueError</code>. Use <code>float()</code> when decimals are possible!</div>
+    </section>
+
+    <!-- SLIDE 9: F-STRINGS -->
+    <section class="slide" data-title="Formatting with f-Strings">
+      <div>
+        <div class="eyebrow">09 · CLEAN OUTPUT</div>
+        <h1 class="slide-title">Formatting Output with f-Strings</h1>
+        <p class="slide-sub">Put the letter <code>f</code> right before the opening quote, then drop any variable inside curly braces <code>{ }</code>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Live f-String Builder</h3>
+          <div class="grid-2-eq">
+            <div class="field-row">
+              <label for="fName">student_name</label>
+              <input type="text" id="fName" value="Sara" oninput="updateFString()">
+            </div>
+            <div class="field-row">
+              <label for="fScore">score</label>
+              <input type="number" id="fScore" value="95" oninput="updateFString()">
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px; cursor:pointer; margin-top:4px;">
+            <input type="checkbox" id="fToggle" checked onchange="updateFString()"> Include the <code>f</code> before quotes
+          </label>
+          <div class="code-pre" id="fCode">print(<span class="str">f"Great job, {student_name}! Your score is {score}."</span>)</div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>TERMINAL OUTPUT</span><span id="fBadge" class="badge green">f-string ON</span></div>
+          <div class="terminal-body" id="fOut">Great job, Sara! Your score is 95.</div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Classic Mistake:</strong> Forgetting the <code>f</code> before quotes prints the literal text <code>{student_name}</code> instead of the variable's value!</div>
+    </section>
+
+    <!-- SLIDE 10: CODING CHALLENGE 1 -->
+    <section class="slide" data-title="Challenge: Fix the Variables">
+      <div>
+        <div class="eyebrow">10 · HANDS-ON CHALLENGE 1</div>
+        <h1 class="slide-title">Fix the Broken Student Card Script</h1>
+        <p class="slide-sub">Edit the code below to fix the naming error, cast the age to <code>int</code>, and print an f-string. Then click <strong>Run Code</strong>!</p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header"><span>student_card.py</span><span class="badge">EDIT &amp; RUN</span></div>
+          <textarea class="code-editor" id="ch1Editor"># Fix 3 bugs below:
+# 1. Invalid variable name (starts with digit)
+# 2. Missing f before quotes
+# 3. Un-capitalized boolean
+1st_name = "Bilal"
+age = 19
+is_enrolled = true
+print("Student: {1st_name}, Age: {age}, Active: {is_enrolled}")</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="runChallenge(1)">▶ Run &amp; Check</button>
+            <button class="btn btn-sm" onclick="showHint(1)">Hint</button>
+            <button class="btn btn-sm" onclick="resetChallenge(1)">Reset</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>OUTPUT</span></div>
+          <div class="terminal-body" id="ch1Out"><span class="term-dim">Click "Run &amp; Check" to test your Python code.</span></div>
+        </div>
+      </div>
+      <div class="status-banner" id="ch1Banner"></div>
+      <div class="takeaway"><strong>Checklist:</strong> Variable starts with a letter (like <code>first_name</code>), boolean is capitalized (<code>True</code>), and string has <code>f"..."</code>.</div>
+    </section>
+
+    <!-- SLIDE 11: HANDS-ON CALCULATOR (NOTES 1) -->
+    <section class="slide" data-title="Lab: Simple Calculator">
+      <div>
+        <div class="eyebrow">11 · HANDS-ON PROJECT (VS CODE)</div>
+        <h1 class="slide-title">Build a Simple Python Calculator</h1>
+        <p class="slide-sub">Test the live 3-step calculator from class notes: (1) collect &amp; cast inputs, (2) calculate, (3) print with f-strings.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Interactive <code>calculator.py</code> Simulator</h3>
+          <div class="grid-2-eq">
+            <div class="field-row">
+              <label for="calcN1">num1 = float(input("Enter first number: "))</label>
+              <input type="number" id="calcN1" value="12" step="any" oninput="runCalcSim()">
+            </div>
+            <div class="field-row">
+              <label for="calcN2">num2 = float(input("Enter second number: "))</label>
+              <input type="number" id="calcN2" value="4" step="any" oninput="runCalcSim()">
+            </div>
+          </div>
+          <div class="code-pre"><span class="cm"># Simple Python Calculator</span>
+num1 = float(input(<span class="str">"Enter first number: "</span>))
+num2 = float(input(<span class="str">"Enter second number: "</span>))
+addition = num1 + num2
+multiplication = num1 * num2
+print(<span class="str">f"Addition result: {addition}"</span>)
+print(<span class="str">f"Multiplication result: {multiplication}"</span>)</div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>calculator.py · TERMINAL</span></div>
+          <div class="terminal-body" id="calcOut"></div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Try in VS Code:</strong> Create <code>calculator.py</code>, run it in your terminal, and try adding <code>subtraction = num1 - num2</code> and <code>division = num1 / num2</code>!</div>
+    </section>
+
+    <!-- SLIDE 12: LEVEL-UP CALCULATOR WITH FUNCTIONS -->
+    <section class="slide" data-title="Level-Up: def Calculator">
+      <div>
+        <div class="eyebrow">12 · HANDS-ON CHALLENGE 2 (FUNCTIONS)</div>
+        <h1 class="slide-title">Calculator with Custom Functions</h1>
+        <p class="slide-sub">Upgrade your calculator using <code>def</code> functions that <code>return</code> answers — just like <code>CIT_Lesson2_Notes2.txt</code>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header"><span>calculator_fn.py</span><span class="badge orange">ADD SUBTRACT</span></div>
+          <textarea class="code-editor" id="ch2Editor">def add_numbers(a, b):
+    return a + b
+
+def multiply_numbers(a, b):
+    return a * b
+
+n1 = 10
+n2 = 5
+sum_result = add_numbers(n1, n2)
+mult_result = multiply_numbers(n1, n2)
+print(f"The sum of {n1} and {n2} is: {sum_result}")
+print(f"The product of {n1} and {n2} is: {mult_result}")</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="runChallenge(2)">▶ Run Code</button>
+            <button class="btn btn-sm" onclick="showHint(2)">Add Subtract Example</button>
+            <button class="btn btn-sm" onclick="resetChallenge(2)">Reset</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>OUTPUT</span></div>
+          <div class="terminal-body" id="ch2Out"><span class="term-dim">Click "Run Code" to execute your functions.</span></div>
+        </div>
+      </div>
+      <div class="status-banner" id="ch2Banner"></div>
+      <div class="takeaway"><strong>Classroom Sprint (15 min):</strong> Write <code>subtract_numbers(a, b)</code> and <code>divide_numbers(a, b)</code> in VS Code and test them with <code>n1 = 10, n2 = 5</code>.</div>
+    </section>
+
+    <!-- SLIDE 13: SPOT THE BUG -->
+    <section class="slide" data-title="Spot the Syntax Error">
+      <div>
+        <div class="eyebrow">13 · DEBUGGING PRACTICE</div>
+        <h1 class="slide-title">Spot the Common Beginner Bug</h1>
+        <p class="slide-sub">Click each broken snippet to reveal what went wrong and how to fix it.</p>
+      </div>
+      <div class="grid-2-eq" id="bugCards"></div>
+      <div class="takeaway"><strong>Good Habit:</strong> Read the <strong>last line</strong> of every red error first — Python tells you the exact mistake (<code>SyntaxError</code>, <code>NameError</code>, or <code>ValueError</code>).</div>
+    </section>
+
+    <!-- SLIDE 14: WRAP-UP & LESSON 3 BRIDGE -->
+    <section class="slide" data-title="Wrap-Up &amp; Lesson 3">
+      <div>
+        <div class="eyebrow">14 · CHECKLIST &amp; NEXT WEEK</div>
+        <h1 class="slide-title">Lesson 2 Wrap-Up &amp; Self-Check</h1>
+        <p class="slide-sub">Tick off each skill you practiced today before we move into <strong>Operators &amp; Decision-Making (<code>if/elif/else</code>)</strong> in Lesson 3.</p>
+      </div>
+      <div class="grid-2">
+        <div id="wrapChecklist"></div>
+        <div class="card orange-top">
+          <span class="badge orange">NEXT: LESSON 3</span>
+          <h3 style="margin-top:10px;">Coming Up Next Week</h3>
+          <p style="margin-bottom:10px;">Now that your programs can store data and read user input, Lesson 3 teaches Python how to <strong>think and make decisions</strong>:</p>
+          <ul style="margin:0; padding-left:18px; color:var(--text-muted); font-size:14px; line-height:1.7;">
+            <li>Arithmetic operators: <code>+ - * / // % **</code></li>
+            <li>Comparison: <code>==</code> vs <code>=</code> (biggest trap!)</li>
+            <li>Logic gates: <code>and</code>, <code>or</code>, <code>not</code></li>
+            <li><code>if / elif / else</code> &amp; Grade Calculator project</li>
+          </ul>
+          <div style="margin-top:14px; font-family:var(--mono); font-size:13px; color:var(--cyan);" id="wrapProgress">Completed: 0 / 5 skills</div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Summary:</strong> Variables store data in RAM, Data Types classify it, Functions package reusable logic, and Input/Output connects code to real users.</div>
+    </section>
+
+  </main>
+
+  <nav class="navbar">
+    <button class="btn btn-sm" id="prevBtn" onclick="prevSlide()">← Previous</button>
+    <span class="nav-hint">Shortcuts: ← / → navigate · G grid · T theme</span>
+    <button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </nav>
+
+</div>
+
+<!-- Overview Modal -->
+<div class="modal-bg" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;">Slide Overview — Lesson 2 (14 Slides)</h3>
+      <button class="icon-btn" onclick="toggleOverview()">✕ Close</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+</div>
+
+<script>
+const SLIDES = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+
+
+function goSlide(idx) {
+  current = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  SLIDES.forEach((s, i) => s.classList.toggle('active', i === current));
+  document.getElementById('slideCounter').textContent = `${String(current + 1).padStart(2, '0')} / ${SLIDES.length}`;
+  document.getElementById('progressFill').style.width = `${((current + 1) / SLIDES.length) * 100}%`;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').textContent = current === SLIDES.length - 1 ? 'Restart ↺' : 'Next →';
+  renderOverview();
+}
+function prevSlide() { if (current > 0) goSlide(current - 1); }
+function nextSlide() { if (current < SLIDES.length - 1) goSlide(current + 1); else goSlide(0); }
+
+function toggleOverview() {
+  const m = document.getElementById('overviewModal');
+  m.classList.toggle('open');
+  document.getElementById('overviewBtn').classList.toggle('active', m.classList.contains('open'));
+  if (m.classList.contains('open')) renderOverview();
+}
+function renderOverview() {
+  const grid = document.getElementById('overviewGrid');
+  grid.innerHTML = SLIDES.map((s, i) => `
+    <button class="ov-card ${i === current ? 'current' : ''}" onclick="goSlide(${i}); toggleOverview();">
+      <div class="ov-num">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+      <div class="ov-title">${s.dataset.title || 'Slide'}</div>
+    </button>
+  `).join('');
+}
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+}
+
+document.getElementById('overviewBtn').addEventListener('click', toggleOverview);
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight') nextSlide();
+  else if (e.key === 'ArrowLeft') prevSlide();
+  else if (e.key === 'g' || e.key === 'G') toggleOverview();
+  else if (e.key === 't' || e.key === 'T') toggleTheme();
+});
+
+/* Slide 2: Variable RAM demo */
+function inferType(raw) {
+  const v = raw.trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) return 'str';
+  if (v === 'True' || v === 'False') return 'bool';
+  if (/^-?\d+$/.test(v)) return 'int';
+  if (/^-?\d+\.\d+$/.test(v)) return 'float';
+  return 'str (needs quotes!)';
+}
+function updateVarDemo() {
+  const name = (document.getElementById('varNameInput').value.trim() || 'age');
+  const val = (document.getElementById('varValInput').value.trim() || '20');
+  document.getElementById('stickyLabel').textContent = name;
+  document.getElementById('heapValue').textContent = val;
+  document.getElementById('heapType').textContent = `type: ${inferType(val)}`;
+  document.getElementById('varCodeOut').innerHTML = `<span class="kw">${escapeHtml(name)}</span> = ${escapeHtml(val)}`;
+}
+function setVarDemo(n, v) {
+  document.getElementById('varNameInput').value = n;
+  document.getElementById('varValInput').value = v;
+  updateVarDemo();
+}
+document.getElementById('varNameInput').addEventListener('input', updateVarDemo);
+document.getElementById('varValInput').addEventListener('input', updateVarDemo);
+
+/* Slide 3: Naming checker */
+const RESERVED = new Set(['print','input','def','class','for','while','if','elif','else','return','True','False','None','and','or','not','import','from','in']);
+function testNamePreset(n) {
+  document.getElementById('nameCheckInput').value = n;
+  checkVarName();
+}
+function checkVarName() {
+  const raw = document.getElementById('nameCheckInput').value.trim();
+  const box = document.getElementById('nameCheckResult');
+  box.className = 'status-banner show';
+  if (!raw) { box.classList.add('hint'); box.textContent = 'Type a variable name to test.'; return; }
+  if (/^\d/.test(raw)) { box.classList.add('fail'); box.textContent = `INVALID: "${raw}" starts with a number. Try putting the digit at the end (e.g., place_1).`; return; }
+  if (/\s/.test(raw)) { box.classList.add('fail'); box.textContent = `INVALID: Spaces are not allowed. Use an underscore: "${raw.replace(/\s+/g,'_')}".`; return; }
+  if (/[^a-zA-Z0-9_]/.test(raw)) { box.classList.add('fail'); box.textContent = `INVALID: Special symbols (-, $, @, !) are not allowed in Python variable names.`; return; }
+  if (RESERVED.has(raw)) { box.classList.add('fail'); box.textContent = `AVOID: "${raw}" is a Python keyword or built-in function name! Pick something more specific.`; return; }
+  if (raw.length === 1) { box.classList.add('hint'); box.textContent = `WORKS, but unclear: Single-letter "${raw}" is valid, yet descriptive snake_case (like user_age) is much better.`; return; }
+  if (raw !== raw.toLowerCase()) { box.classList.add('hint'); box.textContent = `VALID, but not snake_case: Remember Python is case-sensitive! Prefer "${raw.toLowerCase()}".`; return; }
+  box.classList.add('pass'); box.textContent = `VALID & CLEAN: "${raw}" follows Python snake_case rules!`;
+}
+
+/* Slide 4: Data types detail */
+const TYPE_DETAILS = [
+  {
+    title: 'String (<code>str</code>) — Plain Text',
+    desc: 'Quotes turn <strong>ANYTHING</strong> into text. You cannot do real math with <code>"42"</code> until you convert it to a number.',
+    code: `name = <span class="str">"Ayesha"</span>\nzip_code = <span class="str">"75270"</span>   <span class="cm"># text, NOT math!</span>\nprint(type(zip_code))  <span class="cm"># &lt;class 'str'&gt;</span>`
+  },
+  {
+    title: 'Integer (<code>int</code>) — Whole Numbers',
+    desc: 'Counting numbers with no decimal point — positive, negative, or zero.',
+    code: `students = <span class="num">45</span>\ntemperature = <span class="num">-5</span>\nprint(type(students))  <span class="cm"># &lt;class 'int'&gt;</span>`
+  },
+  {
+    title: 'Float (<code>float</code>) — Decimal Numbers',
+    desc: 'Numbers that include a decimal point — great for prices, grades, and measurements.',
+    code: `pi = <span class="num">3.14</span>\nprice = <span class="num">19.99</span>\nprint(type(price))  <span class="cm"># &lt;class 'float'&gt;</span>`
+  },
+  {
+    title: 'Boolean (<code>bool</code>) — True / False Flags',
+    desc: 'Only two possible values: <code>True</code> or <code>False</code>. Writing lowercase <code>true</code> causes a <code>NameError</code>!',
+    code: `is_logged_in = <span class="kw">True</span>\nhas_discount = <span class="kw">False</span>\nprint(type(is_logged_in))  <span class="cm"># &lt;class 'bool'&gt;</span>`
+  }
+];
+function selectTypeCard(idx, el) {
+  document.querySelectorAll('#typeCards .card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('typeDetailTitle').innerHTML = TYPE_DETAILS[idx].title;
+  document.getElementById('typeDetailDesc').innerHTML = TYPE_DETAILS[idx].desc;
+  document.getElementById('typeDetailCode').innerHTML = TYPE_DETAILS[idx].code;
+}
+
+/* Slide 5: Type quiz */
+const QUIZ_ITEMS = [
+  { val: '42', ans: 'int', why: 'Whole number with no quotes.' },
+  { val: '"42"', ans: 'str', why: 'Inside quotes = ALWAYS text!' },
+  { val: '3.14', ans: 'float', why: 'Has a decimal point.' },
+  { val: 'True', ans: 'bool', why: 'Capitalized True/False flag.' },
+  { val: '"Hello"', ans: 'str', why: 'Text inside quotes.' },
+  { val: '-100', ans: 'int', why: 'Negative whole number.' }
+];
+let quizAnswers = {};
+function renderTypeQuiz() {
+  const grid = document.getElementById('typeQuizGrid');
+  grid.innerHTML = QUIZ_ITEMS.map((item, i) => `
+    <div class="card">
+      <div class="eyebrow">VALUE ${i + 1}</div>
+      <div style="font-family:var(--mono); font-size:22px; font-weight:700; margin:4px 0;">${item.val}</div>
+      ${['str','int','float','bool'].map(opt => {
+        let cls = 'quiz-opt';
+        if (quizAnswers[i]) {
+          if (opt === item.ans) cls += ' correct';
+          else if (opt === quizAnswers[i]) cls += ' wrong';
+        }
+        return `<button class="${cls}" onclick="answerTypeQuiz(${i},'${opt}')">${opt}</button>`;
+      }).join('')}
+      ${quizAnswers[i] ? `<p style="margin-top:8px; font-size:12.5px; color:${quizAnswers[i]===item.ans?'var(--green)':'var(--red)'};">${quizAnswers[i]===item.ans?'Correct!':'Oops — '+item.ans+'.'} ${item.why}</p>` : ''}
+    </div>
+  `).join('');
+  const answered = Object.keys(quizAnswers).length;
+  const correct = Object.keys(quizAnswers).filter(k => quizAnswers[k] === QUIZ_ITEMS[k].ans).length;
+  document.getElementById('typeQuizScore').textContent = `Score: ${correct} / ${QUIZ_ITEMS.length} correct (${answered} answered)`;
+}
+function answerTypeQuiz(i, opt) {
+  if (quizAnswers[i]) return;
+  quizAnswers[i] = opt;
+  renderTypeQuiz();
+}
+function resetTypeQuiz() { quizAnswers = {}; renderTypeQuiz(); }
+
+/* Slide 6: Built-ins */
+const BUILTINS = {
+  print: `<span class="kw">print</span>(<span class="str">"Hello"</span>)\n<span class="cm"># Displays text on the terminal screen.</span>`,
+  input: `name = <span class="kw">input</span>(<span class="str">"Enter name: "</span>)\n<span class="cm"># Pauses and gets text typed by the user (always str!).</span>`,
+  type: `<span class="kw">type</span>(3.14)  <span class="cm"># &lt;class 'float'&gt;</span>\n<span class="cm"># Tells you what data type a value or variable is.</span>`,
+  int: `age = <span class="kw">int</span>(<span class="str">"20"</span>)  <span class="cm"># 20</span>\n<span class="cm"># Converts text or float into a whole integer.</span>`,
+  float: `price = <span class="kw">float</span>(<span class="str">"19.99"</span>)  <span class="cm"># 19.99</span>\n<span class="cm"># Converts text or int into a decimal number.</span>`,
+  str: `msg = <span class="str">"Age: "</span> + <span class="kw">str</span>(20)  <span class="cm"># "Age: 20"</span>\n<span class="cm"># Converts any value into text.</span>`
+};
+function showBuiltin(fn) {
+  document.getElementById('builtinOut').innerHTML = BUILTINS[fn];
+}
+function runGreetDemo() {
+  const n = document.getElementById('greetInput').value.trim() || 'Student';
+  document.getElementById('greetOut').textContent = `→ Output: Hello, ${n}!`;
+}
+
+/* Slide 7: input() trap */
+let trapCast = false;
+function setTrapMode(cast) {
+  trapCast = cast;
+  document.getElementById('trapModeRaw').className = cast ? 'btn btn-sm' : 'btn btn-primary btn-sm';
+  document.getElementById('trapModeCast').className = cast ? 'btn btn-primary btn-sm' : 'btn btn-sm';
+  updateTrapDemo();
+}
+function updateTrapDemo() {
+  const a = document.getElementById('trapA').value;
+  const b = document.getElementById('trapB').value;
+  const card = document.getElementById('trapOutputCard');
+  const badge = document.getElementById('trapBadge');
+  if (!trapCast) {
+    card.style.borderLeftColor = 'var(--red)';
+    badge.className = 'badge red'; badge.textContent = 'STRING CONCATENATION';
+    document.getElementById('trapCode').innerHTML = `a = input(<span class="str">"First: "</span>)   <span class="cm"># "${escapeHtml(a)}" (str)</span>\nb = input(<span class="str">"Second: "</span>)  <span class="cm"># "${escapeHtml(b)}" (str)</span>\nprint(a + b)`;
+    document.getElementById('trapResultTitle').textContent = `"${a}" + "${b}" = "${a}${b}"`;
+    document.getElementById('trapExplain').innerHTML = `Python glued the two text strings together side by side instead of adding them!`;
+  } else {
+    const na = parseFloat(a), nb = parseFloat(b);
+    if (isNaN(na) || isNaN(nb)) {
+      card.style.borderLeftColor = 'var(--red)';
+      badge.className = 'badge red'; badge.textContent = 'ValueError';
+      document.getElementById('trapResultTitle').textContent = `Cannot convert to float!`;
+      document.getElementById('trapExplain').textContent = `Type valid numbers (like 5 or 2.5) so float() can convert them.`;
+    } else {
+      card.style.borderLeftColor = 'var(--green)';
+      badge.className = 'badge green'; badge.textContent = 'REAL MATH!';
+      document.getElementById('trapCode').innerHTML = `a = float(input(<span class="str">"First: "</span>))   <span class="cm"># ${na}</span>\nb = float(input(<span class="str">"Second: "</span>))  <span class="cm"># ${nb}</span>\nprint(a + b)`;
+      document.getElementById('trapResultTitle').textContent = `${na} + ${nb} = ${Number((na + nb).toFixed(4))}`;
+      document.getElementById('trapExplain').textContent = `Success! Wrapping input() with float() turns text into real numbers for math.`;
+    }
+  }
+}
+
+/* Slide 8: Casting lab */
+function setCastVal(v) { document.getElementById('castInput').value = v; runCastLab(); }
+function runCastLab() {
+  const raw = document.getElementById('castInput').value.trim();
+  const intEl = document.getElementById('castInt'), intNote = document.getElementById('castIntNote');
+  const flEl = document.getElementById('castFloat'), flNote = document.getElementById('castFloatNote');
+  if (/^-?\d+$/.test(raw)) {
+    intEl.textContent = parseInt(raw, 10); intEl.style.color = 'var(--cyan)'; intNote.textContent = 'Valid int!';
+    flEl.textContent = parseFloat(raw).toFixed(1); flEl.style.color = 'var(--orange)'; flNote.textContent = 'Valid float!';
+  } else if (/^-?\d+\.\d+$/.test(raw)) {
+    intEl.textContent = 'ValueError'; intEl.style.color = 'var(--red)'; intNote.textContent = 'int("3.14") crashes!';
+    flEl.textContent = parseFloat(raw); flEl.style.color = 'var(--orange)'; flNote.textContent = 'Valid float!';
+  } else {
+    intEl.textContent = 'ValueError'; intEl.style.color = 'var(--red)'; intNote.textContent = 'Not a number';
+    flEl.textContent = 'ValueError'; flEl.style.color = 'var(--red)'; flNote.textContent = 'Not a number';
+  }
+  document.getElementById('castStr').textContent = `"${raw}"`;
+}
+
+/* Slide 9: f-string builder */
+function updateFString() {
+  const name = document.getElementById('fName').value;
+  const score = document.getElementById('fScore').value;
+  const on = document.getElementById('fToggle').checked;
+  document.getElementById('fBadge').textContent = on ? 'f-string ON' : 'f-string OFF';
+  document.getElementById('fBadge').className = on ? 'badge green' : 'badge orange';
+  document.getElementById('fCode').innerHTML = on
+    ? `print(<span class="str">f"Great job, {student_name}! Your score is {score}."</span>)`
+    : `print(<span class="str">"Great job, {student_name}! Your score is {score}."</span>)`;
+  document.getElementById('fOut').textContent = on
+    ? `Great job, ${name}! Your score is ${score}.`
+    : `Great job, {student_name}! Your score is {score}.`;
+}
+
+/* Slide 10 & 12: Mini Python runner for challenges */
+const CH_DEFAULTS = {
+  1: document.getElementById('ch1Editor').value,
+  2: document.getElementById('ch2Editor').value
+};
+function resetChallenge(id) {
+  document.getElementById(`ch${id}Editor`).value = CH_DEFAULTS[id];
+  document.getElementById(`ch${id}Banner`).className = 'status-banner';
+  document.getElementById(`ch${id}Out`).innerHTML = '<span class="term-dim">Reset. Click Run to test.</span>';
+}
+function showHint(id) {
+  const b = document.getElementById(`ch${id}Banner`);
+  b.className = 'status-banner show hint';
+  if (id === 1) {
+    b.textContent = 'Hint: Change 1st_name to first_name (both lines), change true to True, and put f right before the quote in print(f"...")!';
+  } else {
+    document.getElementById('ch2Editor').value += `\n\ndef subtract_numbers(a, b):\n    return a - b\nprint(f"Difference: {subtract_numbers(n1, n2)}")`;
+    b.textContent = 'Added subtract_numbers(a, b)! Now click Run Code to test it.';
+  }
+}
+
+function runMiniPython(code) {
+  const lines = code.split(/\r?\n/);
+  const env = {};
+  const funcs = {};
+  const output = [];
+  let i = 0;
+
+  function evalExpr(expr, scope) {
+    expr = expr.trim();
+    const localEnv = Object.assign({}, env, scope || {});
+    // f-string
+    const fm = expr.match(/^f(["'])([\s\S]*)\1$/);
+    if (fm) {
+      return fm[2].replace(/\{([^}]+)\}/g, (_, inner) => String(evalExpr(inner, scope)));
+    }
+    // string literal
+    const sm = expr.match(/^(["'])([\s\S]*)\1$/);
+    if (sm) return sm[2];
+    if (expr === 'True') return true;
+    if (expr === 'False') return false;
+    if (expr === 'true' || expr === 'false') {
+      throw new Error(`NameError: name '${expr}' is not defined. Did you mean '${expr[0].toUpperCase() + expr.slice(1)}'?`);
+    }
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    // function call: fn(args)
+    const cm = expr.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
+    if (cm && (funcs[cm[1]] || ['int','float','str','type'].includes(cm[1]))) {
+      const fnName = cm[1];
+      const args = cm[2].trim() ? splitArgs(cm[2]).map(a => evalExpr(a, scope)) : [];
+      if (fnName === 'int') {
+        const n = Number(args[0]);
+        if (isNaN(n) || String(args[0]).includes('.')) throw new Error(`ValueError: invalid literal for int(): '${args[0]}'`);
+        return Math.trunc(n);
+      }
+      if (fnName === 'float') {
+        const n = Number(args[0]);
+        if (isNaN(n)) throw new Error(`ValueError: could not convert string to float: '${args[0]}'`);
+        return n;
+      }
+      if (fnName === 'str') return String(args[0]);
+      if (fnName === 'type') {
+        const v = args[0];
+        if (typeof v === 'boolean') return "<class 'bool'>";
+        if (typeof v === 'string') return "<class 'str'>";
+        return Number.isInteger(v) ? "<class 'int'>" : "<class 'float'>";
+      }
+      const f = funcs[fnName];
+      const fScope = {};
+      f.params.forEach((p, idx) => fScope[p] = args[idx]);
+      return evalExpr(f.body, fScope);
+    }
+    // simple binary math / concat
+    const bm = expr.match(/^(.+?)\s*([+\-*/])\s*(.+)$/);
+    if (bm) {
+      const l = evalExpr(bm[1], scope);
+      const r = evalExpr(bm[3], scope);
+      if (bm[2] === '+') return (typeof l === 'string' || typeof r === 'string') ? String(l) + String(r) : l + r;
+      if (bm[2] === '-') return l - r;
+      if (bm[2] === '*') return l * r;
+      if (bm[2] === '/') return r === 0 ? (() => { throw new Error('ZeroDivisionError: division by zero'); })() : l / r;
+    }
+    if (Object.prototype.hasOwnProperty.call(localEnv, expr)) return localEnv[expr];
+    if (/^\d+[a-zA-Z_]/.test(expr)) throw new Error(`SyntaxError: invalid decimal literal '${expr}'`);
+    throw new Error(`NameError: name '${expr}' is not defined`);
+  }
+
+  function splitArgs(s) {
+    const out = []; let cur = ''; let depth = 0; let q = null;
+    for (const ch of s) {
+      if (q) { cur += ch; if (ch === q) q = null; continue; }
+      if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; continue; }
+      cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  while (i < lines.length) {
+    const raw = lines[i];
+    const line = raw.trim();
+    i++;
+    if (!line || line.startsWith('#')) continue;
+    // def func(a, b):
+    const dm = line.match(/^def\s+([a-zA-Z_]\w*)\(([^)]*)\):$/);
+    if (dm) {
+      const params = dm[2].split(',').map(p => p.trim()).filter(Boolean);
+      const next = (lines[i] || '').trim();
+      const rm = next.match(/^return\s+(.+)$/);
+      if (!rm) throw new Error(`SyntaxError: expected indented return statement inside ${dm[1]}()`);
+      funcs[dm[1]] = { params, body: rm[1] };
+      i++;
+      continue;
+    }
+    // print(...)
+    const pm = line.match(/^print\((.*)\)$/);
+    if (pm) {
+      const val = evalExpr(pm[1]);
+      output.push(typeof val === 'boolean' ? (val ? 'True' : 'False') : String(val));
+      continue;
+    }
+    // assignment
+    const am = line.match(/^([^\s=]+)\s*=\s*(.+)$/);
+    if (am) {
+      const lhs = am[1];
+      if (/^\d/.test(lhs)) throw new Error(`SyntaxError: invalid variable name '${lhs}' (cannot start with a digit)`);
+      if (RESERVED.has(lhs)) throw new Error(`SyntaxError: cannot assign to reserved name '${lhs}'`);
+      env[lhs] = evalExpr(am[2]);
+      continue;
+    }
+    throw new Error(`SyntaxError: could not parse line: ${line}`);
+  }
+  return output;
+}
+
+function runChallenge(id) {
+  const code = document.getElementById(`ch${id}Editor`).value;
+  const outEl = document.getElementById(`ch${id}Out`);
+  const banner = document.getElementById(`ch${id}Banner`);
+  try {
+    const lines = runMiniPython(code);
+    outEl.innerHTML = lines.map(l => `<span class="term-ok">${escapeHtml(l)}</span>`).join('\n') || '<span class="term-dim">(no output)</span>';
+    banner.className = 'status-banner show pass';
+    banner.textContent = id === 1
+      ? 'Nice work! All 3 bugs fixed — clean snake_case, capitalized True, and working f-string.'
+      : 'Functions ran cleanly! Try adding subtract_numbers() or divide_numbers() next.';
+  } catch (err) {
+    outEl.innerHTML = `<span class="term-err">${escapeHtml(err.message)}</span>`;
+    banner.className = 'status-banner show fail';
+    banner.textContent = 'Check the red error above, fix the line, and run again.';
+  }
+}
+
+/* Slide 11: Calculator simulator */
+function runCalcSim() {
+  const n1 = parseFloat(document.getElementById('calcN1').value) || 0;
+  const n2 = parseFloat(document.getElementById('calcN2').value) || 0;
+  const add = Number((n1 + n2).toFixed(4));
+  const mul = Number((n1 * n2).toFixed(4));
+  document.getElementById('calcOut').innerHTML =
+    `Enter first number: ${n1}\nEnter second number: ${n2}\n` +
+    `<span class="term-ok">Addition result: ${add}</span>\n` +
+    `<span class="term-ok">Multiplication result: ${mul}</span>`;
+}
+
+/* Slide 13: Spot the bug */
+const BUGS = [
+  {
+    code: 'is_student = true',
+    err: 'NameError: true is not defined',
+    fix: 'Booleans in Python must start with a capital letter: <code>True</code> or <code>False</code>.'
+  },
+  {
+    code: 'def greet(name)\n    print(name)',
+    err: 'SyntaxError: expected ":"',
+    fix: 'Always put a colon <code>:</code> at the end of a <code>def</code> line!'
+  },
+  {
+    code: 'x = input("Age: ")\nprint(x + 1)',
+    err: 'TypeError: can only concatenate str',
+    fix: '<code>input()</code> returns text. Wrap it: <code>x = int(input("Age: "))</code>.'
+  },
+  {
+    code: 'print("Score: {score}")',
+    err: 'Prints literal {score}',
+    fix: 'Add the letter <code>f</code> right before the opening quote: <code>print(f"Score: {score}")</code>.'
+  }
+];
+function renderBugCards() {
+  document.getElementById('bugCards').innerHTML = BUGS.map((b, i) => `
+    <div class="card interactive" onclick="this.querySelector('.bug-fix').style.display='block'">
+      <span class="badge red">BUG ${i + 1}</span>
+      <div class="code-pre">${escapeHtml(b.code)}</div>
+      <p style="color:var(--red); font-family:var(--mono); font-size:12px; margin-top:8px;">${b.err}</p>
+      <div class="bug-fix" style="display:none; margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-bright); font-size:13.5px; color:var(--green);">
+        <strong>Fix:</strong> ${b.fix}
+      </div>
+      <p style="font-size:11.5px; color:var(--text-dim); margin-top:6px;">Click card to reveal fix</p>
+    </div>
+  `).join('');
+}
+
+/* Slide 14: Checklist */
+const WRAP_ITEMS = [
+  'Explain variables with the sticky-note &amp; RAM box analogy',
+  'Write valid descriptive <code>snake_case</code> variable names',
+  'Tell <code>str</code>, <code>int</code>, <code>float</code>, and <code>bool</code> apart',
+  'Convert <code>input()</code> text with <code>int()</code> or <code>float()</code>',
+  'Format outputs cleanly with f-strings and build a calculator'
+];
+let wrapDone = new Set();
+function renderChecklist() {
+  document.getElementById('wrapChecklist').innerHTML = WRAP_ITEMS.map((txt, i) => `
+    <div class="check-item ${wrapDone.has(i) ? 'done' : ''}" onclick="toggleCheck(${i})">
+      <div class="check-box">${wrapDone.has(i) ? '✓' : ''}</div>
+      <div style="font-size:14px;">${txt}</div>
+    </div>
+  `).join('');
+  document.getElementById('wrapProgress').textContent = `Completed: ${wrapDone.size} / ${WRAP_ITEMS.length} skills`;
+}
+function toggleCheck(i) {
+  if (wrapDone.has(i)) wrapDone.delete(i); else wrapDone.add(i);
+  renderChecklist();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* Initialize */
+renderTypeQuiz();
+renderBugCards();
+renderChecklist();
+updateTrapDemo();
+runCastLab();
+updateFString();
+runCalcSim();
+goSlide(0);
+</script>
+</body>
+</html>

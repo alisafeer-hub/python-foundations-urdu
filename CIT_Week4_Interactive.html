@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIT Lesson 1 — Introduction to Programming (Interactive Slides)</title>
+<style>
+  :root {
+    --bg: #0b161b;
+    --bg-elev: #112028;
+    --bg-card: #13252e;
+    --bg-input: #0a1419;
+    --border: #203b47;
+    --border-bright: #2e5464;
+    --text: #eef4f6;
+    --text-muted: #9eb5bc;
+    --text-dim: #6f8a94;
+    --cyan: #52d1c6;
+    --cyan-soft: rgba(82, 209, 198, 0.14);
+    --cyan-glow: rgba(82, 209, 198, 0.28);
+    --orange: #ef8a55;
+    --orange-soft: rgba(239, 138, 85, 0.14);
+    --green: #52d18f;
+    --green-soft: rgba(82, 209, 143, 0.14);
+    --red: #f26d6d;
+    --red-soft: rgba(242, 109, 109, 0.14);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 20px;
+  }
+
+  /* Top chrome matching the video */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .brand-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 14px;
+  }
+  .brand-bars span {
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: var(--cyan);
+    transform: skewX(-18deg);
+    border-radius: 1px;
+  }
+  .brand-bars span:nth-child(2) { height: 10px; opacity: 0.85; }
+  .brand-bars span:nth-child(3) { height: 13px; background: var(--orange); }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.06em;
+  }
+  .icon-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .icon-btn.active {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .counter {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Progress rail */
+  .progress-rail {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--orange));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Main slide stage */
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  .slide {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    animation: fadeSlide 0.22s ease;
+  }
+  .slide.active {
+    display: flex;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  h1.slide-title {
+    margin: 0;
+    font-size: clamp(26px, 3.6vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+  }
+  .slide-sub {
+    margin: 6px 0 0;
+    font-size: clamp(14.5px, 1.4vw, 17px);
+    color: var(--text-muted);
+    max-width: 780px;
+    line-height: 1.5;
+  }
+
+  /* Bottom takeaway callout bar matching the video */
+  .takeaway {
+    margin-top: 20px;
+    border-left: 3.5px solid var(--orange);
+    background: rgba(255,255,255,0.03);
+    padding: 12px 18px;
+    font-size: 14.5px;
+    color: #d6e4e8;
+    line-height: 1.45;
+    border-radius: 0 6px 6px 0;
+  }
+  .takeaway strong { color: #fff; }
+
+  /* Layout helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 820px) {
+    .grid-2, .grid-2-eq, .grid-3, .grid-4 {
+      grid-template-columns: 1fr;
+    }
+    .app { padding: 0 14px 16px; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #fff;
+  }
+  .card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .card.interactive {
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .card.interactive:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+  }
+  .card.interactive.selected {
+    border-color: var(--cyan);
+    background: rgba(82, 209, 198, 0.08);
+    box-shadow: 0 0 0 1px var(--cyan-glow);
+  }
+
+  /* Hero Title slide */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 36px 0 18px;
+    gap: 18px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--cyan-soft);
+    border: 1px solid rgba(82,209,198,0.35);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5.2vw, 56px);
+    line-height: 1.08;
+    margin: 0;
+    letter-spacing: -0.03em;
+  }
+  .hero .accent { color: var(--cyan); }
+  .hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0;
+    line-height: 1.55;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 7px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn-primary {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #082022;
+  }
+  .btn-primary:hover {
+    background: #6ce0d6;
+    border-color: #6ce0d6;
+    color: #082022;
+  }
+  .btn-orange {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    color: #ffb892;
+  }
+  .btn-orange:hover {
+    background: rgba(239, 138, 85, 0.25);
+  }
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-family: var(--mono);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Sliders matching the video */
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text);
+  }
+  .slider-label span.val { color: var(--cyan); font-weight: 700; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 99px;
+    background: #233f4b;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid #0b161b;
+    box-shadow: 0 0 0 3px var(--cyan-soft);
+    cursor: pointer;
+  }
+  input[type="range"].orange-thumb::-webkit-slider-thumb {
+    background: var(--orange);
+    box-shadow: 0 0 0 3px var(--orange-soft);
+  }
+
+  /* Python editor + terminal */
+  .code-panel {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dots {
+    display: inline-flex;
+    gap: 5px;
+    margin-right: 6px;
+  }
+  .dots i {
+    width: 9px; height: 9px; border-radius: 50%; display: inline-block;
+    background: #2f4b57;
+  }
+  .dots i:first-child { background: #e06c65; }
+  .dots i:nth-child(2) { background: #e5b567; }
+  .dots i:nth-child(3) { background: #52d18f; }
+
+  textarea.code-editor {
+    width: 100%;
+    min-height: 155px;
+    background: transparent;
+    border: none;
+    color: #e6f3f5;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 14px;
+    resize: vertical;
+    outline: none;
+    tab-size: 4;
+  }
+  .code-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+    flex-wrap: wrap;
+  }
+  .terminal {
+    background: #070e12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 185px;
+  }
+  .terminal-body {
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #d7eaef;
+    white-space: pre-wrap;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 240px;
+  }
+  .term-err { color: var(--red); }
+  .term-ok { color: var(--green); }
+  .term-prompt { color: var(--cyan); }
+  .term-dim { color: var(--text-dim); }
+
+  .code-pre {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #e4f2f4;
+    overflow-x: auto;
+    margin: 10px 0 0;
+  }
+  .kw { color: var(--cyan); }
+  .str { color: #f4b876; }
+  .cm { color: #6c8993; font-style: italic; }
+
+  /* Status banner */
+  .status-banner {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    display: none;
+    border: 1px solid transparent;
+  }
+  .status-banner.show { display: block; }
+  .status-banner.pass {
+    background: var(--green-soft);
+    border-color: rgba(82, 209, 143, 0.45);
+    color: #b5f5d1;
+  }
+  .status-banner.fail {
+    background: var(--red-soft);
+    border-color: rgba(242, 109, 109, 0.45);
+    color: #ffc5c5;
+  }
+  .status-banner.hint {
+    background: var(--orange-soft);
+    border-color: rgba(239, 138, 85, 0.45);
+    color: #ffd3b8;
+  }
+
+  /* Robot recipe steps */
+  .step-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    gap: 10px;
+  }
+  .step-controls { display: flex; gap: 6px; }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+    margin-bottom: 10px;
+  }
+  .check-item:hover { border-color: var(--cyan); }
+  .check-item.done {
+    border-color: rgba(82,209,143,0.5);
+    background: rgba(82,209,143,0.06);
+  }
+  .check-box {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    border: 2px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px;
+    color: #082022;
+    font-weight: 800;
+  }
+  .check-item.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  /* Quiz options */
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.14s ease;
+  }
+  .quiz-opt:hover { border-color: var(--cyan); }
+  .quiz-opt.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #c2f8db;
+  }
+  .quiz-opt.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #ffcccc;
+  }
+
+  /* Metrics / bars */
+  .metric-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px;
+  }
+  .metric-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: #fff;
+  }
+  .bar-track {
+    height: 16px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.2s ease;
+  }
+
+  /* Text input */
+  .text-input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-bright);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    outline: none;
+    width: 190px;
+  }
+  .text-input:focus { border-color: var(--cyan); }
+
+  /* Footer Navigation */
+  .footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dots-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dot-btn {
+    width: 9px; height: 9px;
+    border-radius: 99px;
+    border: none;
+    background: #23404b;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.16s ease;
+  }
+  .dot-btn.active {
+    width: 24px;
+    background: var(--cyan);
+  }
+  .dot-btn.solved {
+    background: var(--green);
+  }
+
+  /* Modal / Drawer */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 11, 14, 0.8);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 22px;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .slide-grid-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+  }
+  .mini-slide {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    transition: all 0.14s ease;
+  }
+  .mini-slide:hover, .mini-slide.current {
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+  }
+  .mini-slide .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--cyan);
+  }
+  .mini-slide .t {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+    color: #fff;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    border: 1px solid rgba(82,209,198,0.3);
+  }
+  .pill.green {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: rgba(82,209,143,0.4);
+  }
+  .pill.orange {
+    background: var(--orange-soft);
+    color: var(--orange);
+    border-color: rgba(239,138,85,0.4);
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .chip:hover { border-color: var(--cyan); color: #fff; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars"><span></span><span></span><span></span></span>
+      <span>PYTHON · CIT LESSON 1</span>
+    </div>
+    <div class="top-right">
+      <a class="icon-btn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;" title="Back to Course Hub">← HUB</a>
+      <a class="icon-btn" href="CIT_Week4_Explainer_Urdu.html" style="text-decoration:none; display:inline-flex; align-items:center; border-color:rgba(239,138,85,0.55); color:#ef8a55;" title="Watch Lesson 1 Urdu Visual Explainers">▶ VIDEO (URDU)</a>
+      <span id="sectionLabel">WELCOME</span>
+      <span>·</span>
+      <span class="counter" id="slideCounter">01/15</span>
+      <button class="icon-btn" id="gridToggleBtn" title="All Slides (G)">SLIDES</button>
+    </div>
+  </header>
+  <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- MAIN STAGE -->
+  <main class="stage">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active" data-section="WELCOME" data-title="Introduction to Programming">
+      <div class="hero">
+        <div class="hero-badge">BEGINNER COURSE · INTERACTIVE PYTHON LAB</div>
+        <h1>Introduction to <span class="accent">Programming</span></h1>
+        <p>From foundational concepts to writing and running your first Python scripts right inside these slides—no prior coding experience required.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goSlide(1)">Start Lesson →</button>
+          <button class="btn btn-orange" onclick="goSlide(9)">Jump to Python Practice</button>
+          <button class="btn" onclick="goSlide(13)">Open Free Playground</button>
+        </div>
+        <div class="grid-3" style="width:100%; margin-top:24px;">
+          <div class="card">
+            <div class="eyebrow">PART 1 · SLIDES 02–07</div>
+            <h3>Core Concepts</h3>
+            <p>Interactive robot logic, automation scale sliders, Python readability, case sensitivity, and VS Code setup.</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow">PART 2 · SLIDES 08–12</div>
+            <h3>Hands-On Python</h3>
+            <p>Edit and run real Python basics right inside the slides: <code>print()</code>, <code># comments</code>, <code>input()</code>, and bug-fixing drills.</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow">CONTROLS</div>
+            <h3>Presenter Ready</h3>
+            <p>Use <strong>← / →</strong> arrows to navigate, <strong>G</strong> for slide overview.</p>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway">
+        Every slide lets you <strong>click, adjust, or run code</strong>—because seeing what changes instantly makes programming click faster than just reading slides.
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHAT IS PROGRAMMING? (INTERACTIVE ROBOT RECIPE) -->
+    <section class="slide" data-section="CONCEPTS" data-title="What is Programming?">
+      <div>
+        <div class="eyebrow">WHAT IS PROGRAMMING? · INTERACTIVE ANALOGY</div>
+        <h1 class="slide-title">Can you program the cooking robot?</h1>
+        <p class="slide-sub">Computers are fast, powerful, and have zero common sense. Reorder the recipe steps below so the robot bakes a cake without making a mess, then click <strong>Run Robot</strong>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="eyebrow" style="margin:0;">ROBOT INSTRUCTION LIST</span>
+            <button class="btn btn-sm" onclick="resetRobot()">Reset</button>
+          </div>
+          <div id="robotList"></div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="runRobot()">▶ Run Robot</button>
+            <button class="btn" onclick="solveRobot()">Show Exact Recipe</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span><span class="dots"><i></i><i></i><i></i></span>robot_log.txt</span><span>OUTPUT</span></div>
+          <div class="terminal-body" id="robotOut"><span class="term-dim">Press "Run Robot" to test your step-by-step instructions...</span></div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Instructional Logic</h3><p>Giving computers explicit, ordered step-by-step instructions.</p></div>
+        <div class="card"><h3>Human to Machine</h3><p>Translating human intent into machine-executable tasks.</p></div>
+        <div class="card"><h3>Problem Solving</h3><p>Automating repetitive processes reliably and efficiently.</p></div>
+      </div>
+      <div class="takeaway">
+        Programming is simply giving <strong>exact, step-by-step logic</strong> to a machine that follows instructions literally—order always matters.
+      </div>
+    </section>
+
+    <!-- SLIDE 3: WHY DO WE USE PROGRAMMING? (INTERACTIVE SCALE SLIDER) -->
+    <section class="slide" data-section="CONCEPTS" data-title="Why Use Programming?">
+      <div>
+        <div class="eyebrow">WHY DO WE USE PROGRAMMING? · SCALE & AUTOMATION</div>
+        <h1 class="slide-title">How fast does Python beat manual work?</h1>
+        <p class="slide-sub">Drag the slider to change how many personalized birthday emails you need to send. Watch manual hours explode while Python finishes in milliseconds.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Emails to send</span>
+              <span class="val" id="emailCountVal">10,000</span>
+            </div>
+            <input type="range" id="emailSlider" min="1" max="5" step="1" value="3" oninput="updateScaleSim()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Manual seconds per email</span>
+              <span class="val" id="secPerEmailVal">45s</span>
+            </div>
+            <input type="range" id="secSlider" class="orange-thumb" min="15" max="120" step="15" value="45" oninput="updateScaleSim()">
+          </div>
+          <button class="btn btn-sm" onclick="resetScaleSim()">Reset to 10,000</button>
+          <p id="scaleEquation" style="margin-top:14px; font-family:var(--mono); font-size:13.5px; color:#d7eaef;"></p>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="metric-box">
+            <div class="metric-label">Manual Effort (Human)</div>
+            <div class="metric-val" id="manualTimeVal" style="color:var(--orange);">125 hours</div>
+            <div class="bar-track"><div class="bar-fill" id="manualBar" style="width:100%; background:var(--orange);"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Automated Script (Python)</div>
+            <div class="metric-val" id="pythonTimeVal" style="color:var(--cyan);">0.20 seconds</div>
+            <div class="bar-track"><div class="bar-fill" id="pythonBar" style="width:2%; background:var(--cyan);"></div></div>
+          </div>
+          <div style="font-size:13px; color:var(--text-muted);" id="typoRiskText"></div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Automation</h3><p>Eliminating manual toil on repetitive tasks.</p></div>
+        <div class="card"><h3>Scale & Speed</h3><p>Processing thousands or millions of records instantly.</p></div>
+        <div class="card"><h3>Innovation</h3><p>Building software, apps, and intelligent systems.</p></div>
+      </div>
+      <div class="takeaway">
+        Programming turns <strong>weeks of repetitive work</strong> into less than a second—with zero human copy-paste typos.
+      </div>
+    </section>
+
+    <!-- SLIDE 4: WHAT IS PYTHON? (LANGUAGE COMPARISON) -->
+    <section class="slide" data-section="CONCEPTS" data-title="What is Python?">
+      <div>
+        <div class="eyebrow">WHAT IS PYTHON? · SYNTAX COMPARISON</div>
+        <h1 class="slide-title">Why start with Python?</h1>
+        <p class="slide-sub">Switch between languages below to print the exact same message: <code>Hello, World!</code> Compare how much extra boilerplate each language demands.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn btn-sm active" id="langBtnPy" onclick="selectLang('py')">Python (1 line)</button>
+          <button class="btn btn-sm" id="langBtnC" onclick="selectLang('c')">C (6 lines)</button>
+          <button class="btn btn-sm" id="langBtnJava" onclick="selectLang('java')">Java (5 lines)</button>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="runLangDemo()">▶ Run Snippet</button>
+        </div>
+        <div class="grid-2-eq">
+          <pre class="code-pre" id="langCode" style="margin:0; font-size:14.5px; min-height:135px;"></pre>
+          <div class="terminal" style="min-height:135px;">
+            <div class="code-header"><span>OUTPUT</span><span id="langBadge" class="pill">READABILITY: VERY HIGH</span></div>
+            <div class="terminal-body" id="langOut"><span class="term-dim">Click "Run Snippet" to see output...</span></div>
+          </div>
+        </div>
+        <p id="langExplain" style="margin-top:12px; color:var(--text-muted); font-size:14px;"></p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Readable Syntax</h3><p>Reads almost like plain English text.</p></div>
+        <div class="card"><h3>Beginner Friendly</h3><p>Minimal boilerplate code required to start.</p></div>
+        <div class="card"><h3>Versatile Ecosystem</h3><p>Used in web dev, AI, data science, and automation.</p></div>
+      </div>
+      <div class="takeaway">
+        Python keeps the syntax <strong>short and readable</strong> so you spend your brainpower solving problems—not fighting punctuation.
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CASE SENSITIVITY (INTERACTIVE TESTER) -->
+    <section class="slide" data-section="CONCEPTS" data-title="Case Sensitivity">
+      <div>
+        <div class="eyebrow">CASE SENSITIVITY · THE COMMON PITFALL</div>
+        <h1 class="slide-title">One capital letter breaks the code</h1>
+        <p class="slide-sub">Click any preset below—or type your own line—and hit <strong>Run</strong> to see how picky Python is about uppercase vs. lowercase.</p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header"><span><span class="dots"><i></i><i></i><i></i></span>case_test.py</span><span>TRY EDITING</span></div>
+          <textarea class="code-editor" id="caseEditor" spellcheck="false">print("Welcome to Python!")</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="runEditor('caseEditor', 'caseOut')">▶ Run</button>
+            <button class="btn btn-sm" onclick="loadCasePreset(0)">print()</button>
+            <button class="btn btn-sm" onclick="loadCasePreset(1)">Print()</button>
+            <button class="btn btn-sm" onclick="loadCasePreset(2)">PRINT()</button>
+            <button class="btn btn-sm" onclick="loadCasePreset(3)">Name vs name</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>PYTHON TERMINAL</span><span>LIVE RESULT</span></div>
+          <div class="terminal-body" id="caseOut"><span class="term-dim">Click "Run" or try one of the presets on the left.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">QUICK CHECK</div>
+        <p style="color:#fff; font-weight:600; margin-bottom:6px;">Which snippet runs with zero errors in Python?</p>
+        <div class="grid-2-eq">
+          <button class="quiz-opt" onclick="checkCaseQuiz(this, false)">Print("Hello, Karachi!")</button>
+          <button class="quiz-opt" onclick="checkCaseQuiz(this, true)">print("Hello, Karachi!")</button>
+          <button class="quiz-opt" onclick="checkCaseQuiz(this, false)">name = "Ali"  →  print(Name)</button>
+          <button class="quiz-opt" onclick="checkCaseQuiz(this, false)">PRINT("Hello, Karachi!")</button>
+        </div>
+        <div id="caseQuizMsg" class="status-banner" style="margin-top:10px;"></div>
+      </div>
+      <div class="takeaway">
+        In Python, <strong>exact letter casing is mandatory</strong>: <code>print</code> works, <code>Print</code> fails, and <code>Name</code> ≠ <code>name</code>.
+      </div>
+    </section>
+
+    <!-- SLIDE 6: WHAT CAN WE DO WITH PROGRAMMING? -->
+    <section class="slide" data-section="EXPLORE" data-title="What Can We Build?">
+      <div>
+        <div class="eyebrow">REAL-WORLD POSSIBILITIES · CLICK A TRACK</div>
+        <h1 class="slide-title">Where can Python take you?</h1>
+        <p class="slide-sub">Select any field below to preview a real Python example from that industry.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card interactive selected" id="track-web" onclick="selectTrack('web')">
+          <div class="eyebrow">01 · WEB</div>
+          <h3>Websites & Apps</h3>
+          <p>Powering interactive digital platforms and APIs.</p>
+        </div>
+        <div class="card interactive" id="track-ai" onclick="selectTrack('ai')">
+          <div class="eyebrow">02 · AI & ML</div>
+          <h3>AI & Data Science</h3>
+          <p>Training models and finding patterns in data.</p>
+        </div>
+        <div class="card interactive" id="track-auto" onclick="selectTrack('auto')">
+          <div class="eyebrow">03 · WORK</div>
+          <h3>Automation</h3>
+          <p>Automating spreadsheets, emails, and reports.</p>
+        </div>
+        <div class="card interactive" id="track-game" onclick="selectTrack('game')">
+          <div class="eyebrow">04 · CREATE</div>
+          <h3>Games & Tools</h3>
+          <p>Building interactive games and utility scripts.</p>
+        </div>
+      </div>
+      <div class="card" id="trackDetail">
+        <div class="grid-2-eq">
+          <div>
+            <div class="eyebrow" id="trackEyebrow">WEBSITES & APPS</div>
+            <h3 id="trackHeading" style="font-size:20px;">Used by Instagram, Spotify & Netflix</h3>
+            <p id="trackDesc" style="margin-top:8px;">Python web frameworks handle logins, recommendations, APIs, and millions of daily requests behind the scenes.</p>
+          </div>
+          <pre class="code-pre" id="trackCode" style="margin:0;"></pre>
+        </div>
+      </div>
+      <div class="takeaway">
+        From <strong>NASA to Netflix</strong>, Python is a universal skill—start with <code>print()</code> today and scale to any industry.
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SETTING UP YOUR ENVIRONMENT -->
+    <section class="slide" data-section="SETUP" data-title="Setting Up Your Environment">
+      <div>
+        <div class="eyebrow">ENVIRONMENT SETUP · INTERACTIVE CHECKLIST</div>
+        <h1 class="slide-title">Set up your digital workbench</h1>
+        <p class="slide-sub">Check off each step as you complete it on your laptop. Raise your hand if you get stuck on the PATH checkbox!</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="check-item" id="chk-0" onclick="toggleSetup(0)">
+            <div class="check-box"></div>
+            <div>
+              <strong>1. Download & Install Python</strong>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--text-muted);">Go to <code>python.org</code> and install the latest Python 3 runtime (the engine that runs your code).</p>
+            </div>
+          </div>
+          <div class="check-item" id="chk-1" onclick="toggleSetup(1)">
+            <div class="check-box"></div>
+            <div>
+              <strong>2. Check "Add Python to PATH" (Windows)</strong>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--text-muted);">Very important! Tick the checkbox at the bottom of the installer before clicking Install Now.</p>
+            </div>
+          </div>
+          <div class="check-item" id="chk-2" onclick="toggleSetup(2)">
+            <div class="check-box"></div>
+            <div>
+              <strong>3. Install VS Code Editor</strong>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--text-muted);">Go to <code>code.visualstudio.com</code> and install Visual Studio Code—your workspace for writing code cleanly.</p>
+            </div>
+          </div>
+          <div class="check-item" id="chk-3" onclick="toggleSetup(3)">
+            <div class="check-box"></div>
+            <div>
+              <strong>4. Add the Official Python Extension</strong>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--text-muted);">Open Extensions inside VS Code, search <code>Python</code> (by Microsoft), and click Install.</p>
+            </div>
+          </div>
+          <div class="check-item" id="chk-4" onclick="toggleSetup(4)">
+            <div class="check-box"></div>
+            <div>
+              <strong>5. Save Before You Run (<code>Ctrl+S</code>)</strong>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--text-muted);">A white dot on your VS Code tab means unsaved changes. Always press <code>Ctrl+S</code> before clicking Run.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="metric-box">
+            <div class="metric-label">Setup Progress</div>
+            <div class="metric-val" id="setupProgressVal" style="color:var(--cyan);">0 / 5</div>
+            <div class="bar-track"><div class="bar-fill" id="setupBar" style="width:0%; background:var(--green);"></div></div>
+          </div>
+          <div class="code-pre" style="margin:0;">
+<span class="cm"># Verify in your VS Code terminal:</span>
+python --version
+<span class="cm"># Output looks like:</span>
+Python 3.12.x</div>
+          <p style="font-size:13px; color:var(--text-muted);">Still installing? No problem—you can run every Python practice slide right here in the browser first!</p>
+        </div>
+      </div>
+      <div class="takeaway">
+        <strong>Python</strong> is the engine that executes your code; <strong>VS Code</strong> is the editor where you write and organize it cleanly.
+      </div>
+    </section>
+
+    <!-- SLIDE 8: FIRST PROGRAMS (PRINT & COMMENTS SANDBOX) -->
+    <section class="slide" data-section="FIRST CODE" data-title="Print & Comments">
+      <div>
+        <div class="eyebrow">FIRST PROGRAMS · PRINT & COMMENTS</div>
+        <h1 class="slide-title">Talk to the screen with <code>print()</code></h1>
+        <p class="slide-sub">Edit the script below and click <strong>Run Code</strong>. Notice how Python runs <code>print()</code> lines and completely ignores every line starting with <code>#</code>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header">
+            <span><span class="dots"><i></i><i></i><i></i></span>first_program.py</span>
+            <label style="display:flex; align-items:center; gap:6px;">
+              <span style="color:var(--text-dim);">input():</span>
+              <input class="text-input" id="s8Input" value="Ayesha" style="width:120px; padding:3px 7px;">
+            </label>
+          </div>
+          <textarea class="code-editor" id="s8Editor" spellcheck="false" style="min-height:190px;"># My very first Python program!
+print("Hello, World!")
+
+# Ask the user for their name
+name = input("What is your name? ")
+
+# Greet the user dynamically
+print("Hello, " + name + "! Welcome to programming.")</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="runEditor('s8Editor', 's8Out', 's8Input')">▶ Run Code</button>
+            <button class="btn btn-sm" onclick="toggleCommentLine()">Toggle # on Line 2</button>
+            <button class="btn btn-sm" onclick="resetS8()">Reset</button>
+          </div>
+        </div>
+        <div class="terminal" style="min-height:245px;">
+          <div class="code-header"><span>INTEGRATED TERMINAL</span><span>STDOUT</span></div>
+          <div class="terminal-body" id="s8Out"><span class="term-dim">Press "Run Code" to execute first_program.py...</span></div>
+        </div>
+      </div>
+      <div class="takeaway">
+        Python runs <strong>one line at a time, top to bottom</strong>. <code>print()</code> shows output; <code>#</code> writes notes for humans that Python skips.
+      </div>
+    </section>
+
+    <!-- SLIDE 9: BEGINNER TRAPS (QUOTES, TEXT VS MATH & ERRORS) -->
+    <section class="slide" data-section="GOTCHAS" data-title="Quotes, Text vs Math & Errors"...", never curly quotes copied from WhatsApp/chat apps. (2) Quotes turn anything into text—"2 + 2" is text, 2 + 2 is math. (3) Red errors are helpful clues: read the Line # and error type (NameError vs SyntaxError).">
+      <div>
+        <div class="eyebrow">ESSENTIAL BEGINNER TRAPS · BEFORE PRACTICE</div>
+        <h1 class="slide-title">3 tiny things that trip up beginners</h1>
+        <p class="slide-sub">Click any preset below to test <strong>text vs. math</strong>, <strong>curly quotes</strong> copied from chat apps, and how to read Python's red error message without panicking.</p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header"><span><span class="dots"><i></i><i></i><i></i></span>traps.py</span><span>CLICK A TRAP</span></div>
+          <textarea class="code-editor" id="trapEditor" spellcheck="false" style="min-height:155px;">print("2 + 2")
+print(2 + 2)</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="runEditor('trapEditor', 'trapOut')">▶ Run</button>
+            <button class="btn btn-sm" onclick="loadTrap(0)">Text vs. Math</button>
+            <button class="btn btn-sm" onclick="loadTrap(1)">Curly Quotes “ ”</button>
+            <button class="btn btn-sm" onclick="loadTrap(2)">Missing )</button>
+            <button class="btn btn-sm" onclick="loadTrap(3)">NameError</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>PYTHON TERMINAL</span><span>HOW TO READ IT</span></div>
+          <div class="terminal-body" id="trapOut"><span class="term-dim">Press "Run" to compare "2 + 2" vs 2 + 2!</span></div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Straight Quotes Only</h3><p>Use <code>" "</code> or <code>' '</code>. Pasting curly quotes <code>“ ”</code> from WhatsApp crashes Python with a <code>SyntaxError</code>.</p></div>
+        <div class="card"><h3>Quotes = Text</h3><p><code>"2 + 2"</code> prints literal text. Without quotes, <code>2 + 2</code> calculates <code>4</code>. (Big topic next week!)</p></div>
+        <div class="card"><h3>Reading Red Errors</h3><p><strong>Line #</strong> shows where to look. <code>NameError</code> = wrong spelling/case; <code>SyntaxError</code> = missing quote or <code>)</code>.</p></div>
+      </div>
+      <div class="takeaway">
+        Red error text is <strong>Python helping you, not scolding you</strong>—always check the <strong>Line #</strong> and the error name at the end.
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PRACTICE 1 (FIX CASE SENSITIVITY BUGS) -->
+    <section class="slide" data-section="PRACTICE 1/4" data-title="Practice: Fix Case Bugs">
+      <div>
+        <div class="eyebrow">PRACTICE 01 · DEBUG CHALLENGE <span class="pill" id="p1Badge">PENDING</span></div>
+        <h1 class="slide-title">Fix the case-sensitivity bugs</h1>
+        <p class="slide-sub">This script has <strong>3 uppercase/lowercase bugs</strong>. Fix them so the terminal prints exactly:<br>
+        <code>Hello, Sara!</code> and <code>Welcome to Python</code></p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header"><span><span class="dots"><i></i><i></i><i></i></span>buggy_case.py</span><span>FIX ALL BUGS</span></div>
+          <textarea class="code-editor" id="p1Editor" spellcheck="false" style="min-height:170px;">Print("Hello, Sara!")
+topic = "Python"
+print("Welcome to " + Topic)</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="checkPractice1()">▶ Run & Check</button>
+            <button class="btn btn-orange btn-sm" onclick="toggleHint('p1Hint', 'p1')">Hint</button>
+            <button class="btn btn-sm" onclick="solveP1()">Show Solution</button>
+            <button class="btn btn-sm" onclick="resetP1()">Reset</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>TERMINAL OUTPUT</span><span>AUTO-CHECK</span></div>
+          <div class="terminal-body" id="p1Out"><span class="term-dim">Click "Run & Check" to see the error first!</span></div>
+        </div>
+      </div>
+      <div class="status-banner" id="p1Hint"></div>
+      <div class="status-banner" id="p1Status"></div>
+      <div class="takeaway">
+        Always read Python's <strong>red error message</strong>—it points straight to the exact misspelled or wrongly capitalized word.
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PRACTICE 2 (USE # COMMENTS) -->
+    <section class="slide" data-section="PRACTICE 2/4" data-title="Practice: Comments">
+      <div>
+        <div class="eyebrow">PRACTICE 02 · COMMENTS CHALLENGE <span class="pill" id="p2Badge">PENDING</span></div>
+        <h1 class="slide-title">Use <code>#</code> to silence the wrong line</h1>
+        <p class="slide-sub">Comment out the line that prints <code>DELETE ME</code> using <code>#</code> so the terminal outputs only:<br>
+        <code>Step 1</code>, <code>Step 2</code>, and <code>Step 3</code></p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header"><span><span class="dots"><i></i><i></i><i></i></span>comments_lab.py</span><span>ADD # COMMENT</span></div>
+          <textarea class="code-editor" id="p2Editor" spellcheck="false" style="min-height:175px;">print("Step 1")
+print("DELETE ME")
+print("Step 2")
+print("Step 3")</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="checkPractice2()">▶ Run & Check</button>
+            <button class="btn btn-orange btn-sm" onclick="toggleHint('p2Hint', 'p2')">Hint</button>
+            <button class="btn btn-sm" onclick="solveP2()">Show Solution</button>
+            <button class="btn btn-sm" onclick="resetP2()">Reset</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>TERMINAL OUTPUT</span><span>AUTO-CHECK</span></div>
+          <div class="terminal-body" id="p2Out"><span class="term-dim">Comment out line 2 and click "Run & Check".</span></div>
+        </div>
+      </div>
+      <div class="status-banner" id="p2Hint"></div>
+      <div class="status-banner" id="p2Status"></div>
+      <div class="takeaway">
+        Developers use <code>#</code> to <strong>temporarily turn off a line</strong> while testing—without losing their original code.
+      </div>
+    </section>
+
+    <!-- SLIDE 11: PRACTICE 3 (DYNAMIC GREETING) -->
+    <section class="slide" data-section="PRACTICE 3/4" data-title="Practice: Dynamic Greeting">
+      <div>
+        <div class="eyebrow">PRACTICE 03 · INPUT & PRINT <span class="pill" id="p3Badge">PENDING</span></div>
+        <h1 class="slide-title">Build a dynamic greeting script</h1>
+        <p class="slide-sub">Ask the user for their name using <code>input()</code>, store it in <code>name</code>, and print:<br>
+        <code>Hello, &lt;name&gt;! Welcome to programming.</code></p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header">
+            <span><span class="dots"><i></i><i></i><i></i></span>greeting.py</span>
+            <label style="display:flex; align-items:center; gap:6px;">
+              <span style="color:var(--text-dim);">Test name:</span>
+              <input class="text-input" id="p3Input" value="Bilal" style="width:120px; padding:3px 7px;">
+            </label>
+          </div>
+          <textarea class="code-editor" id="p3Editor" spellcheck="false" style="min-height:175px;"># Ask the user for their name
+name = input("What is your name? ")
+
+# Now print the greeting below:
+</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="checkPractice3()">▶ Run & Check</button>
+            <button class="btn btn-orange btn-sm" onclick="toggleHint('p3Hint', 'p3')">Hint</button>
+            <button class="btn btn-sm" onclick="solveP3()">Show Solution</button>
+            <button class="btn btn-sm" onclick="resetP3()">Reset</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>TERMINAL OUTPUT</span><span>AUTO-CHECK</span></div>
+          <div class="terminal-body" id="p3Out"><span class="term-dim">Write your print() statement and click "Run & Check".</span></div>
+        </div>
+      </div>
+      <div class="status-banner" id="p3Hint"></div>
+      <div class="status-banner" id="p3Status"></div>
+      <div class="takeaway">
+        The <code>+</code> sign joins text strings together—so your program adapts to <strong>whoever is using it</strong>.
+      </div>
+    </section>
+
+    <!-- SLIDE 12: PRACTICE 4 (PREDICT THE OUTPUT QUIZ) -->
+    <section class="slide" data-section="PRACTICE 4/4" data-title="Predict the Output">
+      <div>
+        <div class="eyebrow">PRACTICE 04 · OUTPUT PREDICTOR <span class="pill" id="p4Badge">0 / 3</span></div>
+        <h1 class="slide-title">What will Python print?</h1>
+        <p class="slide-sub">Think like the Python interpreter. Pick the exact output for each snippet below.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="eyebrow">QUESTION 1</div>
+          <pre class="code-pre" style="margin-top:4px;"><span class="kw">print</span>(<span class="str">"2 + 2"</span>)</pre>
+          <button class="quiz-opt" onclick="answerPred(0, this, false)">4</button>
+          <button class="quiz-opt" onclick="answerPred(0, this, true)">2 + 2</button>
+          <button class="quiz-opt" onclick="answerPred(0, this, false)">Error</button>
+          <div id="predMsg0" class="status-banner" style="margin-top:8px;"></div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">QUESTION 2</div>
+          <pre class="code-pre" style="margin-top:4px;"><span class="cm"># print("Hi")</span>
+<span class="kw">print</span>(<span class="str">"Bye"</span>)</pre>
+          <button class="quiz-opt" onclick="answerPred(1, this, false)">Hi</button>
+          <button class="quiz-opt" onclick="answerPred(1, this, true)">Bye</button>
+          <button class="quiz-opt" onclick="answerPred(1, this, false)">Hi then Bye</button>
+          <div id="predMsg1" class="status-banner" style="margin-top:8px;"></div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">QUESTION 3</div>
+          <pre class="code-pre" style="margin-top:4px;">Name = <span class="str">"Ali"</span>
+<span class="kw">print</span>(name)</pre>
+          <button class="quiz-opt" onclick="answerPred(2, this, false)">Ali</button>
+          <button class="quiz-opt" onclick="answerPred(2, this, false)">name</button>
+          <button class="quiz-opt" onclick="answerPred(2, this, true)">NameError</button>
+          <div id="predMsg2" class="status-banner" style="margin-top:8px;"></div>
+        </div>
+      </div>
+      <div class="takeaway">
+        Quotes <code>"..."</code> mean <strong>literal text</strong>, <code>#</code> means <strong>skip this line</strong>, and mismatched letter case means <strong>NameError</strong>.
+      </div>
+    </section>
+
+    <!-- SLIDE 13: FREE PLAYGROUND -->
+    <section class="slide" data-section="PLAYGROUND" data-title="Free Python Playground">
+      <div>
+        <div class="eyebrow">SANDBOX · EXPERIMENT FREELY</div>
+        <h1 class="slide-title">Python Scratchpad</h1>
+        <p class="slide-sub">Test your own ideas using <code>print()</code>, <code># comments</code>, variables, <code>input()</code>, and simple math—or load a starter template below.</p>
+      </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button class="chip" onclick="loadTemplate('card')">Template: Student ID Card</button>
+        <button class="chip" onclick="loadTemplate('math')">Template: Quick Calculator</button>
+        <button class="chip" onclick="loadTemplate('greet')">Template: Greeting Bot</button>
+        <button class="chip" onclick="loadTemplate('clear')">Clear Editor</button>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-header">
+            <span><span class="dots"><i></i><i></i><i></i></span>playground.py</span>
+            <label style="display:flex; align-items:center; gap:6px;">
+              <span style="color:var(--text-dim);">input():</span>
+              <input class="text-input" id="pgInput" value="Fatima" style="width:120px; padding:3px 7px;">
+            </label>
+          </div>
+          <textarea class="code-editor" id="pgEditor" spellcheck="false" style="min-height:210px;"># Try changing the values and hit Run!
+student = "Fatima"
+course = "CIT - Lesson 1"
+hours = 2
+
+print("Student:", student)
+print("Course:", course)
+print("Minutes of class:", hours * 60)</textarea>
+          <div class="code-actions">
+            <button class="btn btn-primary btn-sm" onclick="runEditor('pgEditor', 'pgOut', 'pgInput')">▶ Run Code</button>
+          </div>
+        </div>
+        <div class="terminal" style="min-height:270px;">
+          <div class="code-header"><span>OUTPUT</span><span>LIVE TERMINAL</span></div>
+          <div class="terminal-body" id="pgOut"><span class="term-dim">Press "Run Code" to see your output here.</span></div>
+        </div>
+      </div>
+      <div class="takeaway">
+        The best way to learn coding is to <strong>break things safely and fix them</strong>—change a line, run it, and watch what happens.
+      </div>
+    </section>
+
+    <!-- SLIDE 14: SUMMARY & COMPLETION -->
+    <section class="slide" data-section="COMPLETE" data-title="You're Ready to Code!">
+      <div class="hero" style="padding:20px 0 10px;">
+        <div class="hero-badge">LESSON 1 · SESSION RECAP</div>
+        <h1>You're Ready to <span class="accent">Code</span></h1>
+        <p>Open VS Code, create your first <code>.py</code> script, and start experimenting. Here is your live interactive progress from today's slides:</p>
+        <div class="grid-4" style="width:100%; margin-top:10px;">
+          <div class="metric-box">
+            <div class="metric-label">Setup Steps</div>
+            <div class="metric-val" id="sumSetup" style="color:var(--cyan);">0 / 5</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Coding Drills</div>
+            <div class="metric-val" id="sumDrills" style="color:var(--green);">0 / 3</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Output Quiz</div>
+            <div class="metric-val" id="sumQuiz" style="color:var(--orange);">0 / 3</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Slides Visited</div>
+            <div class="metric-val" id="sumVisited">1 / 15</div>
+          </div>
+        </div>
+        <div class="hero-actions" style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="goSlide(9)">Retry Coding Drills</button>
+          <button class="btn" onclick="goSlide(13)">Open Scratchpad</button>
+          <button class="btn" onclick="goSlide(0)">Restart Deck</button>
+        </div>
+      </div>
+      <div class="takeaway">
+        <strong>Homework Tip:</strong> In VS Code, create <code>hello.py</code>, write a 3-line greeting script with comments, and run it in the integrated terminal.
+      </div>
+    </section>
+    </div>
+
+  </main>
+
+  <!-- FOOTER NAVIGATION -->
+  <footer class="footer-nav">
+    <button class="btn btn-sm" id="prevBtn" onclick="prevSlide()">← Previous</button>
+    <div class="dots-nav" id="dotsNav"></div>
+    <button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </footer>
+</div>
+
+<!-- SLIDE OVERVIEW MODAL -->
+<div class="overlay" id="gridOverlay" onclick="closeGridOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow" style="margin:0;">SLIDE OVERVIEW</div>
+        <h3 style="margin:2px 0 0;">Jump to any slide</h3>
+      </div>
+      <button class="icon-btn" onclick="toggleGrid()">ESC / CLOSE</button>
+    </div>
+    <div class="slide-grid-nav" id="slideGridNav"></div>
+  </div>
+</div>
+
+<script>
+  // ============================================
+  // SLIDE NAVIGATION STATE
+  // ============================================
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides = slides.length;
+  let current = 0;
+  const visited = new Set([0]);
+  const practiceDone = { p1: false, p2: false, p3: false };
+  const predDone = [null, null, null]; // true / false / null
+  const setupDone = [false, false, false, false, false];
+
+  function initNav() {
+    const dotsNav = document.getElementById('dotsNav');
+    const gridNav = document.getElementById('slideGridNav');
+    dotsNav.innerHTML = '';
+    gridNav.innerHTML = '';
+    slides.forEach((s, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot-btn' + (i === 0 ? ' active' : '');
+      d.title = `Slide ${i+1}: ${s.dataset.title}`;
+      d.onclick = () => goSlide(i);
+      dotsNav.appendChild(d);
+
+      const m = document.createElement('button');
+      m.className = 'mini-slide' + (i === 0 ? ' current' : '');
+      m.innerHTML = `<div class="num">${String(i+1).padStart(2,'0')} · ${s.dataset.section}</div><div class="t">${s.dataset.title}</div>`;
+      m.onclick = () => { goSlide(i); toggleGrid(false); };
+      gridNav.appendChild(m);
+    });
+    updateUI();
+  }
+
+  function goSlide(idx) {
+    if (idx < 0 || idx >= totalSlides) return;
+    slides[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    visited.add(current);
+    updateUI();
+  }
+  function nextSlide() { goSlide(current + 1); }
+  function prevSlide() { goSlide(current - 1); }
+
+  function updateUI() {
+    const s = slides[current];
+    document.getElementById('slideCounter').textContent = `${String(current+1).padStart(2,'0')}/${String(totalSlides).padStart(2,'0')}`;
+    document.getElementById('sectionLabel').textContent = s.dataset.section;
+    document.getElementById('progressFill').style.width = `${((current+1)/totalSlides)*100}%`;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === totalSlides - 1;
+
+    const dots = document.querySelectorAll('.dot-btn');
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+      const isSolved = (i === 9 && practiceDone.p1) || (i === 10 && practiceDone.p2) || (i === 11 && practiceDone.p3);
+      d.classList.toggle('solved', isSolved && i !== current);
+    });
+    const minis = document.querySelectorAll('.mini-slide');
+    minis.forEach((m, i) => m.classList.toggle('current', i === current));
+
+    // Update summary metrics
+    document.getElementById('sumSetup').textContent = `${setupDone.filter(Boolean).length} / 5`;
+    document.getElementById('sumDrills').textContent = `${Object.values(practiceDone).filter(Boolean).length} / 3`;
+    document.getElementById('sumQuiz').textContent = `${predDone.filter(x => x === true).length} / 3`;
+    document.getElementById('sumVisited').textContent = `${visited.size} / ${totalSlides}`;
+  }
+  function toggleGrid(force) {
+    const ov = document.getElementById('gridOverlay');
+    const btn = document.getElementById('gridToggleBtn');
+    const open = typeof force === 'boolean' ? force : !ov.classList.contains('open');
+    ov.classList.toggle('open', open);
+    btn.classList.toggle('active', open);
+  }
+  function closeGridOutside(e) {
+    if (e.target.id === 'gridOverlay') toggleGrid(false);
+  }
+  document.getElementById('gridToggleBtn').addEventListener('click', () => toggleGrid());
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    const typing = tag === 'textarea' || tag === 'input';
+    if (e.key === 'Escape') { toggleGrid(false); return; }
+    if (typing) return;
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key === 'g' || e.key === 'G') toggleGrid();
+  });
+
+  // ============================================
+  // SLIDE 2: ROBOT RECIPE INTERACTION
+  // ============================================
+  const correctOrder = [
+    '1. Crack eggs into bowl',
+    '2. Add flour and sugar',
+    '3. Stir mixture smoothly',
+    '4. Bake in oven for 30 mins'
+  ];
+  let robotSteps = [
+    correctOrder[2],
+    correctOrder[3],
+    correctOrder[0],
+    correctOrder[1]
+  ];
+  function renderRobot() {
+    const list = document.getElementById('robotList');
+    list.innerHTML = '';
+    robotSteps.forEach((step, idx) => {
+      const div = document.createElement('div');
+      div.className = 'step-item';
+      div.innerHTML = `<span>${step}</span>
+        <span class="step-controls">
+          <button class="btn btn-sm" onclick="moveStep(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button class="btn btn-sm" onclick="moveStep(${idx}, 1)" ${idx === robotSteps.length - 1 ? 'disabled' : ''}>↓</button>
+        </span>`;
+      list.appendChild(div);
+    });
+  }
+  function moveStep(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= robotSteps.length) return;
+    [robotSteps[idx], robotSteps[target]] = [robotSteps[target], robotSteps[idx]];
+    renderRobot();
+  }
+  function runRobot() {
+    const out = document.getElementById('robotOut');
+    const isExact = robotSteps.every((val, i) => val === correctOrder[i]);
+    if (isExact) {
+      out.innerHTML = `<span class="term-prompt">&gt; Executing recipe...</span>\n` +
+        robotSteps.map(s => `  ✓ ${s}`).join('\n') +
+        `\n\n<span class="term-ok">SUCCESS! Cake baked perfectly. Exact logic works!</span>`;
+    } else {
+      const firstWrong = robotSteps.findIndex((val, i) => val !== correctOrder[i]);
+      out.innerHTML = `<span class="term-prompt">&gt; Executing recipe...</span>\n` +
+        robotSteps.slice(0, firstWrong + 1).map((s, i) => i < firstWrong ? `  ✓ ${s}` : `  ✗ ${s}`).join('\n') +
+        `\n\n<span class="term-err">ROBOT ERROR at step ${firstWrong + 1}!</span>\n` +
+        `<span class="term-dim">Hint: The robot follows instructions literally. Put "${correctOrder[firstWrong]}" before continuing.</span>`;
+    }
+  }
+  function resetRobot() {
+    robotSteps = [correctOrder[2], correctOrder[3], correctOrder[0], correctOrder[1]];
+    renderRobot();
+    document.getElementById('robotOut').innerHTML = `<span class="term-dim">Press "Run Robot" to test your step-by-step instructions...</span>`;
+  }
+  function solveRobot() {
+    robotSteps = [...correctOrder];
+    renderRobot();
+    runRobot();
+  }
+
+  // ============================================
+  // SLIDE 3: AUTOMATION SCALE SLIDER
+  // ============================================
+  const emailBuckets = [100, 1000, 10000, 50000, 100000];
+  function updateScaleSim() {
+    const idx = parseInt(document.getElementById('emailSlider').value, 10) - 1;
+    const count = emailBuckets[idx];
+    const secPer = parseInt(document.getElementById('secSlider').value, 10);
+    document.getElementById('emailCountVal').textContent = count.toLocaleString();
+    document.getElementById('secPerEmailVal').textContent = `${secPer}s`;
+
+    const manualSec = count * secPer;
+    const manualHours = manualSec / 3600;
+    const pySec = Math.max(0.01, count * 0.00002);
+
+    document.getElementById('manualTimeVal').textContent = manualHours >= 24
+      ? `${manualHours.toFixed(0)} hrs (~${(manualHours/8).toFixed(1)} work days)`
+      : `${manualHours.toFixed(1)} hours`;
+    document.getElementById('pythonTimeVal').textContent = `${pySec.toFixed(2)} seconds`;
+
+    const ratio = Math.min(100, Math.max(2, (pySec / manualSec) * 100 * 50));
+    document.getElementById('manualBar').style.width = '100%';
+    document.getElementById('pythonBar').style.width = `${Math.min(12, Math.max(1.5, ratio))}%`;
+    document.getElementById('scaleEquation').textContent = `${count.toLocaleString()} × ${secPer}s = ${manualSec.toLocaleString()}s manually vs. ${pySec.toFixed(2)}s with Python`;
+    const estTypos = Math.max(1, Math.round(count * 0.02));
+    document.getElementById('typoRiskText').textContent = `At ~2% human typo rate, manual work risks ~${estTypos.toLocaleString()} mistakes. Python sends every message identically.`;
+  }
+  function resetScaleSim() {
+    document.getElementById('emailSlider').value = 3;
+    document.getElementById('secSlider').value = 45;
+    updateScaleSim();
+  }
+
+  // ============================================
+  // SLIDE 4: LANGUAGE COMPARISON
+  // ============================================
+  const langs = {
+    py: {
+      code: `<span class="kw">print</span>(<span class="str">"Hello, World!"</span>)`,
+      badge: 'READABILITY: VERY HIGH',
+      explain: 'Python needs just 1 clean line—no curly braces, semicolons, or class wrappers.'
+    },
+    c: {
+      code: `<span class="cm">#include &lt;stdio.h&gt;</span>\n\n<span class="kw">int</span> main() {\n    printf(<span class="str">"Hello, World!"</span>);\n    <span class="kw">return</span> 0;\n}`,
+      badge: 'READABILITY: MEDIUM',
+      explain: 'C requires importing headers, defining main(), braces {}, semicolons, and return 0.'
+    },
+    java: {
+      code: `<span class="kw">public class</span> Hello {\n    <span class="kw">public static void</span> main(String[] args) {\n        System.out.println(<span class="str">"Hello, World!"</span>);\n    }\n}`,
+      badge: 'READABILITY: VERBOSE',
+      explain: 'Java requires a class wrapper and verbose method signature just to display one line.'
+    }
+  };
+  function selectLang(k) {
+    ['py','c','java'].forEach(id => {
+      document.getElementById('langBtn' + id.charAt(0).toUpperCase() + id.slice(1)).classList.toggle('active', id === k);
+    });
+    document.getElementById('langCode').innerHTML = langs[k].code;
+    document.getElementById('langBadge').textContent = langs[k].badge;
+    document.getElementById('langExplain').textContent = langs[k].explain;
+    document.getElementById('langOut').innerHTML = `<span class="term-dim">Click "Run Snippet" to see output...</span>`;
+  }
+  function runLangDemo() {
+    document.getElementById('langOut').innerHTML = `<span class="term-prompt">&gt;</span> Hello, World!\n<span class="term-ok">✓ Same output—far less typing in Python!</span>`;
+  }
+
+  // ============================================
+  // SLIDE 5: CASE SENSITIVITY
+  // ============================================
+  const casePresets = [
+    `print("Welcome to Python!")`,
+    `Print("Welcome to Python!")`,
+    `PRINT("Welcome to Python!")`,
+    `Name = "Ali"\nprint(name)`
+  ];
+  function loadCasePreset(i) {
+    document.getElementById('caseEditor').value = casePresets[i];
+    runEditor('caseEditor', 'caseOut');
+  }
+  function checkCaseQuiz(btn, correct) {
+    const msg = document.getElementById('caseQuizMsg');
+    btn.parentElement.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct','wrong'));
+    if (correct) {
+      btn.classList.add('correct');
+      msg.className = 'status-banner show pass';
+      msg.textContent = 'Correct! Python uses lowercase print(). Every other option triggers a NameError.';
+    } else {
+      btn.classList.add('wrong');
+      msg.className = 'status-banner show fail';
+      msg.textContent = 'Not quite—Python is strictly case-sensitive. Try the lowercase option!';
+    }
+  }
+
+  // ============================================
+  // SLIDE 6: TRACKS
+  // ============================================
+  const tracks = {
+    web: {
+      eyebrow: 'WEBSITES & APPS',
+      heading: 'Used by Instagram, Spotify & Netflix',
+      desc: 'Python web frameworks handle logins, recommendations, APIs, and millions of daily requests behind the scenes.',
+      code: `<span class="cm"># Simple web route example</span>\ndef home():\n    return <span class="str">"Welcome to our app!"</span>`
+    },
+    ai: {
+      eyebrow: 'AI & DATA SCIENCE',
+      heading: 'Powering Machine Learning & Analytics',
+      desc: 'Analyze huge spreadsheets, plot trends, and train AI models that recognize images, speech, and text.',
+      code: `<span class="cm"># Compute average exam mark</span>\nmarks = [72, 85, 91]\navg = sum(marks) / len(marks)\n<span class="kw">print</span>(<span class="str">"Average:"</span>, avg)`
+    },
+    auto: {
+      eyebrow: 'AUTOMATION',
+      heading: 'Skip Boring Repetitive Work',
+      desc: 'Automatically rename hundreds of files, clean Excel sheets, or send personalized reminder emails in seconds.',
+      code: `<span class="cm"># Greet every student in a list</span>\nstudents = [<span class="str">"Ali"</span>, <span class="str">"Sara"</span>, <span class="str">"Zain"</span>]\n<span class="kw">print</span>(<span class="str">"Total:"</span>, len(students))`
+    },
+    game: {
+      eyebrow: 'GAMES & TOOLS',
+      heading: 'Build Interactive Projects',
+      desc: 'Create text adventures, quizzes, 2D arcade games, and handy desktop scripts right from your laptop.',
+      code: `<span class="cm"># Game score tracker</span>\nscore = 100\nscore = score + 50\n<span class="kw">print</span>(<span class="str">"New Score:"</span>, score)`
+    }
+  };
+  function selectTrack(k) {
+    ['web','ai','auto','game'].forEach(id => {
+      document.getElementById('track-' + id).classList.toggle('selected', id === k);
+    });
+    const t = tracks[k];
+    document.getElementById('trackEyebrow').textContent = t.eyebrow;
+    document.getElementById('trackHeading').textContent = t.heading;
+    document.getElementById('trackDesc').textContent = t.desc;
+    document.getElementById('trackCode').innerHTML = t.code;
+  }
+
+  // ============================================
+  // SLIDE 7: SETUP CHECKLIST
+  // ============================================
+  function toggleSetup(i) {
+    setupDone[i] = !setupDone[i];
+    const el = document.getElementById('chk-' + i);
+    el.classList.toggle('done', setupDone[i]);
+    el.querySelector('.check-box').textContent = setupDone[i] ? '✓' : '';
+    const count = setupDone.filter(Boolean).length;
+    document.getElementById('setupProgressVal').textContent = `${count} / 5`;
+    document.getElementById('setupBar').style.width = `${(count / 5) * 100}%`;
+    updateUI();
+  }
+
+  // ============================================
+  // LIGHTWEIGHT OFFLINE PYTHON SUBSET INTERPRETER
+  // Supports: # comments, variable assignment, input(), print(),
+  // string concat (+), basic math (+, -, *, /), len(), sum(),
+  // f-strings, and realistic case-sensitivity errors.
+  // ============================================
+  function evalExpr(expr, env, inputVal) {
+    expr = expr.trim();
+    if (!expr) return '';
+
+    // Split top-level + not inside quotes or parens
+    const parts = [];
+    let buf = '';
+    let inQ = null;
+    let depth = 0;
+    for (let i = 0; i < expr.length; i++) {
+      const ch = expr[i];
+      if (inQ) {
+        buf += ch;
+        if (ch === inQ && expr[i-1] !== '\\') inQ = null;
+      } else {
+        if (ch === '"' || ch === "'") { inQ = ch; buf += ch; }
+        else if (ch === '(' || ch === '[') { depth++; buf += ch; }
+        else if (ch === ')' || ch === ']') { depth--; buf += ch; }
+        else if (ch === '+' && depth === 0) { parts.push(buf.trim()); buf = ''; }
+        else { buf += ch; }
+      }
+    }
+    if (buf.trim()) parts.push(buf.trim());
+    if (parts.length > 1) {
+      const vals = parts.map(p => evalExpr(p, env, inputVal));
+      if (vals.every(v => typeof v === 'number')) {
+        return vals.reduce((a, b) => a + b, 0);
+      }
+      if (vals.some(v => typeof v === 'string') && vals.some(v => typeof v === 'number')) {
+        throw new Error('TypeError: can only concatenate str (not "int") to str');
+      }
+      return vals.join('');
+    }
+
+    // Check quotes (string literal)
+    if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) {
+      return expr.slice(1, -1);
+    }
+    // Check f-string
+    if ((expr.startsWith('f"') && expr.endsWith('"')) || (expr.startsWith("f'") && expr.endsWith("'"))) {
+      const inner = expr.slice(2, -1);
+      return inner.replace(/\{([^}]+)\}/g, (_, name) => {
+        const key = name.trim();
+        if (Object.prototype.hasOwnProperty.call(env, key)) return String(env[key]);
+        throw new Error(`NameError: name '${key}' is not defined`);
+      });
+    }
+    // Check list literal
+    if (expr.startsWith('[') && expr.endsWith(']')) {
+      const inside = expr.slice(1, -1).trim();
+      if (!inside) return [];
+      return inside.split(',').map(x => evalExpr(x, env, inputVal));
+    }
+    // Check input(...)
+    const inputMatch = expr.match(/^input\((.*)\)$/);
+    if (inputMatch) {
+      return inputVal !== undefined ? inputVal : 'Student';
+    }
+    // Check case-wrong Input(...)
+    if (/^[Ii]nput\(/.test(expr) && !expr.startsWith('input(')) {
+      const fn = expr.split('(')[0];
+      throw new Error(`NameError: name '${fn}' is not defined. Did you mean: 'input'?`);
+    }
+    // Check len(...)
+    const lenMatch = expr.match(/^len\((.+)\)$/);
+    if (lenMatch) {
+      const v = evalExpr(lenMatch[1], env, inputVal);
+      if (typeof v === 'string' || Array.isArray(v)) return v.length;
+      throw new Error('TypeError: object has no len()');
+    }
+    // Check sum(...)
+    const sumMatch = expr.match(/^sum\((.+)\)$/);
+    if (sumMatch) {
+      const v = evalExpr(sumMatch[1], env, inputVal);
+      if (Array.isArray(v)) return v.reduce((a, b) => a + Number(b), 0);
+      throw new Error('TypeError: object is not iterable');
+    }
+    // Pure number
+    if (/^-?\d+(\.\d+)?$/.test(expr)) {
+      return Number(expr);
+    }
+    // Simple arithmetic (-, *, /)
+    if (/^[\d\s+\-*/().a-zA-Z_]+$/.test(expr) && /[-*/]/.test(expr)) {
+      let replaced = expr;
+      Object.keys(env).forEach(k => {
+        if (typeof env[k] === 'number') {
+          replaced = replaced.replace(new RegExp(`\\b${k}\\b`, 'g'), String(env[k]));
+        }
+      });
+      if (/^[\d\s+\-*/().]+$/.test(replaced)) {
+        try {
+          const val = Function(`"use strict"; return (${replaced});`)();
+          if (typeof val === 'number' && isFinite(val)) return val;
+        } catch (e) {}
+      }
+    }
+    // Variable lookup
+    if (/^[A-Za-z_]\w*$/.test(expr)) {
+      if (Object.prototype.hasOwnProperty.call(env, expr)) return env[expr];
+      // Suggest close case match
+      const lower = expr.toLowerCase();
+      const match = Object.keys(env).find(k => k.toLowerCase() === lower);
+      if (match) {
+        throw new Error(`NameError: name '${expr}' is not defined. Did you mean: '${match}'?`);
+      }
+      throw new Error(`NameError: name '${expr}' is not defined`);
+    }
+    throw new Error(`SyntaxError: could not evaluate '${expr}'`);
+  }
+
+  function splitArgs(argStr) {
+    const out = [];
+    let buf = '';
+    let inQ = null;
+    let depth = 0;
+    for (let i = 0; i < argStr.length; i++) {
+      const ch = argStr[i];
+      if (inQ) {
+        buf += ch;
+        if (ch === inQ && argStr[i-1] !== '\\') inQ = null;
+      } else {
+        if (ch === '"' || ch === "'") { inQ = ch; buf += ch; }
+        else if (ch === '(' || ch === '[') { depth++; buf += ch; }
+        else if (ch === ')' || ch === ']') { depth--; buf += ch; }
+        else if (ch === ',' && depth === 0) { out.push(buf.trim()); buf = ''; }
+        else { buf += ch; }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function stripComment(line) {
+    let inQ = null;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (inQ) {
+        if (ch === inQ && line[i-1] !== '\\') inQ = null;
+      } else {
+        if (ch === '"' || ch === "'") inQ = ch;
+        else if (ch === '#') return line.slice(0, i);
+      }
+    }
+    return line;
+  }
+
+  function runMiniPython(code, inputVal) {
+    const lines = code.replace(/\r/g, '').split('\n');
+    const env = {};
+    const outputs = [];
+    const logs = [];
+    for (let i = 0; i < lines.length; i++) {
+      if (/[“”‘’]/.test(lines[i])) {
+        return { ok: false, error: `Line ${i + 1}: SyntaxError: invalid curly quote character (copied from chat?). Use straight quotes " " or ' '.`, outputs, logs };
+      }
+      const clean = stripComment(lines[i]).trim();
+      if (!clean) continue;
+
+      try {
+        // print(...)
+        const printMatch = clean.match(/^print\(([\s\S]*)\)$/);
+        if (printMatch) {
+          const argStr = printMatch[1];
+          const args = splitArgs(argStr);
+          const rendered = args.map(a => {
+            const v = evalExpr(a, env, inputVal);
+            return Array.isArray(v) ? '[' + v.join(', ') + ']' : String(v);
+          }).join(' ');
+          outputs.push(rendered);
+          logs.push({ type: 'out', text: rendered });
+          continue;
+        }
+        // Wrong case Print(...) / PRINT(...)
+        const badPrint = clean.match(/^([A-Za-z_]\w*)\(/);
+        if (badPrint && badPrint[1].toLowerCase() === 'print' && badPrint[1] !== 'print') {
+          throw new Error(`NameError: name '${badPrint[1]}' is not defined. Did you mean: 'print'?`);
+        }
+        // Variable assignment
+        const assignMatch = clean.match(/^([A-Za-z_]\w*)\s*=\s*([\s\S]+)$/);
+        if (assignMatch && !clean.includes('==')) {
+          const name = assignMatch[1];
+          const rhs = assignMatch[2].trim();
+          const inputM = rhs.match(/^input\((.*)\)$/);
+          if (inputM) {
+            const promptTxt = inputM[1].trim() ? evalExpr(inputM[1], env, inputVal) : '';
+            const val = inputVal !== undefined ? inputVal : 'Student';
+            env[name] = val;
+            logs.push({ type: 'prompt', text: `${promptTxt}${val}` });
+          } else {
+            env[name] = evalExpr(rhs, env, inputVal);
+          }
+          continue;
+        }
+        throw new Error(`SyntaxError: invalid or unsupported syntax on line ${i + 1}`);
+      } catch (err) {
+        return { ok: false, error: `Line ${i + 1}: ${err.message}`, outputs, logs };
+      }
+    }
+    return { ok: true, outputs, logs, env };
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function renderResult(outId, res) {
+    const el = document.getElementById(outId);
+    let html = '';
+    res.logs.forEach(l => {
+      if (l.type === 'prompt') html += `<span class="term-prompt">${escapeHtml(l.text)}</span>\n`;
+      else html += `${escapeHtml(l.text)}\n`;
+    });
+    if (!res.ok) {
+      html += `<span class="term-err">${escapeHtml(res.error)}</span>\n`;
+    } else if (!html) {
+      html = `<span class="term-dim">(Program finished with no printed output.)</span>`;
+    }
+    el.innerHTML = html;
+  }
+
+  function runEditor(editorId, outId, inputId) {
+    const code = document.getElementById(editorId).value;
+    const inputVal = inputId ? document.getElementById(inputId).value : undefined;
+    const res = runMiniPython(code, inputVal);
+    renderResult(outId, res);
+    return res;
+  }
+
+  // Slide 8 helpers
+  const s8Default = `# My very first Python program!\nprint("Hello, World!")\n\n# Ask the user for their name\nname = input("What is your name? ")\n\n# Greet the user dynamically\nprint("Hello, " + name + "! Welcome to programming.")`;
+  function toggleCommentLine() {
+    const ed = document.getElementById('s8Editor');
+    const lines = ed.value.split('\n');
+    if (lines.length > 1) {
+      if (lines[1].trimStart().startsWith('#')) {
+        lines[1] = lines[1].replace(/^\s*#\s?/, '');
+      } else {
+        lines[1] = '# ' + lines[1];
+      }
+      ed.value = lines.join('\n');
+      runEditor('s8Editor', 's8Out', 's8Input');
+    }
+  }
+  function resetS8() {
+    document.getElementById('s8Editor').value = s8Default;
+    document.getElementById('s8Out').innerHTML = `<span class="term-dim">Press "Run Code" to execute first_program.py...</span>`;
+  }
+
+  // Hint toggle
+  const hintTexts = {
+    p1: 'Check the capital P in Print, and notice topic (lowercase) vs Topic (capital T).',
+    p2: 'Put a # right at the start of line 2: # print("DELETE ME")',
+    p3: 'Try: print("Hello, " + name + "! Welcome to programming.")'
+  };
+  function toggleHint(id, key) {
+    const el = document.getElementById(id);
+    if (el.classList.contains('show')) {
+      el.classList.remove('show');
+    } else {
+      el.className = 'status-banner show hint';
+      el.textContent = 'Hint: ' + (hintTexts[key] || '');
+    }
+  }
+
+  // Practice 1
+  const p1Default = `Print("Hello, Sara!")\ntopic = "Python"\nprint("Welcome to " + Topic)`;
+  function checkPractice1() {
+    const res = runEditor('p1Editor', 'p1Out');
+    const st = document.getElementById('p1Status');
+    const badge = document.getElementById('p1Badge');
+    const target = ['Hello, Sara!', 'Welcome to Python'];
+    if (res.ok && res.outputs.length === 2 && res.outputs[0] === target[0] && res.outputs[1] === target[1]) {
+      practiceDone.p1 = true;
+      badge.textContent = 'PASSED ✓';
+      badge.className = 'pill green';
+      st.className = 'status-banner show pass';
+      st.textContent = 'Passed! You fixed every case-sensitivity bug.';
+    } else {
+      st.className = 'status-banner show fail';
+      st.textContent = res.ok
+        ? `Output did not match yet. Expected: "${target[0]}" and "${target[1]}".`
+        : 'Fix the error shown in the terminal and run again!';
+    }
+    updateUI();
+  }
+  function solveP1() {
+    document.getElementById('p1Editor').value = `print("Hello, Sara!")\ntopic = "Python"\nprint("Welcome to " + topic)`;
+    checkPractice1();
+  }
+  function resetP1() {
+    document.getElementById('p1Editor').value = p1Default;
+    document.getElementById('p1Status').className = 'status-banner';
+    document.getElementById('p1Out').innerHTML = `<span class="term-dim">Click "Run & Check" to see the error first!</span>`;
+  }
+
+  // Practice 2
+  const p2Default = `print("Step 1")\nprint("DELETE ME")\nprint("Step 2")\nprint("Step 3")`;
+  function checkPractice2() {
+    const code = document.getElementById('p2Editor').value;
+    const res = runEditor('p2Editor', 'p2Out');
+    const st = document.getElementById('p2Status');
+    const badge = document.getElementById('p2Badge');
+    const target = ['Step 1', 'Step 2', 'Step 3'];
+    const hasComment = code.includes('#');
+    if (res.ok && res.outputs.join('|') === target.join('|') && hasComment) {
+      practiceDone.p2 = true;
+      badge.textContent = 'PASSED ✓';
+      badge.className = 'pill green';
+      st.className = 'status-banner show pass';
+      st.textContent = 'Passed! Python skipped the commented line and printed Steps 1–3.';
+    } else if (res.ok && res.outputs.join('|') === target.join('|') && !hasComment) {
+      st.className = 'status-banner show hint';
+      st.textContent = 'Almost! You deleted the line instead of commenting it out with #.';
+    } else {
+      st.className = 'status-banner show fail';
+      st.textContent = 'Expected output: Step 1, Step 2, Step 3 (with line 2 commented out using #).';
+    }
+    updateUI();
+  }
+  function solveP2() {
+    document.getElementById('p2Editor').value = `print("Step 1")\n# print("DELETE ME")\nprint("Step 2")\nprint("Step 3")`;
+    checkPractice2();
+  }
+  function resetP2() {
+    document.getElementById('p2Editor').value = p2Default;
+    document.getElementById('p2Status').className = 'status-banner';
+    document.getElementById('p2Out').innerHTML = `<span class="term-dim">Comment out line 2 and click "Run & Check".</span>`;
+  }
+
+  // Practice 3
+  const p3Default = `# Ask the user for their name\nname = input("What is your name? ")\n\n# Now print the greeting below:\n`;
+  function checkPractice3() {
+    const testName = document.getElementById('p3Input').value || 'Bilal';
+    const res = runEditor('p3Editor', 'p3Out', 'p3Input');
+    const st = document.getElementById('p3Status');
+    const badge = document.getElementById('p3Badge');
+    const expected = `Hello, ${testName}! Welcome to programming.`;
+    if (res.ok && res.outputs.some(o => o.trim() === expected)) {
+      practiceDone.p3 = true;
+      badge.textContent = 'PASSED ✓';
+      badge.className = 'pill green';
+      st.className = 'status-banner show pass';
+      st.textContent = `Passed! Try changing the test name above and running again to see it adapt dynamically.`;
+    } else {
+      st.className = 'status-banner show fail';
+      st.textContent = res.ok
+        ? `Expected: "${expected}". Use print("Hello, " + name + "! Welcome to programming.")`
+        : 'Fix the error shown in the terminal and try again.';
+    }
+    updateUI();
+  }
+  function solveP3() {
+    document.getElementById('p3Editor').value = `# Ask the user for their name\nname = input("What is your name? ")\n\n# Now print the greeting below:\nprint("Hello, " + name + "! Welcome to programming.")`;
+    checkPractice3();
+  }
+  function resetP3() {
+    document.getElementById('p3Editor').value = p3Default;
+    document.getElementById('p3Status').className = 'status-banner';
+    document.getElementById('p3Out').innerHTML = `<span class="term-dim">Write your print() statement and click "Run & Check".</span>`;
+  }
+
+  // Practice 4: Output Predictor
+  const predExplanations = [
+    'Quotes make "2 + 2" literal text, so Python prints it as-is instead of adding.',
+    'Line 1 starts with #, so Python ignores it and prints only "Bye".',
+    'Name (capital N) and name (lowercase n) are different variables—NameError!'
+  ];
+  function answerPred(qIdx, btn, isCorrect) {
+    const card = btn.parentElement;
+    card.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    const msg = document.getElementById('predMsg' + qIdx);
+    if (isCorrect) {
+      btn.classList.add('correct');
+      predDone[qIdx] = true;
+      msg.className = 'status-banner show pass';
+      msg.textContent = '✓ ' + predExplanations[qIdx];
+    } else {
+      btn.classList.add('wrong');
+      predDone[qIdx] = false;
+      msg.className = 'status-banner show fail';
+      msg.textContent = '✗ Try again! Look carefully at quotes, #, and capitalization.';
+    }
+    const score = predDone.filter(x => x === true).length;
+    const badge = document.getElementById('p4Badge');
+    badge.textContent = `${score} / 3`;
+    if (score === 3) badge.className = 'pill green';
+    updateUI();
+  }
+
+  // Playground templates
+  const templates = {
+    card: `# Student ID Card\nstudent = "Ali Hassan"\ncampus = "CIT Program"\ncourse = "CIT - Intro to Python"\n\nprint("====================")\nprint("Name:", student)\nprint("Campus:", campus)\nprint("Course:", course)\nprint("====================")`,
+    math: `# Quick Calculator\na = 12\nb = 4\n\nprint("Sum:", a + b)\nprint("Difference:", a - b)\nprint("Product:", a * b)\nprint("Division:", a / b)`,
+    greet: `# Interactive Greeting Bot\nname = input("Your name: ")\nprint("Assalam-o-Alaikum, " + name + "!")\nprint("Keep coding every day.")`,
+    clear: `# Write your own Python code here\n`
+  };
+  function loadTemplate(k) {
+    document.getElementById('pgEditor').value = templates[k];
+    if (k !== 'clear') runEditor('pgEditor', 'pgOut', 'pgInput');
+    else document.getElementById('pgOut').innerHTML = `<span class="term-dim">Editor cleared. Start typing!</span>`;
+  }
+
+  // Init
+  // Traps slide presets
+  const trapPresets = [
+    'print("2 + 2")\nprint(2 + 2)',
+    'print(“Hello from WhatsApp!”)',
+    'print("Oops, forgot to close bracket"',
+    'Print("Wrong capital P")'
+  ];
+  function loadTrap(i) {
+    document.getElementById('trapEditor').value = trapPresets[i];
+    runEditor('trapEditor', 'trapOut');
+  }
+
+  initNav();
+  renderRobot();
+  updateScaleSim();
+  selectLang('py');
+  selectTrack('web');
+</script>
+</body>
+</html>

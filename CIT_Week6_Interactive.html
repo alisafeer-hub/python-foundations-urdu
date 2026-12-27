@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIT Lesson 3 — Operators &amp; Decision-Making (Interactive Slides)</title>
+<style>
+  :root {
+    --bg: #0b161b;
+    --bg-elev: #112028;
+    --bg-card: #13252e;
+    --bg-input: #0a1419;
+    --border: #203b47;
+    --border-bright: #2e5464;
+    --text: #eef4f6;
+    --text-muted: #9eb5bc;
+    --text-dim: #6f8a94;
+    --cyan: #52d1c6;
+    --cyan-soft: rgba(82, 209, 198, 0.14);
+    --cyan-glow: rgba(82, 209, 198, 0.28);
+    --orange: #ef8a55;
+    --orange-soft: rgba(239, 138, 85, 0.14);
+    --green: #52d18f;
+    --green-soft: rgba(82, 209, 143, 0.14);
+    --red: #f26d6d;
+    --red-soft: rgba(242, 109, 109, 0.14);
+    --yellow: #f0c954;
+    --yellow-soft: rgba(240, 201, 84, 0.14);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body.light {
+    --bg: #f4f7f8;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #eef3f5;
+    --border: #d5e0e4;
+    --border-bright: #b6c8cf;
+    --text: #102028;
+    --text-muted: #46606b;
+    --text-dim: #6a828c;
+    --cyan: #0d8a80;
+    --cyan-soft: rgba(13, 138, 128, 0.10);
+    --cyan-glow: rgba(13, 138, 128, 0.22);
+    --orange: #c95f27;
+    --orange-soft: rgba(201, 95, 39, 0.10);
+    --green: #168049;
+    --green-soft: rgba(22, 128, 73, 0.12);
+    --red: #c43b3b;
+    --red-soft: rgba(196, 59, 59, 0.10);
+    --yellow: #9a7406;
+    --yellow-soft: rgba(154, 116, 6, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh; overflow-x: hidden;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .app {
+    display: flex; flex-direction: column; min-height: 100vh;
+    max-width: 1200px; margin: 0 auto; padding: 0 24px 20px;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0 12px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em;
+    color: var(--text-muted); text-transform: uppercase;
+  }
+  .brand-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .brand-bars span { display: block; width: 3px; height: 14px; background: var(--cyan); transform: skewX(-18deg); border-radius: 1px; }
+  .brand-bars span:nth-child(2) { height: 10px; opacity: 0.85; }
+  .brand-bars span:nth-child(3) { height: 13px; background: var(--orange); }
+  .top-right {
+    display: flex; align-items: center; gap: 10px; font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.08em; color: var(--text-muted); flex-wrap: wrap;
+  }
+  .icon-btn {
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+    padding: 5px 10px; border-radius: 6px; font-family: var(--mono); font-size: 11px;
+    cursor: pointer; transition: all 0.15s ease; letter-spacing: 0.05em;
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .icon-btn:hover { border-color: var(--cyan); color: var(--text); }
+  .icon-btn.active { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+  .counter { color: var(--text); font-weight: 600; }
+
+  .progress-rail { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--orange)); width: 0%; transition: width 0.25s ease; }
+
+  .stage { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+  .slide { display: none; flex-direction: column; gap: 16px; animation: fadeSlide 0.22s ease; }
+  .slide.active { display: flex; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em; color: var(--cyan); text-transform: uppercase; margin-bottom: 4px; }
+  h1.slide-title { margin: 0; font-size: clamp(26px, 3.6vw, 40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .slide-sub { margin: 6px 0 0; font-size: clamp(14.5px, 1.35vw, 16.5px); color: var(--text-muted); max-width: 820px; line-height: 1.5; }
+
+  .takeaway {
+    margin-top: 10px; border-left: 3.5px solid var(--orange); background: rgba(255,255,255,0.03);
+    padding: 12px 18px; font-size: 14.5px; color: var(--text-muted); line-height: 1.45; border-radius: 0 6px 6px 0;
+  }
+  body.light .takeaway { background: rgba(16, 32, 40, 0.04); }
+  .takeaway strong { color: var(--text); }
+
+  .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 860px) {
+    .grid-2, .grid-2-eq, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .app { padding: 0 14px 16px; }
+  }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card.orange-top { border-top: 3px solid var(--orange); }
+  .card.cyan-top { border-top: 3px solid var(--cyan); }
+  .card.green-top { border-top: 3px solid var(--green); }
+  .card.red-top { border-top: 3px solid var(--red); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; }
+  .card p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+  .card.interactive { cursor: pointer; transition: all 0.16s ease; }
+  .card.interactive:hover { border-color: var(--cyan); transform: translateY(-2px); }
+
+  .hero { display: flex; flex-direction: column; align-items: flex-start; padding: 34px 0 14px; gap: 16px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+    background: var(--cyan-soft); border: 1px solid var(--cyan-glow); font-family: var(--mono);
+    font-size: 12px; color: var(--cyan); letter-spacing: 0.08em;
+  }
+  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0; letter-spacing: -0.03em; }
+  .hero .accent { color: var(--cyan); }
+  .hero p { font-size: 17px; color: var(--text-muted); max-width: 680px; margin: 0; line-height: 1.55; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 16px; border-radius: 7px; border: 1px solid var(--border-bright);
+    background: var(--bg-card); color: var(--text); font-family: var(--sans);
+    font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #082022; }
+  .btn-orange { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
+  .btn-sm { padding: 6px 12px; font-size: 12px; font-family: var(--mono); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .field-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .field-row label { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+  input[type="text"], input[type="number"], select {
+    background: var(--bg-input); border: 1px solid var(--border-bright); color: var(--text);
+    font-family: var(--mono); font-size: 14px; padding: 8px 11px; border-radius: 7px; outline: none; width: 100%;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+  .code-pre {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 14px; font-family: var(--mono); font-size: 13px; line-height: 1.55;
+    color: var(--text); overflow-x: auto; margin: 8px 0 0; white-space: pre-wrap;
+  }
+  .kw { color: var(--cyan); font-weight: 600; }
+  .str { color: #f4b876; }
+  body.light .str { color: #b5541a; }
+  .cm { color: var(--text-dim); font-style: italic; }
+  .num { color: #8ad6ff; }
+  body.light .num { color: #0a58a8; }
+
+  .terminal {
+    background: #070e12; border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; display: flex; flex-direction: column; min-height: 140px;
+  }
+  body.light .terminal { background: #142229; }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; color: var(--text-muted);
+  }
+  .terminal-body {
+    padding: 13px; font-family: var(--mono); font-size: 13px; line-height: 1.6;
+    color: #d7eaef; white-space: pre-wrap; flex: 1;
+  }
+  .term-ok { color: #6ae6a5; }
+  .term-err { color: #ff8c8c; }
+  .term-warn { color: #f7d06b; }
+
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px;
+    border-radius: 999px; background: var(--cyan-soft); color: var(--cyan); border: 1px solid var(--cyan-glow);
+  }
+  .badge.orange { background: var(--orange-soft); color: var(--orange); border-color: rgba(239,138,85,0.4); }
+  .badge.green { background: var(--green-soft); color: var(--green); border-color: rgba(82,209,143,0.4); }
+  .badge.red { background: var(--red-soft); color: var(--red); border-color: rgba(242,109,109,0.4); }
+
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; background: var(--bg-input);
+    border: 1px solid var(--border); color: var(--text); padding: 9px 12px;
+    border-radius: 7px; font-family: var(--mono); font-size: 13px; cursor: pointer; margin-top: 7px;
+  }
+  .quiz-opt:hover { border-color: var(--cyan); }
+  .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+  table.truth { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; margin-top: 8px; }
+  table.truth th, table.truth td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+  table.truth th { background: var(--bg-input); color: var(--cyan); }
+
+  .traffic-wrap { display: flex; gap: 12px; align-items: center; margin: 8px 0 12px; }
+  .light-bulb {
+    width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border-bright);
+    opacity: 0.28; cursor: pointer; transition: all 0.16s ease;
+  }
+  .light-bulb.on { opacity: 1; transform: scale(1.1); box-shadow: 0 0 16px currentColor; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 9px; padding: 11px 14px; cursor: pointer; margin-bottom: 8px;
+  }
+  .check-item.done { border-color: rgba(82,209,143,0.5); background: var(--green-soft); }
+  .check-box {
+    width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; color: #082022; font-weight: 800;
+  }
+  .check-item.done .check-box { background: var(--green); border-color: var(--green); }
+
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); gap: 12px;
+  }
+  .nav-hint { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-align: center; }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(4,10,13,0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal { width: min(920px, 100%); max-height: 82vh; overflow-y: auto; background: var(--bg-elev); border: 1px solid var(--border-bright); border-radius: 12px; padding: 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .ov-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; cursor: pointer; text-align: left; color: var(--text); }
+  .ov-card:hover { border-color: var(--cyan); }
+  .ov-card.current { border-color: var(--orange); background: var(--orange-soft); }
+  .ov-num { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+  .ov-title { font-size: 13.5px; font-weight: 600; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars"><span></span><span></span><span></span></span>
+      <span>CIT PYTHON · LESSON 3</span>
+    </div>
+    <div class="top-right">
+      <a class="icon-btn" href="index.html" title="Back to Course Hub">← Hub</a>
+      <a class="icon-btn" href="CIT_Week6_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 3 Urdu Visual Explainers">▶ Video (Urdu)</a>
+      <button class="icon-btn" id="overviewBtn" title="Slide Overview (G)">G · Grid</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
+      <span class="counter" id="slideCounter">01 / 13</span>
+    </div>
+  </header>
+
+  <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active" data-title="Welcome &amp; Roadmap">
+      <div class="hero">
+        <span class="hero-badge">LESSON 3 · OPERATORS &amp; DECISION-MAKING</span>
+        <h1>Operators &amp; <span class="accent">if / elif / else</span><br>Teaching Code to Choose</h1>
+        <p>Until now, Python ran every line in order. Today it learns how to ask yes/no questions, combine logic, and choose the right path automatically.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goSlide(1)">Start Lesson →</button>
+          <button class="btn btn-orange" onclick="goSlide(11)">Jump to Grade Calculator</button>
+          <button class="btn" onclick="toggleOverview()">View All 13 Slides</button>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="card cyan-top"><h3>1. Clean Syntax</h3><p>Indentation (4 spaces), PEP 8 spacing, and line gaps.</p></div>
+        <div class="card orange-top"><h3>2. Operators</h3><p>Arithmetic (<code>% // **</code>), Comparison (<code>==</code>), Logic (<code>and/or/not</code>).</p></div>
+        <div class="card cyan-top"><h3>3. Decisions</h3><p><code>if</code>, <code>elif</code>, <code>else</code>, order traps &amp; nested trees.</p></div>
+        <div class="card green-top"><h3>4. Live Project</h3><p>Grade &amp; Merit Scholarship Calculator.</p></div>
+      </div>
+      <div class="takeaway"><strong>Warm-Up Thought:</strong> Before stepping outside, you ask: <em>"Is it raining?"</em> If yes, take an umbrella. Programs ask yes/no questions the exact same way!</div>
+    </section>
+
+    <!-- SLIDE 2: INDENTATION & PEP 8 -->
+    <section class="slide" data-title="Indentation &amp; PEP 8 Spacing">
+      <div>
+        <div class="eyebrow">02 · FOUNDATIONAL SYNTAX</div>
+        <h1 class="slide-title">Indentation, Spacing &amp; Line Gaps</h1>
+        <p class="slide-sub">Unlike Java or C++, Python uses <strong>indentation (4 spaces / 1 Tab)</strong> instead of curly braces <code>{ }</code> to group code blocks.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card green-top">
+          <span class="badge green">CORRECT ✓</span>
+          <div class="code-pre"><span class="kw">if</span> age >= <span class="num">18</span>:
+    print(<span class="str">"You can vote!"</span>)  <span class="cm"># 4 spaces inside 'if'</span>
+
+x = <span class="num">5</span> + <span class="num">3</span>                 <span class="cm"># Spaces around operators</span>
+print(<span class="str">"Hello"</span>, name, age)  <span class="cm"># Space after commas</span></div>
+          <p style="margin-top:10px;">Think of indented lines like <strong>bullet points</strong> under a heading: they belong directly inside the line ending with <code>:</code> above them.</p>
+        </div>
+        <div class="card red-top">
+          <span class="badge red">CRASHES ✗</span>
+          <div class="code-pre"><span class="kw">if</span> age >= <span class="num">18</span>:
+print(<span class="str">"You can vote!"</span>)   <span class="cm"># IndentationError!</span>
+
+x=<span class="num">5</span>+<span class="num">3</span>                     <span class="cm"># Messy spacing</span>
+print(<span class="str">"Hello"</span>,name,age)    <span class="cm"># Hard to read</span></div>
+          <p style="margin-top:10px;">Use <strong>1 blank line</strong> to separate logical steps (input → math → print) and <strong>2 blank lines</strong> around function definitions.</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Golden Rule:</strong> Never mix spaces and tabs. Press the <strong>Tab</strong> key in VS Code so every block lines up cleanly at 4 spaces.</div>
+    </section>
+
+    <!-- SLIDE 3: F-STRING WARM-UP QUIZ -->
+    <section class="slide" data-title="f-String Warm-Up Quiz">
+      <div>
+        <div class="eyebrow">03 · CLASSROOM DRILL</div>
+        <h1 class="slide-title">f-String Prediction Warm-Up</h1>
+        <p class="slide-sub">Predict the exact output for each Lesson 2 recap snippet — then click to reveal the answer.</p>
+      </div>
+      <div class="grid-2-eq" id="fstringQuiz"></div>
+      <div class="takeaway"><strong>Key Takeaway:</strong> Curly braces <code>{ }</code> inside an f-string can run <strong>variables</strong>, <strong>math</strong>, and even <strong>True/False comparisons</strong> — just don't forget the <code>f</code>!</div>
+    </section>
+
+    <!-- SLIDE 4: ARITHMETIC & PEMDAS -->
+    <section class="slide" data-title="Arithmetic, //, % &amp; PEMDAS">
+      <div>
+        <div class="eyebrow">04 · MATH OPERATORS</div>
+        <h1 class="slide-title">Arithmetic Operators &amp; Order</h1>
+        <p class="slide-sub">Change <code>a</code> and <code>b</code> below to see all 7 Python arithmetic operators live — especially <code>/</code>, <code>//</code>, <code>%</code>, and <code>**</code>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="grid-2-eq">
+            <div class="field-row"><label for="arithA">a =</label><input type="number" id="arithA" value="17" oninput="updateArith()"></div>
+            <div class="field-row"><label for="arithB">b =</label><input type="number" id="arithB" value="5" oninput="updateArith()"></div>
+          </div>
+          <div class="code-pre" id="arithOut"></div>
+        </div>
+        <div class="card orange-top">
+          <h3>PEMDAS &amp; Shortcuts</h3>
+          <p>Python runs math in order: <strong>Brackets <code>()</code> → Power <code>**</code> → <code>* / // %</code> → <code>+ -</code></strong>.</p>
+          <div class="code-pre">10 - 2 * 3     <span class="cm"># → 4  (NOT 24!)</span>
+(10 - 2) * 3   <span class="cm"># → 24</span>
+
+score = <span class="num">10</span>
+score += <span class="num">5</span>     <span class="cm"># same as score = score + 5  → 15</span>
+x = <span class="num">4</span>; x *= <span class="num">3</span>  <span class="cm"># → 12</span></div>
+          <p style="margin-top:10px;"><strong>Even/Odd Trick:</strong> If <code>n % 2 == 0</code>, the number is <strong>even</strong>!</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Watch out:</strong> Normal division <code>/</code> <strong>always</strong> returns a decimal float (<code>4 / 2</code> gives <code>2.0</code>), while <code>//</code> drops the decimal part.</div>
+    </section>
+
+    <!-- SLIDE 5: COMPARISON OPERATORS -->
+    <section class="slide" data-title="Comparison: == vs =">
+      <div>
+        <div class="eyebrow">05 · ASKING YES / NO QUESTIONS</div>
+        <h1 class="slide-title">Comparison Operators (<code>==</code> vs <code>=</code>)</h1>
+        <p class="slide-sub">Every comparison asks Python a question and gives back either <code>True</code> or <code>False</code>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Live Comparison Tester</h3>
+          <div class="grid-3">
+            <div class="field-row"><label for="cmpA">Left</label><input type="text" id="cmpA" value="10" oninput="updateCmp()"></div>
+            <div class="field-row"><label for="cmpOp">Op</label>
+              <select id="cmpOp" onchange="updateCmp()">
+                <option value="==">==</option><option value="!=">!=</option>
+                <option value=">">&gt;</option><option value="<">&lt;</option>
+                <option value=">=">&gt;=</option><option value="<=">&lt;=</option>
+              </select>
+            </div>
+            <div class="field-row"><label for="cmpB">Right</label><input type="text" id="cmpB" value="10" oninput="updateCmp()"></div>
+          </div>
+          <div class="chip-row" style="margin-bottom:10px;">
+            <button class="btn btn-sm" onclick="setCmp('Ali','==','ali')">"Ali" == "ali"</button>
+            <button class="btn btn-sm" onclick="setCmp('18','>=','18')">18 &gt;= 18</button>
+            <button class="btn btn-sm" onclick="setCmp('7','!=','3')">7 != 3</button>
+          </div>
+          <div class="terminal" style="min-height:90px;">
+            <div class="terminal-body" id="cmpOut"></div>
+          </div>
+        </div>
+        <div class="card orange-top">
+          <h3>#1 Mistake: <code>=</code> vs <code>==</code></h3>
+          <div class="code-pre">score = <span class="num">100</span>      <span class="cm"># ONE equals = STORES 100</span>
+score == <span class="num">100</span>     <span class="cm"># TWO equals = ASKS "is it 100?"</span></div>
+          <p style="margin-top:12px;">Remember case sensitivity from Lesson 1: <code>"Ali" == "ali"</code> is <strong>False</strong> because capital <code>A</code> and lowercase <code>a</code> are different characters!</p>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Say It Out Loud:</strong> <em>"One equals stores. Two equals asks a question."</em></div>
+    </section>
+
+    <!-- SLIDE 6: LOGICAL OPERATORS & TRUTH TABLE -->
+    <section class="slide" data-title="Logical Operators &amp; Truth Table">
+      <div>
+        <div class="eyebrow">06 · COMBINING CONDITIONS</div>
+        <h1 class="slide-title">Logical Operators: <code>and</code>, <code>or</code>, <code>not</code></h1>
+        <p class="slide-sub">Toggle the switches below to test real-life logic rules and watch the truth table highlight live.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Interactive Cinema / Payment Check</h3>
+          <div class="chip-row" style="margin:10px 0 14px;">
+            <button class="btn btn-primary btn-sm" id="logABtn" onclick="toggleLog('a')">A (has_ticket): True</button>
+            <button class="btn btn-primary btn-sm" id="logBBtn" onclick="toggleLog('b')">B (has_id): True</button>
+          </div>
+          <div class="code-pre" id="logCode"></div>
+        </div>
+        <div class="card cyan-top">
+          <h3>Truth Table</h3>
+          <table class="truth">
+            <thead><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr></thead>
+            <tbody id="truthBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Real-World Rule:</strong> Cinema entry = ticket <strong>AND</strong> ID (both must be True). Paying a bill = cash <strong>OR</strong> card (at least one True).</div>
+    </section>
+
+    <!-- SLIDE 7: RAPID-FIRE OPERATORS QUIZ -->
+    <section class="slide" data-title="Rapid-Fire Quiz: Operators">
+      <div>
+        <div class="eyebrow">07 · TEAM CHECKPOINT</div>
+        <h1 class="slide-title">Rapid-Fire Operators Quiz</h1>
+        <p class="slide-sub">Test your instincts before we unlock <code>if / elif / else</code>!</p>
+      </div>
+      <div class="grid-2-eq" id="opsQuizGrid"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span style="font-family:var(--mono); font-size:13px; color:var(--cyan);" id="opsQuizScore">Score: 0 / 4</span>
+        <button class="btn btn-sm" onclick="resetOpsQuiz()">Reset Quiz</button>
+      </div>
+      <div class="takeaway"><strong>Checkpoint Passed?</strong> Now that you can compute values and ask True/False questions, let's make Python choose a path!</div>
+    </section>
+
+    <!-- SLIDE 8: IF / ELIF / ELSE TRAFFIC LIGHT -->
+    <section class="slide" data-title="if / elif / else (Traffic Light)">
+      <div>
+        <div class="eyebrow">08 · DECISION-MAKING</div>
+        <h1 class="slide-title">Conditionals: <code>if</code>, <code>elif</code>, <code>else</code></h1>
+        <p class="slide-sub">Python checks from the top down. The <strong>first True</strong> wins — and every other branch is skipped!</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Click a Traffic Light</h3>
+          <div class="traffic-wrap">
+            <div class="light-bulb on" id="lb-green" style="background:var(--green); color:var(--green);" onclick="setTraffic('green')"></div>
+            <div class="light-bulb" id="lb-yellow" style="background:var(--yellow); color:var(--yellow);" onclick="setTraffic('yellow')"></div>
+            <div class="light-bulb" id="lb-red" style="background:var(--red); color:var(--red);" onclick="setTraffic('red')"></div>
+            <span style="font-family:var(--mono); font-size:13px;" id="trafficLabel">light = "green"</span>
+          </div>
+          <div class="code-pre" id="trafficCode"></div>
+        </div>
+        <div class="card">
+          <h3>Test <code>if / elif / else</code> with Marks</h3>
+          <div class="field-row">
+            <label for="scoreSlider">score = <strong id="scoreVal" style="color:var(--cyan);">85</strong></label>
+            <input type="range" id="scoreSlider" min="0" max="100" value="85" oninput="updateScoreBranch()">
+          </div>
+          <div class="terminal" style="min-height:110px;">
+            <div class="terminal-body" id="scoreOut"></div>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Remember:</strong> Inside an <code>if / elif / else</code> chain, <strong>at most one block runs</strong>. Un-indented code below it always runs afterward.</div>
+    </section>
+
+    <!-- SLIDE 9: ORDER MATTERS TRAP -->
+    <section class="slide" data-title="Trap: Order Matters!">
+      <div>
+        <div class="eyebrow">09 · CRITICAL CONCEPT</div>
+        <h1 class="slide-title">Why Condition Order Matters</h1>
+        <p class="slide-sub">Slide the score to <strong>85</strong> and toggle between the broken order and the fixed order!</p>
+      </div>
+      <div class="card">
+        <div class="chip-row" style="align-items:center; margin-bottom:14px;">
+          <button class="btn btn-sm btn-orange" id="ordBrokenBtn" onclick="setOrderMode(true)">Broken Order (Low First)</button>
+          <button class="btn btn-sm" id="ordFixedBtn" onclick="setOrderMode(false)">Fixed Order (High First)</button>
+          <label style="font-family:var(--mono); font-size:13px; margin-left:auto;">score = <strong id="ordScoreVal">85</strong></label>
+          <input type="range" id="ordSlider" min="0" max="100" value="85" style="max-width:200px;" oninput="updateOrderDemo()">
+        </div>
+        <div class="grid-2-eq">
+          <div class="code-pre" id="ordCode"></div>
+          <div class="terminal" style="min-height:120px;">
+            <div class="code-header"><span>EXECUTION RESULT</span></div>
+            <div class="terminal-body" id="ordOut"></div>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Golden Rule:</strong> Always check the <strong>highest/strictest</strong> condition first (<code>&gt;= 90</code>, then <code>&gt;= 80</code>, then <code>&gt;= 70</code>) so high scores don't get caught early!</div>
+    </section>
+
+    <!-- SLIDE 10: NESTED CONDITIONALS & TICKET TREE -->
+    <section class="slide" data-title="Nested Conditions &amp; Trees">
+      <div>
+        <div class="eyebrow">10 · DECISIONS INSIDE DECISIONS</div>
+        <h1 class="slide-title">Nested Conditionals &amp; Ticket Tree</h1>
+        <p class="slide-sub">An <code>if</code> inside another <code>if</code> lets you ask follow-up questions — just draw the decision tree first!</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <h3>Driving Eligibility (Nested <code>if</code>)</h3>
+          <div class="field-row">
+            <label for="drvAge">age = <strong id="drvAgeVal">20</strong></label>
+            <input type="range" id="drvAge" min="10" max="40" value="20" oninput="updateDrive()">
+          </div>
+          <label style="display:flex; gap:8px; align-items:center; font-family:var(--mono); font-size:13px; cursor:pointer;">
+            <input type="checkbox" id="drvLic" checked onchange="updateDrive()"> has_license == "yes"
+          </label>
+          <div class="terminal" style="margin-top:12px; min-height:90px;">
+            <div class="terminal-body" id="drvOut"></div>
+          </div>
+        </div>
+        <div class="card orange-top">
+          <h3>Ticket Price Decision Tree</h3>
+          <div class="field-row">
+            <label for="tktAge">Customer age = <strong id="tktAgeVal">25</strong></label>
+            <input type="range" id="tktAge" min="1" max="85" value="25" oninput="updateTicket()">
+          </div>
+          <div class="code-pre">if age &lt; 12:      <span class="cm"># Child</span> → Rs 100
+elif age &lt; 60:    <span class="cm"># Adult</span> → Rs 300
+else:             <span class="cm"># Senior</span> → Rs 150</div>
+          <div id="tktOut" style="margin-top:12px; font-family:var(--mono); font-size:15px; color:var(--cyan);"></div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Keep It Readable:</strong> More than 2 levels of nested <code>if</code> gets messy. Combine simple checks with <code>and</code> whenever you can!</div>
+    </section>
+
+    <!-- SLIDE 11: COMMON MISTAKES -->
+    <section class="slide" data-title="Common Mistakes &amp; Fixes">
+      <div>
+        <div class="eyebrow">11 · DEBUGGING CLINIC</div>
+        <h1 class="slide-title">4 Common Lesson 3 Mistakes</h1>
+        <p class="slide-sub">Click each broken card to reveal the error type and the exact fix.</p>
+      </div>
+      <div class="grid-2-eq" id="w6BugCards"></div>
+      <div class="takeaway"><strong>Quick Debug Tip:</strong> Missing <code>:</code> → <code>SyntaxError</code>. Wrong indent → <code>IndentationError</code>. Un-cast <code>input()</code> compared to number → <code>TypeError</code>.</div>
+    </section>
+
+    <!-- SLIDE 12: HANDS-ON GRADE & SCHOLARSHIP CALCULATOR -->
+    <section class="slide" data-title="Project: Grade Calculator">
+      <div>
+        <div class="eyebrow">12 · HANDS-ON CAPSTONE</div>
+        <h1 class="slide-title">Grade &amp; Merit Scholarship Calculator</h1>
+        <p class="slide-sub">Enter marks for Urdu, English, Maths, and Attendance to run both the <strong>Subject Pass/Fail</strong> check and <strong>Merit Scholarship</strong> nested rule live!</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field-row"><label for="gcName">Student Name</label><input type="text" id="gcName" value="Sara" oninput="runGradeCalc()"></div>
+          <div class="grid-3">
+            <div class="field-row"><label for="gcUrdu">Urdu (/100)</label><input type="number" id="gcUrdu" min="0" max="100" value="80" oninput="runGradeCalc()"></div>
+            <div class="field-row"><label for="gcEng">English (/100)</label><input type="number" id="gcEng" min="0" max="100" value="90" oninput="runGradeCalc()"></div>
+            <div class="field-row"><label for="gcMath">Maths (/100)</label><input type="number" id="gcMath" min="0" max="100" value="75" oninput="runGradeCalc()"></div>
+          </div>
+          <div class="field-row"><label for="gcAtt">Attendance % (Scholarship needs Grade A &amp; ≥ 95%)</label><input type="number" id="gcAtt" min="0" max="100" value="96" oninput="runGradeCalc()"></div>
+          <div class="chip-row">
+            <button class="btn btn-sm" onclick="setGradePreset(80,90,75,96)">Grade A + Scholar</button>
+            <button class="btn btn-sm" onclick="setGradePreset(50,55,45,90)">Boundary 50%</button>
+            <button class="btn btn-sm" onclick="setGradePreset(95,90,35,98)">Failed 1 Subject</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="code-header"><span>grade_calculator.py · TERMINAL</span></div>
+          <div class="terminal-body" id="gcOut"></div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>VS Code Challenge (20 min):</strong> Code this exact script in <code>CIT-Python/Week-06</code> and test boundary scores: <code>80</code> (A), <code>60</code> (B), <code>50</code> (C), and <code>49</code> (Fail).</div>
+    </section>
+
+    <!-- SLIDE 13: ASSIGNMENT & LESSON 4 BRIDGE -->
+    <section class="slide" data-title="Assignment &amp; Lesson 4 Preview">
+      <div>
+        <div class="eyebrow">13 · WRAP-UP &amp; NEXT WEEK</div>
+        <h1 class="slide-title">Practice Checklist &amp; Lesson 4 Preview</h1>
+        <p class="slide-sub">Tick off each Lesson 3 skill, try the Positive/Even checker below, and get ready for <strong>Loops &amp; Repetition</strong> next week!</p>
+      </div>
+      <div class="grid-2">
+        <div id="w6Checklist"></div>
+        <div class="card orange-top">
+          <span class="badge orange">HOME TASK TESTER</span>
+          <h3 style="margin-top:8px;">Positive/Negative &amp; Even/Odd</h3>
+          <div class="field-row"><label for="eoInput">Enter any integer:</label><input type="number" id="eoInput" value="7" oninput="runEvenOdd()"></div>
+          <div id="eoOut" style="font-family:var(--mono); font-size:14px; color:var(--cyan); margin:6px 0 12px;"></div>
+          <div style="border-top:1px dashed var(--border-bright); padding-top:10px;">
+            <strong style="font-size:14px;">Next Week (Lesson 4):</strong>
+            <p style="margin-top:4px;"><code>for</code> loops, <code>range()</code>, <code>while</code> loops, <code>break</code> vs <code>continue</code>, trace tables &amp; the Number Guessing Game!</p>
+          </div>
+          <div id="w6Progress" style="margin-top:10px; font-family:var(--mono); font-size:12.5px; color:var(--green);">Completed: 0 / 5</div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>One Line to End With:</strong> <em>"A condition is a yes/no question. <code>if</code>, <code>elif</code> and <code>else</code> let the program choose one path. Draw the tree first, then code it."</em></div>
+    </section>
+
+  </main>
+
+  <nav class="navbar">
+    <button class="btn btn-sm" id="prevBtn" onclick="prevSlide()">← Previous</button>
+    <span class="nav-hint">Shortcuts: ← / → navigate · G grid · T theme</span>
+    <button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </nav>
+
+</div>
+
+<!-- Overview Modal -->
+<div class="modal-bg" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;">Slide Overview — Lesson 3 (13 Slides)</h3>
+      <button class="icon-btn" onclick="toggleOverview()">✕ Close</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+</div>
+
+<script>
+const SLIDES = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+
+function goSlide(idx) {
+  current = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  SLIDES.forEach((s, i) => s.classList.toggle('active', i === current));
+  document.getElementById('slideCounter').textContent = `${String(current + 1).padStart(2, '0')} / ${SLIDES.length}`;
+  document.getElementById('progressFill').style.width = `${((current + 1) / SLIDES.length) * 100}%`;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').textContent = current === SLIDES.length - 1 ? 'Restart ↺' : 'Next →';
+  renderOverview();
+}
+function prevSlide() { if (current > 0) goSlide(current - 1); }
+function nextSlide() { if (current < SLIDES.length - 1) goSlide(current + 1); else goSlide(0); }
+
+function toggleOverview() {
+  const m = document.getElementById('overviewModal');
+  m.classList.toggle('open');
+  document.getElementById('overviewBtn').classList.toggle('active', m.classList.contains('open'));
+  if (m.classList.contains('open')) renderOverview();
+}
+function renderOverview() {
+  document.getElementById('overviewGrid').innerHTML = SLIDES.map((s, i) => `
+    <button class="ov-card ${i === current ? 'current' : ''}" onclick="goSlide(${i}); toggleOverview();">
+      <div class="ov-num">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+      <div class="ov-title">${s.dataset.title || 'Slide'}</div>
+    </button>
+  `).join('');
+}
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+}
+
+document.getElementById('overviewBtn').addEventListener('click', toggleOverview);
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight') nextSlide();
+  else if (e.key === 'ArrowLeft') prevSlide();
+  else if (e.key === 'g' || e.key === 'G') toggleOverview();
+  else if (e.key === 't' || e.key === 'T') toggleTheme();
+});
+
+/* Slide 3: f-string quiz */
+const F_SCENARIOS = [
+  { code: 'name = "Sara"\nscore = 95\nprint(f"{name} scored {score} points!")', ans: 'Sara scored 95 points!', why: 'Variables inside {} are substituted.' },
+  { code: 'price = 10\nquantity = 3\nprint(f"Total cost: ${price * quantity}")', ans: 'Total cost: $30', why: 'You can run math directly inside {}!' },
+  { code: 'age = 20\nprint(f"Is adult? {age >= 18}")', ans: 'Is adult? True', why: 'Comparisons inside {} evaluate to True/False.' },
+  { code: 'city = "Lahore"\nprint("Welcome to {city}!")', ans: 'Welcome to {city}!', why: 'Missing the f prefix prints literal text!' }
+];
+function renderFQuiz() {
+  document.getElementById('fstringQuiz').innerHTML = F_SCENARIOS.map((s, i) => `
+    <div class="card interactive" onclick="this.querySelector('.fans').style.display='block'">
+      <span class="badge">SCENARIO ${i + 1}</span>
+      <div class="code-pre">${s.code}</div>
+      <div class="fans" style="display:none; margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-bright); font-family:var(--mono); font-size:13px; color:var(--green);">
+        → ${s.ans}<br><span style="font-family:var(--sans); color:var(--text-muted); font-size:12.5px;">${s.why}</span>
+      </div>
+      <p style="font-size:11.5px; color:var(--text-dim); margin-top:6px;">Click to reveal output</p>
+    </div>
+  `).join('');
+}
+
+/* Slide 4: Arithmetic */
+function updateArith() {
+  const a = Number(document.getElementById('arithA').value);
+  const b = Number(document.getElementById('arithB').value);
+  const out = document.getElementById('arithOut');
+  if (b === 0) { out.textContent = 'Set b != 0 to test division operators (/, //, %)!'; return; }
+  out.innerHTML =
+    `${a} + ${b}   = <span class="num">${a + b}</span>    <span class="cm"># Addition</span>\n` +
+    `${a} - ${b}   = <span class="num">${a - b}</span>    <span class="cm"># Subtraction</span>\n` +
+    `${a} * ${b}   = <span class="num">${a * b}</span>    <span class="cm"># Multiplication</span>\n` +
+    `${a} / ${b}   = <span class="num">${(a / b).toFixed(2)}</span>  <span class="cm"># Float division (always decimal)</span>\n` +
+    `${a} // ${b}  = <span class="num">${Math.floor(a / b)}</span>    <span class="cm"># Floor / integer division</span>\n` +
+    `${a} % ${b}   = <span class="num">${((a % b) + b) % b}</span>    <span class="cm"># Modulus (remainder)</span>\n` +
+    `${a} ** 2  = <span class="num">${a ** 2}</span>  <span class="cm"># Exponent (power)</span>`;
+}
+
+/* Slide 5: Comparison */
+function parseVal(v) {
+  const s = v.trim();
+  if (s !== '' && !isNaN(Number(s))) return Number(s);
+  return s.replace(/^["']|["']$/g, '');
+}
+function setCmp(a, op, b) {
+  document.getElementById('cmpA').value = a;
+  document.getElementById('cmpOp').value = op;
+  document.getElementById('cmpB').value = b;
+  updateCmp();
+}
+function updateCmp() {
+  const aRaw = document.getElementById('cmpA').value;
+  const bRaw = document.getElementById('cmpB').value;
+  const op = document.getElementById('cmpOp').value;
+  const a = parseVal(aRaw), b = parseVal(bRaw);
+  let res = false;
+  if (op === '==') res = a === b;
+  else if (op === '!=') res = a !== b;
+  else if (op === '>') res = a > b;
+  else if (op === '<') res = a < b;
+  else if (op === '>=') res = a >= b;
+  else if (op === '<=') res = a <= b;
+  const dispA = typeof a === 'string' ? `"${a}"` : a;
+  const dispB = typeof b === 'string' ? `"${b}"` : b;
+  document.getElementById('cmpOut').innerHTML =
+    `&gt;&gt;&gt; ${dispA} ${op} ${dispB}\n` +
+    `<span class="${res ? 'term-ok' : 'term-err'}">${res ? 'True' : 'False'}</span>`;
+}
+
+/* Slide 6: Logical operators */
+let logA = true, logB = true;
+function toggleLog(which) {
+  if (which === 'a') logA = !logA; else logB = !logB;
+  renderLog();
+}
+function renderLog() {
+  const ba = document.getElementById('logABtn'), bb = document.getElementById('logBBtn');
+  ba.textContent = `A (has_ticket): ${logA ? 'True' : 'False'}`;
+  bb.textContent = `B (has_id): ${logB ? 'True' : 'False'}`;
+  ba.className = logA ? 'btn btn-primary btn-sm' : 'btn btn-sm';
+  bb.className = logB ? 'btn btn-primary btn-sm' : 'btn btn-sm';
+  const py = v => v ? 'True' : 'False';
+  document.getElementById('logCode').innerHTML =
+    `A <span class="kw">and</span> B  → <strong style="color:${(logA&&logB)?'var(--green)':'var(--red)'};">${py(logA && logB)}</strong>  <span class="cm"># both True</span>\n` +
+    `A <span class="kw">or</span> B   → <strong style="color:${(logA||logB)?'var(--green)':'var(--red)'};">${py(logA || logB)}</strong>  <span class="cm"># at least one True</span>\n` +
+    `<span class="kw">not</span> A    → <strong style="color:${(!logA)?'var(--green)':'var(--red)'};">${py(!logA)}</strong>  <span class="cm"># flips A</span>`;
+  const rows = [[true,true],[true,false],[false,true],[false,false]];
+  document.getElementById('truthBody').innerHTML = rows.map(([x,y]) => {
+    const active = (x === logA && y === logB);
+    return `<tr style="${active ? 'background:var(--cyan-soft); font-weight:700;' : ''}"><td>${py(x)}</td><td>${py(y)}</td><td>${py(x&&y)}</td><td>${py(x||y)}</td><td>${py(!x)}</td></tr>`;
+  }).join('');
+}
+
+/* Slide 7: Rapid-fire quiz */
+const OPS_Q = [
+  { q: '10 % 3 == ?', opts: ['3', '1', '0', '3.3'], ans: '1' },
+  { q: '5 > 3 and 2 > 4', opts: ['True', 'False'], ans: 'False' },
+  { q: 'not True', opts: ['True', 'False'], ans: 'False' },
+  { q: 'Are = and == the same?', opts: ['Yes', 'No (= stores, == compares)'], ans: 'No (= stores, == compares)' }
+];
+let opsAns = {};
+function renderOpsQuiz() {
+  document.getElementById('opsQuizGrid').innerHTML = OPS_Q.map((item, i) => `
+    <div class="card">
+      <div class="eyebrow">Q${i+1}</div>
+      <div style="font-family:var(--mono); font-size:16px; font-weight:700; margin-bottom:6px;">${item.q}</div>
+      ${item.opts.map(o => {
+        let cls = 'quiz-opt';
+        if (opsAns[i]) { if (o === item.ans) cls += ' correct'; else if (o === opsAns[i]) cls += ' wrong'; }
+        return `<button class="${cls}" onclick="pickOps(${i},'${o.replace(/'/g,"\\'")}')">${o}</button>`;
+      }).join('')}
+    </div>
+  `).join('');
+  const c = Object.keys(opsAns).filter(k => opsAns[k] === OPS_Q[k].ans).length;
+  document.getElementById('opsQuizScore').textContent = `Score: ${c} / ${OPS_Q.length}`;
+}
+function pickOps(i, o) { if (opsAns[i]) return; opsAns[i] = o; renderOpsQuiz(); }
+function resetOpsQuiz() { opsAns = {}; renderOpsQuiz(); }
+
+/* Slide 8: Traffic light & score */
+function setTraffic(color) {
+  ['green','yellow','red'].forEach(c => document.getElementById(`lb-${c}`).classList.toggle('on', c === color));
+  document.getElementById('trafficLabel').textContent = `light = "${color}"`;
+  const msg = color === 'green' ? 'Drive!' : color === 'yellow' ? 'Slow down!' : 'Stop!';
+  document.getElementById('trafficCode').innerHTML =
+    `<span class="kw">if</span> light == <span class="str">"green"</span>: print(<span class="str">"Drive!"</span>)\n` +
+    `<span class="kw">elif</span> light == <span class="str">"yellow"</span>: print(<span class="str">"Slow down!"</span>)\n` +
+    `<span class="kw">else</span>: print(<span class="str">"Stop!"</span>)\n\n` +
+    `<span class="cm"># Output:</span> <strong style="color:var(--green);">${msg}</strong>`;
+}
+function updateScoreBranch() {
+  const s = Number(document.getElementById('scoreSlider').value);
+  document.getElementById('scoreVal').textContent = s;
+  const g = s >= 90 ? 'Grade A' : s >= 80 ? 'Grade B' : s >= 70 ? 'Grade C' : 'Needs Improvement';
+  document.getElementById('scoreOut').innerHTML =
+    `score = ${s}\n` +
+    `<span class="term-ok">→ ${g}</span>\n` +
+    `<span class="term-dim">(Only ONE branch ran!)</span>`;
+}
+
+/* Slide 9: Order matters */
+let ordBroken = true;
+function setOrderMode(b) {
+  ordBroken = b;
+  document.getElementById('ordBrokenBtn').className = b ? 'btn btn-sm btn-orange' : 'btn btn-sm';
+  document.getElementById('ordFixedBtn').className = b ? 'btn btn-sm' : 'btn btn-sm btn-primary';
+  updateOrderDemo();
+}
+function updateOrderDemo() {
+  const s = Number(document.getElementById('ordSlider').value);
+  document.getElementById('ordScoreVal').textContent = s;
+  if (ordBroken) {
+    document.getElementById('ordCode').innerHTML =
+      `<span class="kw">if</span> score >= <span class="num">50</span>:\n    print(<span class="str">"Pass"</span>)\n<span class="kw">elif</span> score >= <span class="num">80</span>:\n    print(<span class="str">"Distinction"</span>)`;
+    const out = s >= 50 ? 'Pass' : '(nothing printed)';
+    document.getElementById('ordOut').innerHTML = s >= 80
+      ? `<span class="term-err">Output: ${out}</span>\nBUG! 85 stopped at >= 50 and never reached Distinction!`
+      : `Output: ${out}`;
+  } else {
+    document.getElementById('ordCode').innerHTML =
+      `<span class="kw">if</span> score >= <span class="num">80</span>:\n    print(<span class="str">"Distinction"</span>)\n<span class="kw">elif</span> score >= <span class="num">50</span>:\n    print(<span class="str">"Pass"</span>)`;
+    const out = s >= 80 ? 'Distinction' : s >= 50 ? 'Pass' : '(nothing printed)';
+    document.getElementById('ordOut').innerHTML = `<span class="term-ok">Output: ${out}</span>\nFixed! Highest check runs first.`;
+  }
+}
+
+/* Slide 10: Nested & ticket */
+function updateDrive() {
+  const age = Number(document.getElementById('drvAge').value);
+  const lic = document.getElementById('drvLic').checked;
+  document.getElementById('drvAgeVal').textContent = age;
+  let msg, cls;
+  if (age >= 18) {
+    if (lic) { msg = 'You are allowed to drive!'; cls = 'term-ok'; }
+    else { msg = 'Old enough, but you need a license.'; cls = 'term-warn'; }
+  } else { msg = 'You are too young to drive.'; cls = 'term-err'; }
+  document.getElementById('drvOut').innerHTML = `<span class="${cls}">${msg}</span>`;
+}
+function updateTicket() {
+  const age = Number(document.getElementById('tktAge').value);
+  document.getElementById('tktAgeVal').textContent = age;
+  const label = age < 12 ? 'Child → Rs 100' : age < 60 ? 'Adult → Rs 300' : 'Senior → Rs 150';
+  document.getElementById('tktOut').textContent = `Ticket Price: ${label}`;
+}
+
+/* Slide 11: Common mistakes */
+const W6_BUGS = [
+  { code: 'if score >= 80\n    print("A")', err: 'SyntaxError: expected ":"', fix: 'Add a colon <code>:</code> after every <code>if</code>, <code>elif</code>, and <code>else</code>.' },
+  { code: 'if age >= 18:\nprint("Adult")', err: 'IndentationError', fix: 'Indent the body inside <code>if</code> by 4 spaces (press Tab).' },
+  { code: 'if x = 5:\n    print("Five")', err: 'SyntaxError', fix: 'Use double equals <code>==</code> to compare, not single <code>=</code>.' },
+  { code: 'age = input("Age: ")\nif age >= 18:', err: 'TypeError: str vs int', fix: 'Cast input first: <code>age = int(input("Age: "))</code>.' }
+];
+function renderW6Bugs() {
+  document.getElementById('w6BugCards').innerHTML = W6_BUGS.map((b, i) => `
+    <div class="card interactive" onclick="this.querySelector('.bfix').style.display='block'">
+      <span class="badge red">MISTAKE ${i+1}</span>
+      <div class="code-pre">${b.code}</div>
+      <p style="color:var(--red); font-family:var(--mono); font-size:12px; margin-top:8px;">${b.err}</p>
+      <div class="bfix" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border-bright); font-size:13.5px; color:var(--green);"><strong>Fix:</strong> ${b.fix}</div>
+      <p style="font-size:11.5px; color:var(--text-dim); margin-top:5px;">Click card to reveal fix</p>
+    </div>
+  `).join('');
+}
+
+/* Slide 12: Grade Calculator */
+function setGradePreset(u, e, m, a) {
+  document.getElementById('gcUrdu').value = u;
+  document.getElementById('gcEng').value = e;
+  document.getElementById('gcMath').value = m;
+  document.getElementById('gcAtt').value = a;
+  runGradeCalc();
+}
+function runGradeCalc() {
+  const name = document.getElementById('gcName').value || 'Student';
+  const u = Number(document.getElementById('gcUrdu').value) || 0;
+  const e = Number(document.getElementById('gcEng').value) || 0;
+  const m = Number(document.getElementById('gcMath').value) || 0;
+  const att = Number(document.getElementById('gcAtt').value) || 0;
+  const total = u + e + m;
+  const pct = (total / 300) * 100;
+  const grade = pct >= 80 ? 'A' : pct >= 60 ? 'B' : pct >= 50 ? 'C' : 'Fail';
+  const passedAll = u >= 40 && e >= 40 && m >= 40;
+  const scholar = grade === 'A' && att >= 95 && passedAll;
+  document.getElementById('gcOut').innerHTML =
+    `--- EVALUATION SUMMARY ---\n` +
+    `Name: ${name}\nTotal: ${total}/300\nPercentage: ${pct.toFixed(2)}%\n` +
+    `Grade: <span class="${grade==='Fail'?'term-err':'term-ok'}">${grade}</span>\n` +
+    `Every subject ≥ 40: <span class="${passedAll?'term-ok':'term-err'}">${passedAll ? 'Pass' : 'Fail'}</span>\n\n` +
+    (scholar
+      ? `<span class="term-ok">Congratulations ${name}! You qualify for the Merit Scholarship!</span>`
+      : `<span class="term-warn">Keep up the hard work for future term awards!</span>`);
+}
+
+/* Slide 13: Checklist & even/odd */
+const W6_ITEMS = [
+  'Indent blocks cleanly with 4 spaces (no mixed tabs)',
+  'Predict <code>/</code>, <code>//</code>, <code>%</code>, and <code>**</code> outputs',
+  'Distinguish <code>=</code> (store) from <code>==</code> (compare)',
+  'Write ordered <code>if / elif / else</code> chains (high first)',
+  'Build &amp; test the Grade Calculator in VS Code'
+];
+let w6Done = new Set();
+function renderW6Checklist() {
+  document.getElementById('w6Checklist').innerHTML = W6_ITEMS.map((t, i) => `
+    <div class="check-item ${w6Done.has(i)?'done':''}" onclick="toggleW6Check(${i})">
+      <div class="check-box">${w6Done.has(i)?'✓':''}</div><div style="font-size:14px;">${t}</div>
+    </div>`).join('');
+  document.getElementById('w6Progress').textContent = `Completed: ${w6Done.size} / ${W6_ITEMS.length}`;
+}
+function toggleW6Check(i) { if (w6Done.has(i)) w6Done.delete(i); else w6Done.add(i); renderW6Checklist(); }
+function runEvenOdd() {
+  const n = parseInt(document.getElementById('eoInput').value, 10);
+  if (isNaN(n)) { document.getElementById('eoOut').textContent = ''; return; }
+  const sign = n > 0 ? 'Positive' : n < 0 ? 'Negative' : 'Zero';
+  const par = n % 2 === 0 ? 'Even' : 'Odd';
+  document.getElementById('eoOut').textContent = `→ ${sign} & ${par}`;
+}
+
+/* Init */
+renderFQuiz();
+updateArith();
+updateCmp();
+renderLog();
+renderOpsQuiz();
+setTraffic('green');
+updateScoreBranch();
+setOrderMode(true);
+updateDrive();
+updateTicket();
+renderW6Bugs();
+runGradeCalc();
+renderW6Checklist();
+runEvenOdd();
+goSlide(0);
+</script>
+</body>
+</html>
