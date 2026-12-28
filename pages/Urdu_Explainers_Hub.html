@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urdu Visual Explainers — Python Foundation Hub (Lessons 1–7)</title>
+<style>
+  :root {
+    --bg: #0b161b;
+    --bg-elev: #102028;
+    --bg-card: #13252e;
+    --border: #203b47;
+    --border-bright: #2e5464;
+    --text: #eef4f6;
+    --text-muted: #9eb5bc;
+    --text-dim: #6f8a94;
+    --cyan: #52d1c6;
+    --cyan-soft: rgba(82, 209, 198, 0.14);
+    --orange: #ef8a55;
+    --orange-soft: rgba(239, 138, 85, 0.14);
+    --green: #52d18f;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body.light {
+    --bg: #f4f7f8;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: #d5e0e4;
+    --border-bright: #b6c8cf;
+    --text: #102028;
+    --text-muted: #46606b;
+    --text-dim: #6a828c;
+    --cyan: #0d8a80;
+    --cyan-soft: rgba(13, 138, 128, 0.1);
+    --orange: #c95f27;
+    --orange-soft: rgba(201, 95, 39, 0.1);
+    --green: #168049;
+  }
+  * { box-sizing: border-box; }
+  html, html { scroll-behavior: smooth; }
+body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; }
+
+  /* Topbar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em;
+    color: var(--text-muted); text-transform: uppercase;
+  }
+  .brand-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .brand-bars span { display: block; width: 3px; height: 14px; background: var(--cyan); transform: skewX(-18deg); border-radius: 1px; }
+  .brand-bars span:nth-child(2) { height: 10px; opacity: 0.85; }
+  .brand-bars span:nth-child(3) { height: 13px; background: var(--orange); }
+  .top-actions { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); }
+  .chip-btn {
+    background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text);
+    padding: 6px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center;
+    padding: 46px 0 38px; border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 30px 0; } }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em; color: var(--cyan); text-transform: uppercase; margin-bottom: 10px; }
+  .hero h1 { margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.03em; }
+  .hero p { margin: 14px 0 0; font-size: 16.5px; line-height: 1.55; color: var(--text-muted); max-width: 600px; }
+  .meta-line { margin-top: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); letter-spacing: 0.06em; line-height: 1.6; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-bright);
+    background: var(--bg-card); color: var(--text); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #06201f; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-orange { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
+
+  /* Decorative hero bars */
+  .hero-graphic {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 28px 20px;
+  }
+  .bars-stage { display: flex; align-items: flex-end; gap: 10px; height: 96px; margin-bottom: 14px; }
+  .bars-stage div { width: 12px; border-radius: 3px 3px 0 0; background: var(--cyan); opacity: 0.85; }
+  .bars-stage div.b1 { height: 26%; opacity: 0.45; }
+  .bars-stage div.b2 { height: 42%; opacity: 0.6; }
+  .bars-stage div.b3 { height: 58%; background: var(--orange); opacity: 0.9; }
+  .bars-stage div.b4 { height: 78%; opacity: 0.85; }
+  .bars-stage div.b5 { height: 96%; background: var(--cyan); }
+  .bars-stage div.b6 { height: 68%; background: var(--orange); opacity: 0.75; }
+  .bars-label { font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.08em; text-align: center; }
+
+  /* Sections */
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 34px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .sec-head span { font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    border-top: 3px solid var(--cyan); transition: all 0.16s ease;
+  }
+  .card.orange-top { border-top-color: var(--orange); }
+  .card.green-top { border-top-color: var(--green); }
+  .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-kicker { font-family: var(--mono); font-size: 10.8px; letter-spacing: 0.14em; color: var(--orange); text-transform: uppercase; }
+  .badge {
+    font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 999px;
+    background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(82,209,198,0.28); white-space: nowrap;
+  }
+  .badge.green { background: rgba(82,209,143,0.12); color: var(--green); border-color: rgba(82,209,143,0.3); }
+  .card h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+  .card p { margin: 0; font-size: 13.8px; color: var(--text-muted); line-height: 1.5; flex: 1; }
+  .card-link { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); font-weight: 600; margin-top: 4px; display: inline-block; }
+  .card.orange-top .card-link { color: var(--orange); }
+
+  /* Instructor row */
+  .info-lines { font-family: var(--mono); font-size: 12.5px; color: var(--text-muted); line-height: 1.75; }
+
+  /* Host guide box */
+  .guide-box {
+    background: var(--bg-elev); border: 1px dashed var(--border-bright); border-radius: 10px;
+    padding: 18px 20px; margin-top: 30px; font-size: 13.5px; color: var(--text-muted); line-height: 1.6;
+  }
+  .guide-box code {
+    font-family: var(--mono); font-size: 12px; background: var(--cyan-soft); color: var(--cyan);
+    padding: 2px 6px; border-radius: 4px;
+  }
+
+  /* Card & button icons */
+  .ic { width: 15px; height: 15px; flex-shrink: 0; vertical-align: middle; }
+  .icon-box {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(82,209,198,0.08); color: rgba(145,214,208,0.88);
+    border: none; flex-shrink: 0;
+  }
+  .icon-box svg { width: 17px; height: 17px; opacity: 0.9; }
+  .icon-box.orange { background: rgba(239,138,85,0.08); color: rgba(232,175,142,0.9); }
+  .icon-box.green { background: rgba(82,209,143,0.08); color: rgba(142,217,178,0.9); }
+  body.light .icon-box { color: var(--cyan); background: rgba(13,138,128,0.08); }
+  body.light .icon-box.orange { color: var(--orange); background: rgba(201,95,39,0.08); }
+  body.light .icon-box.green { color: var(--green); background: rgba(22,128,73,0.08); }
+  .card-title-row { display: flex; align-items: center; gap: 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .legend-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+    background: var(--bg-elev); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+  }
+  .legend-pill svg { width: 13px; height: 13px; }
+  .mini-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .mini-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-dim);
+    background: var(--bg-elev); border: 1px solid var(--border); padding: 2px 7px; border-radius: 5px;
+  }
+  .mini-tag.has-video { color: rgba(142,217,178,0.92); border-color: rgba(82,209,143,0.18); background: rgba(82,209,143,0.06); }
+  .mini-tag.has-deck { color: rgba(145,214,208,0.92); border-color: rgba(82,209,198,0.18); background: rgba(82,209,198,0.06); }
+  .mini-tag.has-lab { color: rgba(232,175,142,0.92); border-color: rgba(239,138,85,0.18); background: rgba(239,138,85,0.06); }
+
+  /* Footer */
+  footer {
+    margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);
+  }
+
+  /* Lower-right floating GitHub repo pop-up */
+  .repo-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 999;
+    max-width: 290px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: toastIn 0.35s ease;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .repo-toast.hidden { display: none; }
+  .repo-toast-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .repo-toast-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--text); }
+  .repo-toast-close { background: transparent; border: none; color: var(--text-dim); font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+  .repo-toast-close:hover { color: var(--text); background: rgba(128,128,128,0.12); }
+  .repo-toast p { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+  .repo-toast-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(82,209,198,0.35);
+    border-radius: 7px; padding: 7px 11px; font-family: var(--mono); font-size: 11.5px;
+    font-weight: 600; text-decoration: none; transition: background 0.15s, border-color 0.15s;
+  }
+  .repo-toast-cta:hover { background: var(--cyan); color: #071418; border-color: var(--cyan); }
+  .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+  .card-sub-link { font-family: var(--mono); font-size: 11.5px; color: var(--green); text-decoration: none; }
+  .card-sub-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 520px) { .repo-toast { left: 14px; right: 14px; bottom: 14px; max-width: none; } }
+
+/* === Responsive Tablet & Mobile Polish === */
+html, body { max-width: 100vw; overflow-x: hidden; }
+pre, .code-pre, .code-box, code { word-break: break-word; }
+pre, .code-pre, .code-box { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+@media (max-width: 900px) {
+  .grid-4, .s-grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .grid-3, .s-grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
+  .hero { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .stage { padding: 20px 22px 68px !important; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px 28px !important; }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px !important; }
+  .top-right, .top-actions { flex-wrap: wrap; gap: 6px !important; width: 100%; }
+  .grid-4, .grid-3, .grid-2, .grid-2-eq, .s-grid-4, .s-grid-3, .s-grid-2, .part-tabs, .chapters {
+    grid-template-columns: 1fr !important;
+  }
+  .hero h1, .slide-title, .head h1 { font-size: clamp(22px, 6.2vw, 30px) !important; line-height: 1.2 !important; }
+  .hero-btns, .hero-actions { flex-direction: column; align-items: stretch !important; }
+  .hero-btns .btn, .hero-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .stage { aspect-ratio: auto !important; min-height: 260px !important; padding: 18px 16px 86px !important; }
+  .subtitle-bar { font-size: 13px !important; padding: 9px 12px !important; }
+  .ctrl-row { flex-direction: column; align-items: stretch !important; gap: 8px !important; }
+  .ctrl-left, .ctrl-right { justify-content: space-between; width: 100%; flex-wrap: wrap; }
+  .play-btn { flex: 0 0 auto; }
+  .footer-nav, .bottombar { padding: 10px 12px !important; flex-wrap: wrap; gap: 8px; }
+  .repo-toast { left: 12px !important; right: 12px !important; bottom: 12px !important; max-width: none !important; }
+}
+
+
+/* === Quick First-Time Hub Tutorial === */
+.tour-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(5, 12, 16, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px;
+}
+.tour-overlay.hidden { display: none; }
+.tour-card {
+  width: 100%; max-width: 440px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-bright);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.45);
+  animation: toastIn 0.25s ease;
+}
+.tour-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.tour-step { font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: 0.1em; }
+.tour-skip {
+  background: transparent; border: none; color: var(--text-dim);
+  font-family: var(--mono); font-size: 11.5px; cursor: pointer; padding: 3px 6px; border-radius: 5px;
+}
+.tour-skip:hover { color: var(--text); background: rgba(128,128,128,0.12); }
+.tour-card h3 { margin: 0 0 8px; font-size: 19px; color: var(--text); }
+.tour-card p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.tour-dots { display: flex; gap: 6px; align-items: center; }
+.tour-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--border-bright); transition: width 0.2s, background 0.2s; }
+.tour-dot.active { width: 20px; background: var(--cyan); }
+.tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tour-btns { display: flex; gap: 8px; }
+.tour-btn {
+  background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text);
+  padding: 7px 14px; border-radius: 7px; font-family: var(--mono); font-size: 12px; cursor: pointer;
+}
+.tour-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.tour-btn.primary { background: var(--cyan); color: #071418; border-color: var(--cyan); font-weight: 700; }
+.tour-btn.primary:hover { filter: brightness(1.06); color: #071418; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-bars"><span></span><span></span><span></span></span>
+      <span>PYTHON FOUNDATION HUB · URDU EXPLAINERS</span>
+    </div>
+    <div class="top-actions">
+      <a class="chip-btn" href="../index.html" style="text-decoration:none;">← Hub</a>
+      <a class="chip-btn" href="Python_Playground.html" style="text-decoration:none;">&lt;/&gt; Playground</a>
+      <button class="chip-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
+    </div>
+  </header>
+
+  <section class="hero" style="grid-template-columns:1fr; padding-bottom:10px;">
+    <div>
+      <div class="eyebrow">ALL 7 LESSONS · 18 URDU VOICEOVERS</div>
+      <h1>Urdu Visual Explainers</h1>
+      <p>Choose any lesson below to watch its animated Pakistani Urdu explainer series with <strong>Roman Urdu &amp; اردو</strong> subtitles, chapter jumping, speed controls (<code>0.75x / 1x / 1.25x</code>), and auto-advance between parts.</p>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>Choose a Lesson</h2>
+    <span>Click any card to start watching</span>
+  </div>
+
+  <div class="grid-3">
+    <a class="card green-top" href="Lesson1_Explainer_Urdu.html">
+      <div class="card-top"><div class="card-kicker">LESSON 1 · 3 PARTS</div><span class="badge green">5:45</span></div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Intro &amp; Python Basics</h3></div>
+      <p>Deep 2-min parts covering recipes, <code>print()</code>, VS Code setup, straight quotes, text vs math, and reading red errors.</p>
+      <span class="card-link">▶ Watch Lesson 1 →</span>
+    </a>
+
+    <a class="card green-top" href="Lesson2_Explainer_Urdu.html">
+      <div class="card-top"><div class="card-kicker">LESSON 2 · 2 PARTS</div><span class="badge green">1:54</span></div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Variables, Data Types &amp; I/O</h3></div>
+      <p>RAM boxes, <code>snake_case</code>, <code>str/int/float/bool</code>, <code>input()</code> trap, type casting, f-strings, and Calculator labs.</p>
+      <span class="card-link">▶ Watch Lesson 2 →</span>
+    </a>
+
+    <a class="card green-top" href="Lesson3_Explainer_Urdu.html">
+      <div class="card-top"><div class="card-kicker">LESSON 3 · 2 PARTS</div><span class="badge green">2:00</span></div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Operators &amp; Decision-Making</h3></div>
+      <p>Indentation, <code>%</code>, <code>//</code>, PEMDAS, <code>==</code> vs <code>=</code>, logic gates, <code>if/elif/else</code>, and order traps.</p>
+      <span class="card-link">▶ Watch Lesson 3 →</span>
+    </a>
+
+    <a class="card green-top" href="Lesson4_Explainer_Urdu.html">
+      <div class="card-top"><div class="card-kicker">LESSON 4 · 2 PARTS</div><span class="badge green">3:08</span></div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Loops &amp; Repetition</h3></div>
+      <p><code>for</code> &amp; <code>range()</code>, running totals, <code>while</code> loops, <code>break</code>/<code>continue</code>, trace tables, and Guessing Game.</p>
+      <span class="card-link">▶ Watch Lesson 4 →</span>
+    </a>
+
+    <a class="card green-top" href="Lesson5_Explainer_Urdu.html">
+      <div class="card-top"><div class="card-kicker">LESSON 5 · 3 PARTS</div><span class="badge green">3:37</span></div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Functions, Return &amp; Scope</h3></div>
+      <p>DRY, <code>def</code> syntax, parameters vs arguments, defaults, <code>return</code> vs <code>print()</code>, scope, and Discount Calculator.</p>
+      <span class="card-link">▶ Watch Lesson 5 →</span>
+    </a>
+
+    <a class="card green-top" href="Lesson6_Explainer_Urdu.html">
+      <div class="card-top"><div class="card-kicker">LESSON 6 · 3 PARTS</div><span class="badge green">3:16</span></div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Lists, Tuples &amp; Contact List</h3></div>
+      <p>Indexing, slicing, mutability, list helpers, immutable tuples, lists vs tuples, and the Contact List mini-project.</p>
+      <span class="card-link">▶ Watch Lesson 6 →</span>
+    </a>
+
+    <a class="card green-top" href="Lesson7_Explainer_Urdu.html">
+      <div class="card-top"><div class="card-kicker">LESSON 7 · 3 PARTS</div><span class="badge green">3:06</span></div>
+      <div class="card-title-row"><span class="icon-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span><h3>Dictionaries &amp; Sets</h3></div>
+      <p>Key-value lookups, safe <code>.get()</code>, <code>.items()</code>, removing duplicates, empty <code>set()</code> trap, set math, and Grade Tracker.</p>
+      <span class="card-link">▶ Watch Lesson 7 →</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>Python Foundation Hub · Urdu Visual Explainer Series</span>
+    <span>Shortcuts: Space play/pause · T theme</span>
+  </footer>
+</div>
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    themeBtn.textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+  }
+  themeBtn.addEventListener('click', toggleTheme);
+  document.addEventListener('keydown', (e) => { if (e.key === 't' || e.key === 'T') toggleTheme(); });
+</script>
+</body>
+</html>
