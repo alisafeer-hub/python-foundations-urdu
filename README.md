@@ -34,11 +34,21 @@ An interactive, **100% offline-capable** Python learning hub covering **Lessons 
 
 * **Inside Urdu Explainers:** `Space` play / pause · `T` toggle Light/Dark theme
 
+## Project Structure
+
+```text
+python-foundations-urdu/
+├── index.html      # Main course hub (landing page)
+├── README.md
+├── pages/          # All lesson slide decks, Urdu explainers & Playground
+└── audio/          # All 18 Pakistani Urdu MP3 voiceovers
+```
+
 ## Run Locally (Offline)
 
 1. Clone or download this repository.
 
-2. Keep all `.html` and `.mp3` files in the **same folder**.
+2. Keep the `pages/` and `audio/` folders next to `index.html`.
 
 3. Open `index.html` in any modern browser.
 
