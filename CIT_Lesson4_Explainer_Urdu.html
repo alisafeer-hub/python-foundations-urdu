@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LESSON 4 — Urdu Visual Explainer</title>
+<title>Lesson 4 — Urdu Visual Explainer Series (All 13 Slides)</title>
 <style>
   :root {
     --bg: #0b161b; --bg-elev: #102028; --bg-card: #13252e; --bg-input: #070f13;
@@ -90,6 +90,39 @@
   .ch-time { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
   .ch-title { font-size: 13px; font-weight: 600; margin-top: 3px; }
   .note { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+
+/* === Responsive Tablet & Mobile Polish === */
+html, body { max-width: 100vw; overflow-x: hidden; }
+pre, .code-pre, .code-box, code { word-break: break-word; }
+pre, .code-pre, .code-box { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+@media (max-width: 900px) {
+  .grid-4, .s-grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .grid-3, .s-grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
+  .hero { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .stage { padding: 20px 22px 68px !important; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px 28px !important; }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px !important; }
+  .top-right, .top-actions { flex-wrap: wrap; gap: 6px !important; width: 100%; }
+  .grid-4, .grid-3, .grid-2, .grid-2-eq, .s-grid-4, .s-grid-3, .s-grid-2, .part-tabs, .chapters {
+    grid-template-columns: 1fr !important;
+  }
+  .hero h1, .slide-title, .head h1 { font-size: clamp(22px, 6.2vw, 30px) !important; line-height: 1.2 !important; }
+  .hero-btns, .hero-actions { flex-direction: column; align-items: stretch !important; }
+  .hero-btns .btn, .hero-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .stage { aspect-ratio: auto !important; min-height: 260px !important; padding: 18px 16px 86px !important; }
+  .subtitle-bar { font-size: 13px !important; padding: 9px 12px !important; }
+  .ctrl-row { flex-direction: column; align-items: stretch !important; gap: 8px !important; }
+  .ctrl-left, .ctrl-right { justify-content: space-between; width: 100%; flex-wrap: wrap; }
+  .play-btn { flex: 0 0 auto; }
+  .footer-nav, .bottombar { padding: 10px 12px !important; flex-wrap: wrap; gap: 8px; }
+  .repo-toast { left: 12px !important; right: 12px !important; bottom: 12px !important; max-width: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -97,7 +130,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-bars"><span></span><span></span><span></span></span>
-      <span>PYTHON FOUNDATIONS · LESSON 4 URDU EXPLAINER</span>
+      <span>PYTHON FOUNDATIONS · LESSON 4 URDU SERIES</span>
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html">← Hub</a>
@@ -107,10 +140,12 @@
   </header>
 
   <div class="head">
-    <div class="eyebrow">4 CHAPTERS · 1:20 TOTAL · COVERS ALL 13 LESSON 4 SLIDES</div>
-    <h1>Loops &amp; Repetition — Urdu Visual Explainer</h1>
-    <p>Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
+    <div class="eyebrow">2 PARTS · 3:08 TOTAL · COVERS ALL 13 LESSON 4 SLIDES</div>
+    <h1>Loops &amp; Repetition — Urdu Visual Explainers</h1>
+    <p>Switch between Part 1 &amp; Part 2 below. Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
   </div>
+
+  <div class="part-tabs" id="partTabs"></div>
 
   <div class="player">
     <div class="stage">
@@ -118,11 +153,11 @@
       <div class="subtitle-bar" id="subtitleBar"></div>
     </div>
     <div class="controls">
-      <input type="range" class="scrubber" id="scrubber" min="0" max="79.7" step="0.1" value="0">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="103.2" step="0.1" value="0">
       <div class="ctrl-row">
         <div class="ctrl-left">
           <button class="play-btn" id="playBtn">▶ Play</button>
-          <span class="time-lbl" id="timeLbl">0:00 / 1:20</span>
+          <span class="time-lbl" id="timeLbl">0:00 / 1:43</span>
         </div>
         <div class="ctrl-right">
           <button class="icon-btn" id="langBtn">Subtitles: Roman Urdu</button>
@@ -133,15 +168,13 @@
   </div>
 
   <div class="chapters" id="chapters"></div>
-  <div class="note" id="audioStatus">Audio file in the same folder: <code>lesson4_urdu_explainer.mp3</code>.</div>
+  <div class="note" id="audioStatus">Audio files in the same folder: <code>lesson4_part1_urdu.mp3</code>, <code>lesson4_part2_urdu.mp3</code>.</div>
 </div>
 
-<audio id="audio" preload="metadata" src="lesson4_urdu_explainer.mp3"></audio>
+<audio id="audio" preload="metadata"></audio>
 
 <script>
-const DURATION = 79.7;
-const CHAPTERS = [{"start": 0, "title": "for & range()", "roman": "Ek hi line bar bar likhne ke bajaye loops use karein! range(5) ka matlab 0, 1, 2, 3, 4 hai — aakhri number 5 shamil nahi hota.", "urdu": "ایک ہی لائن بار بار لکھنے کے بجائے لوپس استعمال کریں! range(5) کا مطلب 0, 1, 2, 3, 4 ہے — آخری نمبر 5 شامل نہیں ہوتا۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 1 · FOR &amp; RANGE()</div><h2>Repeat Cleanly with <code>for</code> &amp; <code>range()</code></h2><div class=\"code-box\"><span class=\"kw\">for</span> i <span class=\"kw\">in</span> range(5):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class=\"str\">\"Hello!\"</span>, i)  <span class=\"cm\"># prints 0, 1, 2, 3, 4</span></div><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>Stop Number Excluded</strong><br><code>range(5)</code> stops at 4</div><div class=\"s-card orange\"><strong>No Repetition</strong><br>2 lines replace 500 lines</div></div></div>"}, {"start": 23, "title": "Running Totals", "roman": "Accumulator pattern: loop se bahar total = 0 rakhein, phir har chakar mein naya number total += num se jama karte jayein.", "urdu": "ایکومولیٹر پیٹرن: لوپ سے باہر total = 0 رکھیں، پھر ہر چکر میں نیا نمبر total += num سے جمع کرتے جائیں۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 2 · ACCUMULATOR</div><h2>Running Totals Pattern</h2><div class=\"code-box\">total = 0  <span class=\"cm\"># start OUTSIDE the loop</span><br><span class=\"kw\">for</span> marks <span class=\"kw\">in</span> [70, 85, 90]:<br>&nbsp;&nbsp;&nbsp;&nbsp;total += marks<br>print(total)  <span class=\"cm\"># 245</span></div></div>"}, {"start": 38, "title": "while, break & continue", "roman": "while loop tab tak chalta hai jab tak condition True ho. break loop foran rok deta hai; continue sirf is ek step ko skip karta hai.", "urdu": "while لوپ تب تک چلتا ہے جب تک شرط True ہو۔ break لوپ فوراً روک دیتا ہے؛ continue صرف اس ایک چکر کو چھوڑتا ہے۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 3 · CONTROL</div><h2><code>while</code>, <code>break</code> &amp; <code>continue</code></h2><div class=\"s-grid-3\"><div class=\"s-card cyan\"><strong>while</strong><br>Runs while condition is True</div><div class=\"s-card err\"><strong>break</strong><br>Stops the loop immediately</div><div class=\"s-card orange\"><strong>continue</strong><br>Skips to next iteration</div></div></div>"}, {"start": 59, "title": "Trace Tables & Game", "roman": "Code check karne ke liye dry-run trace table banayein aur har step ki value likhein. Ab Playground mein Guessing Game banayein — Lesson 5 mein Functions!", "urdu": "کوڈ چیک کرنے کے لیے ڈرائی رن ٹریس ٹیبل بنائیں۔ اب پلے گراؤنڈ میں گیسنگ گیم بنائیں — اگلے لیسن 5 میں Functions!", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 4 · DRY RUN &amp; LAB</div><h2>Trace Tables &amp; <span style=\"color:var(--green);\">Guessing Game!</span></h2><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>Dry-Run Table</strong><br>Track <code>i</code> &amp; <code>total</code> step by step on paper</div><div class=\"s-card ok\"><strong>Mini-Project</strong><br>Try the Guessing Game in the Playground →</div></div></div>"}];
-
+const PARTS = [{"id": 0, "kicker": "PART 1 · 1:43", "title": "for, range(), Accumulator & while", "slides": "Slides 1–6", "src": "lesson4_part1_urdu.mp3", "duration": 103.2, "chapters": [{"start": 0, "title": "Why Loops?", "roman": "500 students ko salam bhejne ke liye 500 print() nahi likhte — sirf 2 lines ka loop aur 4-space indent!", "urdu": "500 اسٹوڈنٹس کو سلام بھیجنے کے لیے 500 print() نہیں — صرف 2 لائنوں کا لوپ اور 4 اسپیس انڈینٹ!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDES 1–2</div><h2>Stop Copy-Pasting — Use a Loop!</h2><div class=\"code-box\"><span class=\"kw\">for</span> i <span class=\"kw\">in</span> range(1, 501):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class=\"str\">f\"Salam, Student {i}!\"</span>)</div></div>"}, {"start": 25, "title": "for & range(start, stop, step)", "roman": "range() mein stop number hamesha excluded hota hai! range(5) = 0..4, range(2,11,2) = 2,4,6,8,10.", "urdu": "range() میں stop نمبر شامل نہیں ہوتا! range(5) = 0..4، اور range(2,11,2) = 2,4,6,8,10۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 3</div><h2><code>range(start, stop, step)</code></h2><div class=\"s-grid-3\"><div class=\"s-card cyan\"><code>range(5)</code><br>0, 1, 2, 3, 4</div><div class=\"s-card orange\"><code>range(1, 6)</code><br>1, 2, 3, 4, 5</div><div class=\"s-card ok\"><code>range(2,11,2)</code><br>2, 4, 6, 8, 10</div></div></div>"}, {"start": 47, "title": "Strings & Lists", "roman": "range() ke baghair bhi loop chalayein — list ke har shehar par ya string ke har harf par!", "urdu": "range() کے بغیر بھی لوپ چلائیں — لسٹ کے ہر آئٹم یا لفظ کے ہر حرف پر!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 4</div><h2>Loop Over Lists &amp; Strings Directly</h2><div class=\"code-box\"><span class=\"kw\">for</span> city <span class=\"kw\">in</span> [<span class=\"str\">\"Karachi\"</span>, <span class=\"str\">\"Lahore\"</span>, <span class=\"str\">\"Quetta\"</span>]:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class=\"str\">\"Visit\"</span>, city)</div></div>"}, {"start": 62, "title": "Running Totals", "roman": "Accumulator pattern: total = 0 loop se BAHAR rakhein! Andar rakha to har chakar mein zero ho jayega.", "urdu": "ایکومولیٹر پیٹرن: total = 0 لوپ سے باہر رکھیں! اندر رکھا تو ہر چکر میں صفر ہو جائے گا۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 5</div><h2>Running Total: Keep <code>total = 0</code> Outside!</h2><div class=\"s-grid-2\"><div class=\"s-card ok\"><strong>✓ Outside</strong><br><code>total = 0</code> before loop → 245</div><div class=\"s-card err\"><strong>✗ Inside</strong><br>Resets every turn → wrong!</div></div></div>"}, {"start": 81, "title": "while & Infinite Trap", "roman": "Unknown count ke liye while loop! Condition update karna na bhoolen — phas jayein to Ctrl+C dabayein.", "urdu": "نامعلوم چکر کے لیے while لوپ! کاؤنٹر اپڈیٹ کریں ورنہ انفینیٹ لوپ (Ctrl+C سے روکیں)۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 6</div><h2><code>while</code> Loops &amp; Infinite Trap</h2><div class=\"code-box\">count = 3<br><span class=\"kw\">while</span> count &gt; 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(count)<br>&nbsp;&nbsp;&nbsp;&nbsp;count -= 1  <span class=\"cm\"># Ctrl+C if stuck!</span></div></div>"}]}, {"id": 1, "kicker": "PART 2 · 1:25", "title": "break, Trace Tables, Bugs & Guessing Game", "slides": "Slides 7–13", "src": "lesson4_part2_urdu.mp3", "duration": 85.0, "chapters": [{"start": 0, "title": "break vs continue", "roman": "break poora loop foran rokta hai (stadium se bahar); continue sirf ek step skip karta hai (next song!).", "urdu": "break پورا لوپ فوراً روکتا ہے؛ continue صرف اس ایک چکر کو چھوڑتا ہے!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDE 7</div><h2><code>break</code> vs <code>continue</code></h2><div class=\"s-grid-2\"><div class=\"s-card err\"><strong>break</strong><br>Exits the whole loop immediately</div><div class=\"s-card orange\"><strong>continue</strong><br>Skips only the current turn</div></div></div>"}, {"start": 25, "title": "Dry-Run Trace Table", "roman": "Code chalane se pehle paper par trace table banayein: har chakar mein i aur total ki value likhein!", "urdu": "کوڈ چلانے سے پہلے کاغذ پر ٹریس ٹیبل بنائیں: ہر چکر میں i اور total کی قیمت لکھیں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDES 8–9</div><h2>Dry-Run Trace Table</h2><div class=\"code-box\">Turn 1: i=1 → total = 1<br>Turn 2: i=2 → total = 3<br>Turn 3: i=3 → total = 6<br>Turn 4: i=4 → total = 10</div></div>"}, {"start": 40, "title": "4 Classic Loop Bugs", "roman": "Colon :, off-by-one stop, total = 0 loop ke andar, aur infinite while loop se hamesha bachein!", "urdu": "کولن :، رینج سٹاپ، total = 0 اندر رکھنا، اور انفینیٹ وائل لوپ سے بچیں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDE 10</div><h2>4 Common Loop Bugs</h2><div class=\"s-grid-4\"><div class=\"s-card err\">Missing <code>:</code></div><div class=\"s-card orange\">Off-by-one</div><div class=\"s-card err\">Reset inside</div><div class=\"s-card orange\">Infinite while</div></div></div>"}, {"start": 53, "title": "Table & Guessing Game", "roman": "3 lines mein multiplication table aur while + if/elif/else + break se poora Number Guessing Game!", "urdu": "3 لائنوں میں ٹیبل اور while + if/elif/else + break سے پورا نمبر گیسنگ گیم!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDES 11–12</div><h2>Multiplication Table &amp; Guessing Game</h2><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>Times Table</strong><br><code>for i in range(1, 11):</code></div><div class=\"s-card ok\"><strong>Guessing Game</strong><br><code>while True</code> + <code>tries</code> + <code>break</code></div></div></div>"}, {"start": 72, "title": "Wrap-Up → Lesson 5", "roman": "Shabash! Lesson 4 slides mein live game khelein aur checklist poori karein — agle Lesson 5 mein Functions!", "urdu": "شاباش! لائیو گیم کھیلیں اور چیک لسٹ پوری کریں — اگلے لیسن 5 میں Functions!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDE 13</div><h2>🎉 Ready for <span style=\"color:var(--green);\">Lesson 5: Functions!</span></h2><div class=\"s-card ok\"><strong>Next Step:</strong> Play the live Guessing Game in Lesson 4 Slides &amp; open Lesson 5!</div></div>"}]}];
 const audio = document.getElementById('audio');
 const playBtn = document.getElementById('playBtn');
 const scrubber = document.getElementById('scrubber');
@@ -149,35 +182,48 @@ const timeLbl = document.getElementById('timeLbl');
 const subBar = document.getElementById('subtitleBar');
 const sceneHost = document.getElementById('sceneHost');
 
-let activeChap = -1, showUrdu = false, speedIdx = 1;
+let partIdx = 0, activeChap = -1, showUrdu = false, speedIdx = 1;
 const SPEEDS = [0.75, 1, 1.25];
 let fallbackTimer = null, fallbackPlaying = false, usingFallback = false, currentTime = 0;
 
 function fmt(s) { return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`; }
+function renderTabs() {
+  document.getElementById('partTabs').innerHTML = PARTS.map((p,i) => `
+    <button class="part-tab ${i===partIdx?'active':''}" onclick="loadPart(${i}, false)">
+      <div class="part-kicker">${p.kicker}</div><div class="part-title">${p.title}</div><div class="part-slides">${p.slides}</div>
+    </button>`).join('');
+}
 function renderChapters() {
-  document.getElementById('chapters').innerHTML = CHAPTERS.map((c,i) => `
+  document.getElementById('chapters').innerHTML = PARTS[partIdx].chapters.map((c,i) => `
     <button class="ch-btn ${i===activeChap?'active':''}" onclick="seekTo(${c.start})">
       <div class="ch-time">${fmt(c.start)}</div><div class="ch-title">${c.title}</div>
     </button>`).join('');
 }
 function getChapIdx(t) {
-  let idx = 0;
-  for (let i = 0; i < CHAPTERS.length; i++) if (t >= CHAPTERS[i].start) idx = i;
+  const chs = PARTS[partIdx].chapters; let idx = 0;
+  for (let i = 0; i < chs.length; i++) if (t >= chs[i].start) idx = i;
   return idx;
 }
 function syncUI(t) {
-  currentTime = Math.max(0, Math.min(DURATION, t));
-  scrubber.max = DURATION; scrubber.value = currentTime;
-  timeLbl.textContent = `${fmt(currentTime)} / ${fmt(DURATION)}`;
+  const p = PARTS[partIdx];
+  currentTime = Math.max(0, Math.min(p.duration, t));
+  scrubber.max = p.duration; scrubber.value = currentTime;
+  timeLbl.textContent = `${fmt(currentTime)} / ${fmt(p.duration)}`;
   const idx = getChapIdx(currentTime);
-  if (idx !== activeChap) { activeChap = idx; sceneHost.innerHTML = CHAPTERS[idx].html; renderChapters(); }
-  subBar.textContent = showUrdu ? CHAPTERS[idx].urdu : CHAPTERS[idx].roman;
+  if (idx !== activeChap) { activeChap = idx; sceneHost.innerHTML = p.chapters[idx].html; renderChapters(); }
+  subBar.textContent = showUrdu ? p.chapters[idx].urdu : p.chapters[idx].roman;
   subBar.classList.toggle('urdu', showUrdu);
 }
 function stopFallback() { if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; } fallbackPlaying = false; }
-audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep lesson4_urdu_explainer.mp3 in the same folder for Urdu voiceover).'; });
+function loadPart(idx, autoPlay) {
+  stopFallback(); audio.pause(); partIdx = idx; activeChap = -1; usingFallback = false;
+  audio.src = PARTS[idx].src; audio.playbackRate = SPEEDS[speedIdx];
+  playBtn.textContent = '▶ Play'; renderTabs(); syncUI(0);
+  if (autoPlay) togglePlay();
+}
+audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep both .mp3 files in the same folder for Urdu voiceover).'; });
 audio.addEventListener('timeupdate', () => { if (!usingFallback) syncUI(audio.currentTime); });
-audio.addEventListener('ended', () => { playBtn.textContent = '▶ Replay'; });
+audio.addEventListener('ended', () => { if (partIdx < PARTS.length - 1) loadPart(partIdx + 1, true); else playBtn.textContent = '▶ Replay'; });
 function togglePlay() {
   if (!usingFallback) {
     if (audio.paused) audio.play().then(() => playBtn.textContent = '❚❚ Pause').catch(() => { usingFallback = true; togglePlay(); });
@@ -187,7 +233,7 @@ function togglePlay() {
     if (fallbackPlaying) {
       if (fallbackTimer) clearInterval(fallbackTimer);
       fallbackTimer = setInterval(() => {
-        if (currentTime >= DURATION) { stopFallback(); playBtn.textContent = '▶ Replay'; return; }
+        if (currentTime >= PARTS[partIdx].duration) { stopFallback(); if (partIdx < PARTS.length - 1) loadPart(partIdx + 1, true); else playBtn.textContent = '▶ Replay'; return; }
         syncUI(currentTime + 0.1 * SPEEDS[speedIdx]);
       }, 100);
     } else stopFallback();
@@ -200,7 +246,7 @@ document.getElementById('langBtn').addEventListener('click', () => { showUrdu = 
 document.getElementById('speedBtn').addEventListener('click', () => { speedIdx = (speedIdx + 1) % SPEEDS.length; audio.playbackRate = SPEEDS[speedIdx]; document.getElementById('speedBtn').textContent = `Speed: ${SPEEDS[speedIdx]}x`; });
 document.getElementById('themeBtn').addEventListener('click', () => { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light'; });
 document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); } if (e.key === 't' || e.key === 'T') document.getElementById('themeBtn').click(); });
-syncUI(0);
+loadPart(0, false);
 </script>
 </body>
 </html>

@@ -119,6 +119,39 @@
   .ch-time { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
   .ch-title { font-size: 13px; font-weight: 600; margin-top: 3px; }
   .note { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+
+/* === Responsive Tablet & Mobile Polish === */
+html, body { max-width: 100vw; overflow-x: hidden; }
+pre, .code-pre, .code-box, code { word-break: break-word; }
+pre, .code-pre, .code-box { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+@media (max-width: 900px) {
+  .grid-4, .s-grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .grid-3, .s-grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
+  .hero { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .stage { padding: 20px 22px 68px !important; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px 28px !important; }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px !important; }
+  .top-right, .top-actions { flex-wrap: wrap; gap: 6px !important; width: 100%; }
+  .grid-4, .grid-3, .grid-2, .grid-2-eq, .s-grid-4, .s-grid-3, .s-grid-2, .part-tabs, .chapters {
+    grid-template-columns: 1fr !important;
+  }
+  .hero h1, .slide-title, .head h1 { font-size: clamp(22px, 6.2vw, 30px) !important; line-height: 1.2 !important; }
+  .hero-btns, .hero-actions { flex-direction: column; align-items: stretch !important; }
+  .hero-btns .btn, .hero-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .stage { aspect-ratio: auto !important; min-height: 260px !important; padding: 18px 16px 86px !important; }
+  .subtitle-bar { font-size: 13px !important; padding: 9px 12px !important; }
+  .ctrl-row { flex-direction: column; align-items: stretch !important; gap: 8px !important; }
+  .ctrl-left, .ctrl-right { justify-content: space-between; width: 100%; flex-wrap: wrap; }
+  .play-btn { flex: 0 0 auto; }
+  .footer-nav, .bottombar { padding: 10px 12px !important; flex-wrap: wrap; gap: 8px; }
+  .repo-toast { left: 12px !important; right: 12px !important; bottom: 12px !important; max-width: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -136,7 +169,7 @@
   </header>
 
   <div class="head">
-    <div class="eyebrow">3 PARTS · 4:46 TOTAL · COVERS ALL 15 LESSON 1 SLIDES</div>
+    <div class="eyebrow">3 PARTS · 5:45 TOTAL · COVERS ALL 15 LESSON 1 SLIDES</div>
     <h1>Python Basics — Complete Urdu Visual Explainers</h1>
     <p>Switch between Parts 1, 2, and 3 below. Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
   </div>
@@ -153,7 +186,7 @@
       <div class="ctrl-row">
         <div class="ctrl-left">
           <button class="play-btn" id="playBtn">▶ Play</button>
-          <span class="time-lbl" id="timeLbl">0:00 / 0:55</span>
+          <span class="time-lbl" id="timeLbl">0:00 / 2:01</span>
         </div>
         <div class="ctrl-right">
           <button class="icon-btn" id="langBtn">Subtitles: Roman Urdu</button>
@@ -172,46 +205,46 @@
 <script>
 const PARTS = [
   {
-    id: 0, kicker: 'PART 1 · 0:55', title: 'Core Basics & First Look', slides: 'Slides 1–2, 4–6, 8–9',
-    src: 'week4_urdu_explainer.mp3', duration: 55.3,
+    id: 0, kicker: 'PART 1 · 1:56', title: 'Core Basics & First Look', slides: 'Slides 1–2, 4–6, 8–9',
+    src: 'week4_urdu_explainer.mp3', duration: 120.8,
     chapters: [
       { start: 0, title: 'Programming Kya Hai?', roman: 'Programming ka matlab hai computer ko chai ki recipe ki tarah step-by-step aur tarteeb se hidayat dena.', urdu: 'پروگرامنگ کا مطلب ہے کمپیوٹر کو چائے کی ریسیپی کی طرح ترتیب سے ہدایات دینا۔',
         html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 2</div><h2>Computer ko <span style="color:var(--cyan);">Step-by-Step Recipe</span> dena</h2><div class="s-grid-2"><div class="s-card cyan"><strong>1. Pani ubalo</strong><br>Clear pehla step</div><div class="s-card orange"><strong>2. Patti &amp; doodh dalo</strong><br>Tarteeb zaroori hai!</div><div class="s-card cyan"><strong>3. Cheeni milao</strong><br>Exact instructions</div><div class="s-card ok"><strong>4. Chai taiyar!</strong><br>Sahi order = sahi output</div></div></div>` },
-      { start: 13, title: 'Python Kyun Seekhein?', roman: 'Python English jaisi asaan hai — is se Websites, Games, Automation aur AI bana sakte hain.', urdu: 'پائتھن انگریزی جیسی آسان ہے — اس سے ویب سائٹس، گیمز، آٹومیشن اور اے آئی بنا سکتے ہیں۔',
+      { start: 28, title: 'Python Kyun Seekhein?', roman: 'Python English jaisi asaan hai — is se Websites, Games, Automation aur AI bana sakte hain.', urdu: 'پائتھن انگریزی جیسی آسان ہے — اس سے ویب سائٹس، گیمز، آٹومیشن اور اے آئی بنا سکتے ہیں۔',
         html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 4 &amp; 6</div><h2>Simple English jaisi language — <span style="color:var(--orange);">powerful results</span></h2><div class="s-grid-4"><div class="s-card cyan"><strong>Websites</strong><br>Django &amp; APIs</div><div class="s-card orange"><strong>Games</strong><br>Logic &amp; 2D</div><div class="s-card cyan"><strong>Automation</strong><br>Daily tasks</div><div class="s-card ok"><strong>AI / ML</strong><br>Smart apps</div></div></div>` },
-      { start: 21, title: 'print() & # Comments', roman: 'print("Hello World") screen par jawab dikhata hai. # se start hone wali line comment hoti hai.', urdu: 'پرنٹ اسکرین پر جواب دکھاتا ہے۔ # سے شروع ہونے والی لائن کمنٹ ہوتی ہے۔',
+      { start: 46, title: 'print() & # Comments', roman: 'print("Hello World") screen par jawab dikhata hai. # se start hone wali line comment hoti hai.', urdu: 'پرنٹ اسکرین پر جواب دکھاتا ہے۔ # سے شروع ہونے والی لائن کمنٹ ہوتی ہے۔',
         html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 8</div><h2>Pehla Python Program</h2><div class="code-box"><span class="cm"># Ye comment hai — Python isko ignore karta hai</span><br><span class="kw">print</span>(<span class="str">"Hello World"</span>)  <span class="cm"># Output: Hello World</span></div></div>` },
-      { start: 32, title: 'Case Sensitivity', roman: 'Python case-sensitive hai: chota print() kaam karega, bara Print() foran error dega.', urdu: 'پائتھن کیس سینسٹو ہے: چھوٹا print ٹھیک کام کرے گا، بڑا Print فوراً ایرر دے گا۔',
+      { start: 70, title: 'Case Sensitivity', roman: 'Python case-sensitive hai: chota print() kaam karega, bara Print() foran error dega.', urdu: 'پائتھن کیس سینسٹو ہے: چھوٹا print ٹھیک کام کرے گا، بڑا Print فوراً ایرر دے گا۔',
         html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 5</div><h2>Chotay aur baray letters mein <span style="color:var(--red);">bara farq!</span></h2><div class="s-grid-2"><div class="s-card ok"><strong style="color:var(--green);">✓ CORRECT</strong><br><code>print("Hello")</code></div><div class="s-card err"><strong style="color:var(--red);">✗ ERROR</strong><br><code>Print("Hello")</code></div></div></div>` },
-      { start: 40, title: 'Quick 3 Traps', roman: 'Straight quotes use karein, math bina quotes likhein ("5+5" text hai, 5+5 = 10), aur red errors se na ghabrayein!', urdu: 'سیدھے کوٹس استعمال کریں، حساب بغیر کوٹس کے لکھیں، اور لال ایررز سے نہ گھبرائیں!',
+      { start: 87, title: 'Quick 3 Traps', roman: 'Straight quotes use karein, math bina quotes likhein ("5+5" text hai, 5+5 = 10), aur red errors se na ghabrayein!', urdu: 'سیدھے کوٹس استعمال کریں، حساب بغیر کوٹس کے لکھیں، اور لال ایررز سے نہ گھبرائیں!',
         html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 9</div><h2>Quotes, Text vs Math &amp; Red Errors</h2><div class="s-grid-3"><div class="s-card cyan"><strong>Straight Quotes</strong><br><code>"..."</code> use karein</div><div class="s-card orange"><strong>Text vs Math</strong><br><code>"5+5"</code> vs <code>5+5 = 10</code></div><div class="s-card ok"><strong>Red Errors</strong><br>Ye aap ke dost hain!</div></div></div>` }
     ]
   },
   {
-    id: 1, kicker: 'PART 2 · 0:46', title: 'Why Coding, VS Code Setup & Comments', slides: 'Slides 3, 7, 8 & 11',
-    src: 'week4_part2_urdu.mp3', duration: 46.0,
+    id: 1, kicker: 'PART 2 · 1:48', title: 'Why Coding, VS Code Setup & Comments', slides: 'Slides 3, 7, 8 & 11',
+    src: 'week4_part2_urdu.mp3', duration: 108.5,
     chapters: [
       { start: 0, title: 'Why Use Programming?', roman: 'Insaan thak kar ghalti karta hai, lekin computer ek kaam lakhon baar seconds mein bina ghalti karta hai!', urdu: 'انسان تھک کر غلطی کرتا ہے، لیکن کمپیوٹر ایک کام لاکھوں بار سیکنڈز میں بغیر غلطی کرتا ہے!',
         html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 3</div><h2>Hum Programming <span style="color:var(--cyan);">Kyun</span> Karte Hain?</h2><div class="s-grid-2"><div class="s-card cyan"><strong>⚡ Speed</strong><br>Seconds mein lakhon kaam</div><div class="s-card orange"><strong>✓ Accuracy</strong><br>Zero boredom, zero silly mistakes</div><div class="s-card ok"><strong>🔁 Automation</strong><br>Baar baar hone walay kaam</div><div class="s-card cyan"><strong>🌍 Big Impact</strong><br>Apps &amp; AI for everyone</div></div></div>` },
-      { start: 13, title: 'Install Python + PATH', roman: 'Python install karte waqt "Add Python to PATH" wala checkbox ZARUR tick karein!', urdu: 'پائتھن انسٹال کرتے وقت "Add Python to PATH" والا باکس ضرور ٹک کریں!',
+      { start: 31, title: 'Install Python + PATH', roman: 'Python install karte waqt "Add Python to PATH" wala checkbox ZARUR tick karein!', urdu: 'پائتھن انسٹال کرتے وقت "Add Python to PATH" والا باکس ضرور ٹک کریں!',
         html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 7 (STEP 1)</div><h2>Step 1: Python Install + <span style="color:var(--orange);">Add to PATH</span></h2><div class="s-grid-2"><div class="s-card ok"><strong>☑ Add Python to PATH</strong><br>Ye tick bhool gaye to commands nahi chalengi!</div><div class="s-card cyan"><strong>Download from python.org</strong><br>Latest stable Python 3 version</div></div></div>` },
-      { start: 22, title: 'VS Code & .py File', roman: 'VS Code mein Python extension add karein aur apni file ko .py (jaise hello.py) naam se save karein.', urdu: 'وی ایس کوڈ میں پائتھن ایکسٹینشن ایڈ کریں اور فائل کو .py نام سے محفوظ کریں۔',
+      { start: 52, title: 'VS Code & .py File', roman: 'VS Code mein Python extension add karein aur apni file ko .py (jaise hello.py) naam se save karein.', urdu: 'وی ایس کوڈ میں پائتھن ایکسٹینشن ایڈ کریں اور فائل کو .py نام سے محفوظ کریں۔',
         html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 7 (STEPS 2–3)</div><h2>Step 2 &amp; 3: VS Code + <code>.py</code> Extension</h2><div class="s-grid-3"><div class="s-card cyan"><strong>VS Code</strong><br>Install editor</div><div class="s-card orange"><strong>Python Extension</strong><br>Extensions tab se add</div><div class="s-card ok"><strong><code>hello.py</code></strong><br>.py zaroori hai!</div></div></div>` },
-      { start: 31, title: 'Run, Order & # Comments', roman: 'Top-right Run button dabayein. Python upar se neechay chalta hai; # se kisi line ko bina delete kiye band kar sakte hain.', urdu: 'رن بٹن دبائیں۔ پائتھن اوپر سے نیچے چلتا ہے؛ # سے کسی لائن کو بغیر ڈیلیٹ کیے بند کر سکتے ہیں۔',
+      { start: 73, title: 'Run, Order & # Comments', roman: 'Top-right Run button dabayein. Python upar se neechay chalta hai; # se kisi line ko bina delete kiye band kar sakte hain.', urdu: 'رن بٹن دبائیں۔ پائتھن اوپر سے نیچے چلتا ہے؛ # سے کسی لائن کو بغیر ڈیلیٹ کیے بند کر سکتے ہیں۔',
         html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDES 8 &amp; 11</div><h2>Top-to-Bottom + <code>#</code> Comment Trick</h2><div class="code-box"><span class="kw">print</span>(<span class="str">"Line 1 runs first"</span>)<br><span class="cm"># print("Paused without deleting!")</span><br><span class="kw">print</span>(<span class="str">"Line 3 runs next"</span>)</div></div>` }
     ]
   },
   {
-    id: 2, kicker: 'PART 3 · 0:55', title: 'Bugs, Red Errors & Practice 1–4', slides: 'Slides 9–10, 12–15',
-    src: 'week4_part3_urdu.mp3', duration: 54.9,
+    id: 2, kicker: 'PART 3 · 1:56', title: 'Bugs, Red Errors & Practice 1–4', slides: 'Slides 9–10, 12–15',
+    src: 'week4_part3_urdu.mp3', duration: 116.2,
     chapters: [
       { start: 0, title: 'Practice 1: Case Bugs', roman: 'Practice 1 mein Print ya PRINT ki jagah chota print() likh kar saare case bugs fix karein.', urdu: 'پریکٹس 1 میں Print یا PRINT کی جگہ چھوٹا print لکھ کر سارے ایررز ٹھیک کریں۔',
         html: `<div class="scene"><div class="scene-tag">PART 3 · SLIDE 10 (PRACTICE 1/4)</div><h2>Fix Case Sensitivity Bugs</h2><div class="s-grid-2"><div class="s-card err"><strong>Broken:</strong><br><code>Print("Hi")</code><br><code>PRINT("Bye")</code></div><div class="s-card ok"><strong>Fixed ✓:</strong><br><code>print("Hi")</code><br><code>print("Bye")</code></div></div></div>` },
-      { start: 13, title: 'Curly Quotes & Math', roman: 'WhatsApp/Word se curly quotes aate hain — hamesha straight "..." use karein. "5+5" text hai, 5+5 = 10!', urdu: 'ہمیشہ کی بورڈ سے سیدھے کوٹس لگائیں۔ "5+5" ٹیکسٹ ہے، جبکہ 5+5 حساب کر کے 10 دے گا!',
+      { start: 28, title: 'Curly Quotes & Math', roman: 'WhatsApp/Word se curly quotes aate hain — hamesha straight "..." use karein. "5+5" text hai, 5+5 = 10!', urdu: 'ہمیشہ کی بورڈ سے سیدھے کوٹس لگائیں۔ "5+5" ٹیکسٹ ہے، جبکہ 5+5 حساب کر کے 10 دے گا!',
         html: `<div class="scene"><div class="scene-tag">PART 3 · SLIDE 9</div><h2>Curly vs Straight Quotes &amp; Math</h2><div class="s-grid-2"><div class="s-card err"><code>print(“Hello”)</code> → Crash!<br><code>print("5 + 5")</code> → 5 + 5</div><div class="s-card ok"><code>print("Hello")</code> → Hello<br><code>print(5 + 5)</code> → <strong>10</strong></div></div></div>` },
-      { start: 28, title: 'Reading Red Errors', roman: 'Red error ki AAKHRI line dekhein: NameError = spelling/case, SyntaxError = bracket ya quote missing.', urdu: 'لال ایرر کی آخری لائن دیکھیں: NameError یعنی سپیلنگ یا بڑے چھوٹے حروف، SyntaxError یعنی بریکٹ یا کوٹس غائب۔',
+      { start: 59, title: 'Reading Red Errors', roman: 'Red error ki AAKHRI line dekhein: NameError = spelling/case, SyntaxError = bracket ya quote missing.', urdu: 'لال ایرر کی آخری لائن دیکھیں: NameError یعنی سپیلنگ یا بڑے چھوٹے حروف، SyntaxError یعنی بریکٹ یا کوٹس غائب۔',
         html: `<div class="scene"><div class="scene-tag">PART 3 · ERROR DECODER</div><h2>Read the <span style="color:var(--orange);">Last Line</span> First!</h2><div class="code-box">File "hello.py", <span class="kw">line 3</span><br><span class="er">NameError: name 'Print' is not defined</span></div><div class="s-grid-2"><div class="s-card cyan"><strong>NameError</strong> → Spelling / case</div><div class="s-card orange"><strong>SyntaxError</strong> → Missing <code>)</code> or <code>"</code></div></div></div>` },
-      { start: 41, title: 'Practice 2–4 & Ready!', roman: 'Dynamic greeting, output predict aur Playground mein practice karein — ab aap Lesson 2 ke liye taiyar hain!', urdu: 'باقی پریکٹس سوال اور پلے گراؤنڈ آزمائیں — اب آپ لیسن 2 (ویری ایبلز) کے لیے بالکل تیار ہیں!',
+      { start: 87, title: 'Practice 2–4 & Ready!', roman: 'Dynamic greeting, output predict aur Playground mein practice karein — ab aap Lesson 2 ke liye taiyar hain!', urdu: 'باقی پریکٹس سوال اور پلے گراؤنڈ آزمائیں — اب آپ لیسن 2 (ویری ایبلز) کے لیے بالکل تیار ہیں!',
         html: `<div class="scene"><div class="scene-tag">PART 3 · SLIDES 12–15</div><h2>🎉 Ready for <span style="color:var(--green);">Lesson 2: Variables!</span></h2><div class="s-grid-3"><div class="s-card cyan"><strong>Practice 3</strong><br>Dynamic Greeting</div><div class="s-card orange"><strong>Practice 4</strong><br>Predict Output</div><div class="s-card ok"><strong>Playground</strong><br>Experiment freely!</div></div></div>` }
     ]
   }
