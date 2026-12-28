@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 6 — Lists, Tuples &amp; Contact List (Interactive Slides)</title>
+<title>Lesson 5 — Functions, Return &amp; Scope (Interactive Slides)</title>
 <style>
   :root {
     --bg: #0b161b;
@@ -291,11 +291,11 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
   <header class="topbar">
     <div class="brand">
       <span class="brand-bars"><span></span><span></span><span></span></span>
-      <span>PYTHON FOUNDATIONS · LESSON 6</span>
+      <span>PYTHON FOUNDATIONS · LESSON 5</span>
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html" title="Back to Course Hub">← Hub</a>
-      <a class="icon-btn" href="CIT_Lesson6_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 6 Urdu Visual Explainers">▶ Video (Urdu)</a>
+      <a class="icon-btn" href="Lesson5_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 5 Urdu Visual Explainers">▶ Video (Urdu)</a>
       <button class="icon-btn" id="overviewBtn" title="Slide Overview (G)">G · Grid</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
       <span class="counter" id="slideCounter">01 / 13</span>
@@ -308,180 +308,217 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
     <!-- SLIDE 1 -->
     <section class="slide active" data-title="Welcome &amp; Roadmap">
       <div class="hero">
-        <span class="hero-badge">LESSON 6 · LISTS, TUPLES &amp; CONTACT LIST</span>
-        <h1>Lists &amp; <span class="accent">Tuples</span><br>Organize Collections of Data</h1>
-        <p>Instead of juggling dozens of separate variables, store related items together—in exact order—and learn when to keep them changeable (lists) or locked (tuples).</p>
+        <span class="hero-badge">LESSON 5 · FUNCTIONS, RETURN &amp; SCOPE</span>
+        <h1>Functions &amp; <span class="accent">return</span><br>Write Once, Reuse Anywhere</h1>
+        <p>Stop copying the same logic across your program. Learn how to bundle reusable steps inside named functions, pass inputs, return results, and avoid scope bugs.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="goSlide(1)">Start Lesson →</button>
-          <button class="btn btn-orange" onclick="goSlide(11)">Jump to Contact List</button>
+          <button class="btn btn-orange" onclick="goSlide(11)">Jump to Discount Calculator</button>
           <button class="btn" onclick="toggleOverview()">View All 13 Slides</button>
         </div>
       </div>
       <div class="grid-4" style="margin-top:8px;">
-        <div class="card cyan-top"><h3>1. Lists &amp; Index</h3><p>Square brackets <code>[]</code>, <code>[0]</code> &amp; <code>[-1]</code>, slicing.</p></div>
-        <div class="card orange-top"><h3>2. Mutability</h3><p><code>.append()</code>, <code>.insert()</code>, <code>.remove()</code>, <code>.pop()</code>.</p></div>
-        <div class="card cyan-top"><h3>3. Tuples</h3><p>Round brackets <code>()</code> &amp; immutable safe pairs.</p></div>
-        <div class="card green-top"><h3>4. Live Project</h3><p>Interactive Contact List with tuples inside a list.</p></div>
+        <div class="card cyan-top"><h3>1. DRY &amp; <code>def</code></h3><p>Why functions exist, syntax, indentation &amp; calling.</p></div>
+        <div class="card orange-top"><h3>2. Inputs</h3><p>Parameters vs arguments &amp; default values.</p></div>
+        <div class="card cyan-top"><h3>3. Outputs</h3><p><code>return</code> vs <code>print()</code> &amp; multiple return values.</p></div>
+        <div class="card green-top"><h3>4. Scope &amp; Lab</h3><p>Local vs global scope &amp; reusable Discount Calculator.</p></div>
       </div>
-      <div class="takeaway"><strong>Warm-Up Thought:</strong> A list is like a shopping cart you can add or remove items from; a tuple is like a printed receipt you can read but never edit.</div>
+      <div class="takeaway"><strong>Warm-Up Thought:</strong> Think of a coffee machine button: you press it once (<em>call</em>) and it runs the whole recipe behind the scenes automatically.</div>
     </section>
 
     <!-- SLIDE 2 -->
-    <section class="slide" data-title="Why Lists?">
+    <section class="slide" data-title="DRY Principle">
       <div>
-        <div class="eyebrow">02 · ORDERED COLLECTIONS</div>
-        <h1 class="slide-title">Why Use Lists <code>[ ]</code>?</h1>
-        <p class="slide-sub">Store multiple values under one clean name while preserving their exact order.</p>
+        <div class="eyebrow">02 · CLEAN CODE PRINCIPLE</div>
+        <h1 class="slide-title">DRY: Don't Repeat Yourself</h1>
+        <p class="slide-sub">If you need the same logic in 10 places, put it in <strong>one</strong> function—change it once, and everywhere updates.</p>
       </div>
       <div class="grid-2-eq">
         <div class="card red-top">
-          <span class="badge red">SEPARATE VARIABLES ✗</span>
-          <div class="code-pre">city1 = <span class="str">"Karachi"</span>
-city2 = <span class="str">"Lahore"</span>
-city3 = <span class="str">"Quetta"</span>
-<span class="cm"># Nightmare for 100 cities!</span></div>
+          <span class="badge red">REPEATED ✗</span>
+          <div class="code-pre">print(<span class="str">"Salam, Ali! Welcome."</span>)
+print(<span class="str">"Salam, Sara! Welcome."</span>)
+print(<span class="str">"Salam, Zain! Welcome."</span>)
+<span class="cm"># Hard to update 50 places!</span></div>
         </div>
         <div class="card green-top">
-          <span class="badge green">ONE LIST ✓</span>
-          <div class="code-pre">cities = [<span class="str">"Karachi"</span>, <span class="str">"Lahore"</span>, <span class="str">"Quetta"</span>]
-print(len(cities))  <span class="cm"># 3</span></div>
+          <span class="badge green">REUSABLE ✓</span>
+          <div class="code-pre"><span class="kw">def</span> welcome(name):
+    print(<span class="str">f"Salam, {name}! Welcome."</span>)
+
+welcome(<span class="str">"Ali"</span>)
+welcome(<span class="str">"Sara"</span>)</div>
         </div>
       </div>
+      <div class="takeaway"><strong>Golden Rule:</strong> Functions make big programs short, readable, and far easier to debug.</div>
     </section>
 
     <!-- SLIDE 3 -->
-    <section class="slide" data-title="Positive &amp; Negative Indexing">
+    <section class="slide" data-title="def Syntax &amp; Anatomy">
       <div>
-        <div class="eyebrow">03 · READING ITEMS</div>
-        <h1 class="slide-title">Positive &amp; Negative Indexing</h1>
-        <p class="slide-sub">Python counts from <strong>0</strong> on the left, and from <strong>-1</strong> on the right.</p>
+        <div class="eyebrow">03 · FUNCTION SYNTAX</div>
+        <h1 class="slide-title">Anatomy of a Python Function</h1>
+        <p class="slide-sub">Every function starts with <code>def</code>, a descriptive name, parentheses <code>()</code>, a colon <code>:</code>, and an indented body.</p>
       </div>
       <div class="card cyan-top">
-        <div class="code-pre" style="margin-bottom:12px;">cities = [<span class="str">"Karachi"</span>, <span class="str">"Lahore"</span>, <span class="str">"Islamabad"</span>, <span class="str">"Quetta"</span>]</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <button class="btn" onclick="pickIdx(0)">cities[0]</button>
-          <button class="btn" onclick="pickIdx(1)">cities[1]</button>
-          <button class="btn" onclick="pickIdx(2)">cities[2]</button>
-          <button class="btn" onclick="pickIdx(3)">cities[3]</button>
-          <button class="btn btn-orange" onclick="pickIdx(-1)">cities[-1]</button>
-          <button class="btn btn-orange" onclick="pickIdx(-2)">cities[-2]</button>
+        <div class="code-pre"><span class="kw">def</span> add_numbers(a, b):   <span class="cm"># 1. Header + parameters + colon</span>
+    total = a + b        <span class="cm"># 2. 4-space indented body</span>
+    <span class="kw">return</span> total         <span class="cm"># 3. Return value (optional)</span></div>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="card cyan-top"><strong><code>def</code> keyword</strong><p>Tells Python you are defining a new function.</p></div>
+          <div class="card orange-top"><strong>Colon <code>:</code></strong><p>Opens the indented function block.</p></div>
+          <div class="card green-top"><strong>4 Spaces</strong><p>Everything indented belongs to this function.</p></div>
         </div>
-        <div class="code-pre" id="idxOut">Click any index button above to inspect its value.</div>
       </div>
     </section>
 
     <!-- SLIDE 4 -->
-    <section class="slide" data-title="Slicing Lists">
+    <section class="slide" data-title="Defining vs Calling">
       <div>
-        <div class="eyebrow">04 · SUB-LISTS</div>
-        <h1 class="slide-title">Slicing: <code>list[start:stop]</code></h1>
-        <p class="slide-sub">Grab a slice of a list—just like <code>range()</code>, the <strong>stop index is excluded</strong>.</p>
+        <div class="eyebrow">04 · COMMON BEGINNER TRAP</div>
+        <h1 class="slide-title">Defining ≠ Running!</h1>
+        <p class="slide-sub">Writing <code>def greet():</code> only <strong>saves</strong> the recipe. Python won't run it until you <strong>call</strong> it with parentheses <code>()</code>.</p>
       </div>
       <div class="grid-2-eq">
-        <div class="card cyan-top">
-          <div class="code-pre">nums = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>]
-nums[<span class="num">1</span>:<span class="num">4</span>]   <span class="cm"># [20, 30, 40]</span>
-nums[:<span class="num">2</span>]    <span class="cm"># [10, 20]</span>
-nums[<span class="num">2</span>:]    <span class="cm"># [30, 40, 50]</span></div>
+        <div class="card red-top">
+          <span class="badge red">DEFINED ONLY (NO OUTPUT)</span>
+          <div class="code-pre"><span class="kw">def</span> say_hi():
+    print(<span class="str">"Hello!"</span>)
+<span class="cm"># Nothing prints! Never called.</span></div>
         </div>
-        <div class="card orange-top">
-          <span class="badge orange">INTERACTIVE SLICER</span>
-          <div style="display:flex; gap:10px; margin:10px 0;">
-            <label style="font-family:var(--mono); font-size:12px;">start<br><input id="slStart" type="number" value="1" min="0" max="5" style="width:74px; padding:6px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
-            <label style="font-family:var(--mono); font-size:12px;">stop<br><input id="slStop" type="number" value="4" min="0" max="5" style="width:74px; padding:6px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
-          </div>
-          <button class="btn btn-primary" onclick="runSlice()">Slice nums</button>
-          <div class="code-pre" id="slOut" style="margin-top:10px;">[20, 30, 40]</div>
+        <div class="card green-top">
+          <span class="badge green">DEFINED &amp; CALLED ✓</span>
+          <div class="code-pre"><span class="kw">def</span> say_hi():
+    print(<span class="str">"Hello!"</span>)
+
+say_hi()  <span class="cm"># Prints: Hello!</span></div>
         </div>
       </div>
+      <div class="takeaway"><strong>Watch Out:</strong> Writing <code>say_hi</code> without <code>()</code> references the function instead of running it.</div>
     </section>
 
     <!-- SLIDE 5 -->
-    <section class="slide" data-title="Modifying Lists (Mutable)">
+    <section class="slide" data-title="Parameters vs Arguments">
       <div>
-        <div class="eyebrow">05 · MUTABILITY</div>
-        <h1 class="slide-title">Lists Are Mutable (Changeable)</h1>
-        <p class="slide-sub">Add, insert, replace, or delete items anytime after creating a list.</p>
+        <div class="eyebrow">05 · PASSING INPUTS</div>
+        <h1 class="slide-title">Parameters vs Arguments</h1>
+        <p class="slide-sub">Two words beginners mix up—easy to remember once you see where each one lives.</p>
       </div>
       <div class="grid-2-eq">
-        <div class="card green-top">
-          <span class="badge green">ADDING &amp; EDITING</span>
-          <div class="code-pre">items = [<span class="str">"chai"</span>, <span class="str">"roti"</span>]
-items.append(<span class="str">"paratha"</span>)  <span class="cm"># add at end</span>
-items.insert(<span class="num">0</span>, <span class="str">"egg"</span>)   <span class="cm"># add at index 0</span>
-items[<span class="num">1</span>] = <span class="str">"green tea"</span>   <span class="cm"># replace item</span></div>
+        <div class="card cyan-top">
+          <span class="badge cyan">PARAMETER (PLACEHOLDER)</span>
+          <div class="code-pre"><span class="kw">def</span> greet(name):  <span class="cm"># name = parameter</span>
+    print(<span class="str">"Hi,"</span>, name)</div>
+          <p class="muted" style="margin-top:8px;">Lives inside the <code>def</code> header. Acts like an empty label waiting for data.</p>
         </div>
-        <div class="card red-top">
-          <span class="badge red">REMOVING</span>
-          <div class="code-pre">items.remove(<span class="str">"roti"</span>)  <span class="cm"># by value</span>
-last = items.pop()     <span class="cm"># removes &amp; returns last</span></div>
+        <div class="card orange-top">
+          <span class="badge orange">ARGUMENT (ACTUAL VALUE)</span>
+          <div class="code-pre">greet(<span class="str">"Hassan"</span>)  <span class="cm"># "Hassan" = argument</span></div>
+          <p class="muted" style="margin-top:8px;">Passed when you <strong>call</strong> the function. Fills the parameter slot.</p>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 6 -->
-    <section class="slide" data-title="Useful List Helpers">
+    <section class="slide" data-title="Default Parameters Lab">
       <div>
-        <div class="eyebrow">06 · BUILT-IN HELPERS</div>
-        <h1 class="slide-title">Everyday List Tools</h1>
-        <p class="slide-sub">Let Python do the heavy lifting for counting, searching, and sorting.</p>
+        <div class="eyebrow">06 · FLEXIBLE INPUTS</div>
+        <h1 class="slide-title">Multiple &amp; Default Parameters</h1>
+        <p class="slide-sub">Give parameters a fallback value so your function works even when an argument is omitted.</p>
       </div>
-      <div class="grid-3">
-        <div class="card cyan-top"><h3><code>len(scores)</code></h3><p>Total number of items.</p></div>
-        <div class="card orange-top"><h3><code>90 in scores</code></h3><p>Returns <code>True</code> or <code>False</code>.</p></div>
-        <div class="card green-top"><h3><code>scores.sort()</code></h3><p>Sorts ascending in place.</p></div>
-        <div class="card cyan-top"><h3><code>sum(scores)</code></h3><p>Adds all numbers instantly.</p></div>
-        <div class="card orange-top"><h3><code>max(scores)</code></h3><p>Finds the highest value.</p></div>
-        <div class="card green-top"><h3><code>min(scores)</code></h3><p>Finds the lowest value.</p></div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">PYTHON CODE</span>
+          <div class="code-pre"><span class="kw">def</span> greet(name=<span class="str">"Student"</span>, lang=<span class="str">"Python"</span>):
+    <span class="kw">return</span> <span class="str">f"Salam {name}! Learning {lang}."</span>
+
+greet()           <span class="cm"># uses defaults</span>
+greet(<span class="str">"Ayesha"</span>)   <span class="cm"># overrides name</span></div>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">TRY IT LIVE</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+            <input id="gName" type="text" placeholder="name (optional)" style="flex:1; min-width:120px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
+            <input id="gLang" type="text" placeholder="lang (optional)" style="flex:1; min-width:120px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
+          </div>
+          <button class="btn btn-primary" onclick="runGreet()">Call greet()</button>
+          <div class="code-pre" id="gOut" style="margin-top:10px;">Salam Student! Learning Python.</div>
+        </div>
       </div>
     </section>
 
     <!-- SLIDE 7 -->
-    <section class="slide" data-title="Looping Over Lists">
+    <section class="slide" data-title="return vs print()">
       <div>
-        <div class="eyebrow">07 · LISTS + LOOPS</div>
-        <h1 class="slide-title">Looping with <code>for</code> &amp; <code>enumerate()</code></h1>
-        <p class="slide-sub">Combine Lesson 4 loops with Lesson 6 lists to process every item cleanly.</p>
+        <div class="eyebrow">07 · CRITICAL DIFFERENCE</div>
+        <h1 class="slide-title"><code>return</code> vs <code>print()</code></h1>
+        <p class="slide-sub"><code>print()</code> only shows text on screen and leaves <code>None</code>. <code>return</code> sends a real value back to save or calculate with.</p>
       </div>
       <div class="grid-2-eq">
-        <div class="card cyan-top">
-          <span class="badge cyan">CLEAN LOOP</span>
-          <div class="code-pre"><span class="kw">for</span> city <span class="kw">in</span> cities:
-    print(city)</div>
+        <div class="card red-top">
+          <span class="badge red">PRINT (DISPLAYS ONLY)</span>
+          <div class="code-pre"><span class="kw">def</span> add_bad(a, b):
+    print(a + b)
+
+x = add_bad(<span class="num">5</span>, <span class="num">3</span>)  <span class="cm"># x is None!</span></div>
+          <button class="btn" style="margin-top:10px;" onclick="simRet('print')">Simulate add_bad(5, 3)</button>
         </div>
-        <div class="card orange-top">
-          <span class="badge orange">WITH INDEX NUMBERS</span>
-          <div class="code-pre"><span class="kw">for</span> i, city <span class="kw">in</span> enumerate(cities, <span class="num">1</span>):
-    print(<span class="str">f"{i}. {city}"</span>)</div>
+        <div class="card green-top">
+          <span class="badge green">RETURN (GIVES BACK)</span>
+          <div class="code-pre"><span class="kw">def</span> add_good(a, b):
+    <span class="kw">return</span> a + b
+
+x = add_good(<span class="num">5</span>, <span class="num">3</span>)  <span class="cm"># x is 8!</span></div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="simRet('return')">Simulate add_good(5, 3)</button>
         </div>
       </div>
+      <div class="code-pre" id="retSimOut" style="margin-top:12px;">Click either button above to compare what gets saved inside x.</div>
     </section>
 
     <!-- SLIDE 8 -->
-    <section class="slide" data-title="Tuples (Immutable)">
+    <section class="slide" data-title="Returning Multiple Values">
       <div>
-        <div class="eyebrow">08 · LOCKED COLLECTIONS</div>
-        <h1 class="slide-title">Tuples <code>( )</code> — Safe Immutable Data</h1>
-        <p class="slide-sub">Tuples use round brackets <code>()</code> and <strong>cannot be changed</strong> once created.</p>
+        <div class="eyebrow">08 · PYTHON SUPERPOWER</div>
+        <h1 class="slide-title">Return Multiple Values at Once</h1>
+        <p class="slide-sub">Separate values with commas after <code>return</code>, then unpack them cleanly into variables.</p>
       </div>
-      <div class="card orange-top">
-        <div class="code-pre">karachi = (<span class="num">24.86</span>, <span class="num">67.00</span>)
-print(karachi[<span class="num">0</span>])  <span class="cm"># 24.86</span>
-<span class="cm"># karachi[0] = 25.0  → TypeError! Tuple is immutable.</span></div>
+      <div class="card cyan-top">
+        <div class="code-pre"><span class="kw">def</span> rect_stats(w, h):
+    area = w * h
+    perimeter = <span class="num">2</span> * (w + h)
+    <span class="kw">return</span> area, perimeter
+
+a, p = rect_stats(<span class="num">5</span>, <span class="num">3</span>)
+print(<span class="str">f"Area: {a}, Perimeter: {p}"</span>)  <span class="cm"># Area: 15, Perimeter: 16</span></div>
       </div>
-      <div class="takeaway"><strong>Why lock data?</strong> Protects fixed records like GPS coordinates, RGB colors, or birth dates from accidental edits.</div>
+      <div class="takeaway"><strong>Behind the Scenes:</strong> Python packs multiple return values into a lightweight tuple automatically (covered in Lesson 6!).</div>
     </section>
 
     <!-- SLIDE 9 -->
-    <section class="slide" data-title="Lists vs Tuples">
+    <section class="slide" data-title="Local vs Global Scope">
       <div>
-        <div class="eyebrow">09 · CHOOSING THE RIGHT TOOL</div>
-        <h1 class="slide-title">Lists <code>[ ]</code> vs Tuples <code>( )</code></h1>
-        <p class="slide-sub">Pick based on whether your data needs to change later.</p>
+        <div class="eyebrow">09 · VARIABLE VISIBILITY</div>
+        <h1 class="slide-title">Local vs Global Scope</h1>
+        <p class="slide-sub">Where you create a variable decides where Python can see it.</p>
       </div>
       <div class="grid-2-eq">
-        <div class="card cyan-top"><h3>List <code>[ ]</code></h3><p><strong>Mutable</strong> — can append, edit, remove.<br>Use for: shopping carts, task lists, dynamic scores.</p></div>
-        <div class="card orange-top"><h3>Tuple <code>( )</code></h3><p><strong>Immutable</strong> — locked after creation.<br>Use for: coordinates, RGB values, contact pairs.</p></div>
+        <div class="card cyan-top">
+          <span class="badge cyan">LOCAL (INSIDE FUNCTION)</span>
+          <div class="code-pre"><span class="kw">def</span> calc():
+    secret = <span class="num">42</span>  <span class="cm"># Local only!</span>
+    <span class="kw">return</span> secret
+
+<span class="cm"># print(secret) → NameError!</span></div>
+          <p class="muted" style="margin-top:8px;">Exists only while the function runs; vanishes afterward.</p>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">GLOBAL (OUTSIDE ALL)</span>
+          <div class="code-pre">tax = <span class="num">0.15</span>  <span class="cm"># Global variable</span>
+
+<span class="kw">def</span> total(price):
+    <span class="kw">return</span> price * (<span class="num">1</span> + tax)</div>
+          <p class="muted" style="margin-top:8px;">Readable everywhere—best practice: pass values via parameters instead of modifying globals.</p>
+        </div>
       </div>
     </section>
 
@@ -490,47 +527,47 @@ print(karachi[<span class="num">0</span>])  <span class="cm"># 24.86</span>
       <div>
         <div class="eyebrow">10 · CHECKPOINT</div>
         <h1 class="slide-title">Quick Drill: Predict the Output</h1>
-        <p class="slide-sub">Test your indexing and tuple instincts.</p>
+        <p class="slide-sub">Click the right answer to test your function instincts.</p>
       </div>
-      <div class="card orange-top" id="l6QuizBox"></div>
+      <div class="card orange-top" id="l5QuizBox"></div>
     </section>
 
     <!-- SLIDE 11 -->
-    <section class="slide" data-title="4 Common List/Tuple Bugs">
+    <section class="slide" data-title="4 Common Function Bugs">
       <div>
         <div class="eyebrow">11 · COMMON MISTAKES</div>
-        <h1 class="slide-title">Spot &amp; Fix the 4 List &amp; Tuple Bugs</h1>
+        <h1 class="slide-title">Spot &amp; Fix the 4 Function Bugs</h1>
         <p class="slide-sub">Click each card to reveal the fix.</p>
       </div>
-      <div class="grid-2-eq" id="l6Bugs"></div>
+      <div class="grid-2-eq" id="l5Bugs"></div>
     </section>
 
     <!-- SLIDE 12 -->
-    <section class="slide" data-title="Live Contact List Project">
+    <section class="slide" data-title="Live Discount Calculator">
       <div>
         <div class="eyebrow">12 · MINI-PROJECT</div>
-        <h1 class="slide-title">Interactive Contact List (Tuples in a List)</h1>
-        <p class="slide-sub">Each contact is a locked <code>(name, phone)</code> tuple stored inside a mutable <code>contacts</code> list.</p>
+        <h1 class="slide-title">Reusable Discount &amp; Tax Calculator</h1>
+        <p class="slide-sub">Combine parameters, math, and <code>return</code> to build a real billing helper.</p>
       </div>
       <div class="grid-2-eq">
         <div class="card cyan-top">
           <span class="badge cyan">PYTHON CODE</span>
-          <div class="code-pre">contacts = [
-    (<span class="str">"Ali"</span>, <span class="str">"0300-1234567"</span>),
-    (<span class="str">"Sara"</span>, <span class="str">"0321-7654321"</span>)
-]
-contacts.append((<span class="str">"Zain"</span>, <span class="str">"0333-5551234"</span>))
-<span class="kw">for</span> name, phone <span class="kw">in</span> contacts:
-    print(<span class="str">f"{name}: {phone}"</span>)</div>
+          <div class="code-pre"><span class="kw">def</span> final_bill(price, disc=<span class="num">0</span>, tax=<span class="num">0</span>):
+    after_disc = price * (<span class="num">1</span> - disc / <span class="num">100</span>)
+    total = after_disc * (<span class="num">1</span> + tax / <span class="num">100</span>)
+    <span class="kw">return</span> round(total, <span class="num">2</span>)
+
+print(final_bill(<span class="num">2500</span>, <span class="num">15</span>, <span class="num">5</span>))</div>
         </div>
         <div class="card orange-top">
-          <span class="badge orange">TRY IT LIVE</span>
+          <span class="badge orange">LIVE SIMULATOR</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
-            <input id="cName" type="text" placeholder="Name" style="flex:1; min-width:100px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
-            <input id="cPhone" type="text" placeholder="0300-..." style="flex:1; min-width:110px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
-            <button class="btn btn-primary" onclick="addContact()">Add</button>
+            <label style="font-family:var(--mono); font-size:12px;">Price (Rs)<br><input id="dcPrice" type="number" value="2500" style="width:92px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+            <label style="font-family:var(--mono); font-size:12px;">Discount %<br><input id="dcDisc" type="number" value="15" style="width:82px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+            <label style="font-family:var(--mono); font-size:12px;">Tax %<br><input id="dcTax" type="number" value="5" style="width:72px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
           </div>
-          <div class="code-pre" id="cListOut" style="font-size:12.5px; line-height:1.55;"></div>
+          <button class="btn btn-primary" onclick="runDiscount()">Calculate Bill</button>
+          <div class="code-pre" id="dcOut" style="margin-top:10px;"></div>
         </div>
       </div>
     </section>
@@ -539,14 +576,14 @@ contacts.append((<span class="str">"Zain"</span>, <span class="str">"0333-555123
     <section class="slide" data-title="Checklist &amp; Next Steps">
       <div>
         <div class="eyebrow">13 · WRAP-UP</div>
-        <h1 class="slide-title">Lesson 6 Checklist &amp; Next Lesson</h1>
-        <p class="slide-sub" id="l6Progress">Completed: 0 / 5</p>
+        <h1 class="slide-title">Lesson 5 Checklist &amp; Next Lesson</h1>
+        <p class="slide-sub" id="l5Progress">Completed: 0 / 5</p>
       </div>
-      <div id="l6Checklist" style="display:grid; gap:9px;"></div>
+      <div id="l5Checklist" style="display:grid; gap:9px;"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-        <a class="btn btn-primary" href="CIT_Lesson6_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 6 Urdu Videos</a>
-        <a class="btn btn-orange" href="CIT_Python_Playground_W4_W10.html" style="text-decoration:none;">&lt;/&gt; Practice in Playground</a>
-        <a class="btn" href="CIT_Lesson7_Interactive.html" style="text-decoration:none;">Next: Lesson 7 →</a>
+        <a class="btn btn-primary" href="Lesson5_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 5 Urdu Videos</a>
+        <a class="btn btn-orange" href="Python_Playground.html" style="text-decoration:none;">&lt;/&gt; Practice in Playground</a>
+        <a class="btn" href="Lesson6_Interactive.html" style="text-decoration:none;">Next: Lesson 6 →</a>
       </div>
     </section>
   </main>
@@ -619,84 +656,78 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 't' || e.key === 'T') && tb) tb.click();
 });
 
-function pickIdx(i) {
-  const arr = ['Karachi', 'Lahore', 'Islamabad', 'Quetta'];
-  const val = i < 0 ? arr[arr.length + i] : arr[i];
-  document.getElementById('idxOut').textContent = `cities[${i}] → "${val}"`;
+function runGreet() {
+  const n = document.getElementById('gName').value.trim() || 'Student';
+  const l = document.getElementById('gLang').value.trim() || 'Python';
+  document.getElementById('gOut').textContent = `Salam ${n}! Learning ${l}.`;
 }
-function runSlice() {
-  const nums = [10, 20, 30, 40, 50];
-  const s = Math.max(0, Math.min(5, parseInt(document.getElementById('slStart').value, 10) || 0));
-  const e = Math.max(0, Math.min(5, parseInt(document.getElementById('slStop').value, 10) || 0));
-  document.getElementById('slOut').textContent = `[${nums.slice(s, e).join(', ')}]`;
+function simRet(mode) {
+  document.getElementById('retSimOut').textContent = mode === 'print'
+    ? 'Screen prints: 8\nSaved value in x: None  → x * 2 crashes with TypeError!'
+    : 'Returned value: 8\nSaved value in x: 8  → x * 2 = 16 ✓';
 }
-const L6_QUIZ = [
-  { q: 'What does ["a", "b", "c"][-1] return?', opts: ['"a"', '"b"', '"c"'], ans: 2, exp: 'Index -1 always accesses the last item.' },
-  { q: 'Which collection cannot be modified after creation?', opts: ['List []', 'Tuple ()', 'Both'], ans: 1, exp: 'Tuples are immutable; lists are mutable.' },
+const L5_QUIZ = [
+  { q: 'What is stored in x if a function uses print(10) instead of return 10?', opts: ['10', 'None', '"10"'], ans: 1, exp: 'Functions without return automatically return None.' },
+  { q: 'In def greet(name): greet("Ali"), what is "Ali"?', opts: ['Parameter', 'Argument', 'Global'], ans: 1, exp: 'name is the parameter; "Ali" is the argument passed in.' },
 ];
-function renderL6Quiz() {
-  document.getElementById('l6QuizBox').innerHTML = L6_QUIZ.map((it, qi) => `
+function renderL5Quiz() {
+  document.getElementById('l5QuizBox').innerHTML = L5_QUIZ.map((it, qi) => `
     <div style="margin-bottom:14px;">
       <div style="font-weight:700; margin-bottom:8px;">${qi+1}. ${it.q}</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">${it.opts.map((o, oi) => `<button class="btn" onclick="checkL6Q(${qi},${oi})">${o}</button>`).join('')}</div>
-      <div id="l6qf_${qi}" style="font-size:13px; margin-top:6px;"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">${it.opts.map((o, oi) => `<button class="btn" onclick="checkL5Q(${qi},${oi})">${o}</button>`).join('')}</div>
+      <div id="l5qf_${qi}" style="font-size:13px; margin-top:6px;"></div>
     </div>`).join('');
 }
-function checkL6Q(qi, oi) {
-  const it = L6_QUIZ[qi]; const el = document.getElementById('l6qf_' + qi);
+function checkL5Q(qi, oi) {
+  const it = L5_QUIZ[qi]; const el = document.getElementById('l5qf_' + qi);
   el.innerHTML = oi === it.ans ? `<span style="color:var(--green);">✓ Correct! ${it.exp}</span>` : `<span style="color:var(--red);">✗ Not quite — ${it.exp}</span>`;
 }
-const L6_BUGS = [
-  ['Starting index at 1', 'items[1] skips first element', 'Use items[0] for the first item.'],
-  ['IndexError out of range', 'items[4] on 4-item list', 'Last valid index is len(items) - 1 or -1.'],
-  ['Editing a tuple', 'coords[0] = 99  # TypeError', 'Use a list [] if values must change.'],
-  ['Wrong bracket type', 'items(0)  # TypeError', 'Always index with square brackets: items[0].'],
+const L5_BUGS = [
+  ['Forgot to call function', 'def hi(): print("Hi")', 'Add hi() below the definition to run it.'],
+  ['print() instead of return', 'total = add(2, 3)  # None', 'Replace print(a+b) with return a + b.'],
+  ['Reading local outside', 'print(local_var)  # NameError', 'Return the value from the function first.'],
+  ['Missing argument', 'greet()  # needs name', 'Pass greet("Ali") or set name="Student".'],
 ];
-let l6Open = new Set();
-function renderL6Bugs() {
-  document.getElementById('l6Bugs').innerHTML = L6_BUGS.map((b, i) => `
-    <div class="card ${l6Open.has(i)?'green-top':'red-top'}" style="cursor:pointer;" onclick="toggleL6Bug(${i})">
-      <span class="badge ${l6Open.has(i)?'green':'red'}">${l6Open.has(i)?'FIX REVEALED ✓':'CLICK TO FIX'}</span>
+let l5Open = new Set();
+function renderL5Bugs() {
+  document.getElementById('l5Bugs').innerHTML = L5_BUGS.map((b, i) => `
+    <div class="card ${l5Open.has(i)?'green-top':'red-top'}" style="cursor:pointer;" onclick="toggleL5Bug(${i})">
+      <span class="badge ${l5Open.has(i)?'green':'red'}">${l5Open.has(i)?'FIX REVEALED ✓':'CLICK TO FIX'}</span>
       <h3 style="margin:8px 0 4px;">${b[0]}</h3>
       <div class="code-pre" style="padding:8px 10px;">${b[1]}</div>
-      ${l6Open.has(i)?`<p style="color:var(--green); margin-top:8px; font-size:13.5px;"><strong>Fix:</strong> ${b[2]}</p>`:''}
+      ${l5Open.has(i)?`<p style="color:var(--green); margin-top:8px; font-size:13.5px;"><strong>Fix:</strong> ${b[2]}</p>`:''}
     </div>`).join('');
 }
-function toggleL6Bug(i) { if (l6Open.has(i)) l6Open.delete(i); else l6Open.add(i); renderL6Bugs(); }
-let contacts = [['Ali', '0300-1234567'], ['Sara', '0321-7654321']];
-function renderContacts() {
-  document.getElementById('cListOut').textContent = contacts.map(([n,p], i) => `${i+1}. ("${n}", "${p}")`).join('\n');
+function toggleL5Bug(i) { if (l5Open.has(i)) l5Open.delete(i); else l5Open.add(i); renderL5Bugs(); }
+function runDiscount() {
+  const price = parseFloat(document.getElementById('dcPrice').value) || 0;
+  const disc = parseFloat(document.getElementById('dcDisc').value) || 0;
+  const tax = parseFloat(document.getElementById('dcTax').value) || 0;
+  const after = price * (1 - disc / 100);
+  const total = after * (1 + tax / 100);
+  document.getElementById('dcOut').textContent = `After ${disc}% discount: Rs ${after.toFixed(2)}\nFinal bill (+${tax}% tax): Rs ${total.toFixed(2)}`;
 }
-function addContact() {
-  const n = document.getElementById('cName').value.trim();
-  const p = document.getElementById('cPhone').value.trim();
-  if (!n || !p) return;
-  contacts.push([n, p]);
-  document.getElementById('cName').value = '';
-  document.getElementById('cPhone').value = '';
-  renderContacts();
-}
-const L6_ITEMS = [
-  'Read items using positive [0] and negative [-1] indexes',
-  'Slice sub-lists cleanly with [start:stop]',
-  'Modify lists with .append(), .remove(), and .pop()',
-  'Choose tuples () for fixed immutable records',
-  'Build & test the Contact List mini-project'
+const L5_ITEMS = [
+  'Define and call a function using def and parentheses ()',
+  'Explain the difference between parameters and arguments',
+  'Use default parameter values cleanly',
+  'Choose return instead of print() when saving results',
+  'Build & test the reusable Discount Calculator'
 ];
-let l6Done = new Set();
-function renderL6Check() {
-  document.getElementById('l6Checklist').innerHTML = L6_ITEMS.map((t, i) => `
-    <div class="check-item ${l6Done.has(i)?'done':''}" onclick="toggleL6Check(${i})">
-      <div class="check-box">${l6Done.has(i)?'✓':''}</div><div style="font-size:14px;">${t}</div>
+let l5Done = new Set();
+function renderL5Check() {
+  document.getElementById('l5Checklist').innerHTML = L5_ITEMS.map((t, i) => `
+    <div class="check-item ${l5Done.has(i)?'done':''}" onclick="toggleL5Check(${i})">
+      <div class="check-box">${l5Done.has(i)?'✓':''}</div><div style="font-size:14px;">${t}</div>
     </div>`).join('');
-  document.getElementById('l6Progress').textContent = `Completed: ${l6Done.size} / ${L6_ITEMS.length}`;
+  document.getElementById('l5Progress').textContent = `Completed: ${l5Done.size} / ${L5_ITEMS.length}`;
 }
-function toggleL6Check(i) { if (l6Done.has(i)) l6Done.delete(i); else l6Done.add(i); renderL6Check(); }
+function toggleL5Check(i) { if (l5Done.has(i)) l5Done.delete(i); else l5Done.add(i); renderL5Check(); }
 
-renderL6Quiz();
-renderL6Bugs();
-renderContacts();
-renderL6Check();
+renderL5Quiz();
+renderL5Bugs();
+runDiscount();
+renderL5Check();
 goSlide(0);
 </script>
 </body>

@@ -163,7 +163,7 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html">← Hub</a>
-      <a class="icon-btn" href="CIT_Week4_Interactive.html">Lesson 1 Slides →</a>
+      <a class="icon-btn" href="Lesson1_Interactive.html">Lesson 1 Slides →</a>
       <button class="icon-btn" id="themeBtn">☀ Light</button>
     </div>
   </header>
@@ -197,7 +197,7 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
   </div>
 
   <div class="chapters" id="chapters"></div>
-  <div class="note" id="audioStatus">Audio files in the same folder: <code>week4_urdu_explainer.mp3</code>, <code>week4_part2_urdu.mp3</code>, <code>week4_part3_urdu.mp3</code>.</div>
+  <div class="note" id="audioStatus">Audio files in the same folder: <code>lesson1_part1_urdu.mp3</code>, <code>lesson1_part2_urdu.mp3</code>, <code>lesson1_part3_urdu.mp3</code>.</div>
 </div>
 
 <audio id="audio" preload="metadata"></audio>
@@ -206,7 +206,7 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
 const PARTS = [
   {
     id: 0, kicker: 'PART 1 · 1:56', title: 'Core Basics & First Look', slides: 'Slides 1–2, 4–6, 8–9',
-    src: 'week4_urdu_explainer.mp3', duration: 120.8,
+    src: 'lesson1_part1_urdu.mp3', duration: 120.8,
     chapters: [
       { start: 0, title: 'Programming Kya Hai?', roman: 'Programming ka matlab hai computer ko chai ki recipe ki tarah step-by-step aur tarteeb se hidayat dena.', urdu: 'پروگرامنگ کا مطلب ہے کمپیوٹر کو چائے کی ریسیپی کی طرح ترتیب سے ہدایات دینا۔',
         html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 2</div><h2>Computer ko <span style="color:var(--cyan);">Step-by-Step Recipe</span> dena</h2><div class="s-grid-2"><div class="s-card cyan"><strong>1. Pani ubalo</strong><br>Clear pehla step</div><div class="s-card orange"><strong>2. Patti &amp; doodh dalo</strong><br>Tarteeb zaroori hai!</div><div class="s-card cyan"><strong>3. Cheeni milao</strong><br>Exact instructions</div><div class="s-card ok"><strong>4. Chai taiyar!</strong><br>Sahi order = sahi output</div></div></div>` },
@@ -222,7 +222,7 @@ const PARTS = [
   },
   {
     id: 1, kicker: 'PART 2 · 1:48', title: 'Why Coding, VS Code Setup & Comments', slides: 'Slides 3, 7, 8 & 11',
-    src: 'week4_part2_urdu.mp3', duration: 108.5,
+    src: 'lesson1_part2_urdu.mp3', duration: 108.5,
     chapters: [
       { start: 0, title: 'Why Use Programming?', roman: 'Insaan thak kar ghalti karta hai, lekin computer ek kaam lakhon baar seconds mein bina ghalti karta hai!', urdu: 'انسان تھک کر غلطی کرتا ہے، لیکن کمپیوٹر ایک کام لاکھوں بار سیکنڈز میں بغیر غلطی کرتا ہے!',
         html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 3</div><h2>Hum Programming <span style="color:var(--cyan);">Kyun</span> Karte Hain?</h2><div class="s-grid-2"><div class="s-card cyan"><strong>⚡ Speed</strong><br>Seconds mein lakhon kaam</div><div class="s-card orange"><strong>✓ Accuracy</strong><br>Zero boredom, zero silly mistakes</div><div class="s-card ok"><strong>🔁 Automation</strong><br>Baar baar hone walay kaam</div><div class="s-card cyan"><strong>🌍 Big Impact</strong><br>Apps &amp; AI for everyone</div></div></div>` },
@@ -236,7 +236,7 @@ const PARTS = [
   },
   {
     id: 2, kicker: 'PART 3 · 1:56', title: 'Bugs, Red Errors & Practice 1–4', slides: 'Slides 9–10, 12–15',
-    src: 'week4_part3_urdu.mp3', duration: 116.2,
+    src: 'lesson1_part3_urdu.mp3', duration: 116.2,
     chapters: [
       { start: 0, title: 'Practice 1: Case Bugs', roman: 'Practice 1 mein Print ya PRINT ki jagah chota print() likh kar saare case bugs fix karein.', urdu: 'پریکٹس 1 میں Print یا PRINT کی جگہ چھوٹا print لکھ کر سارے ایررز ٹھیک کریں۔',
         html: `<div class="scene"><div class="scene-tag">PART 3 · SLIDE 10 (PRACTICE 1/4)</div><h2>Fix Case Sensitivity Bugs</h2><div class="s-grid-2"><div class="s-card err"><strong>Broken:</strong><br><code>Print("Hi")</code><br><code>PRINT("Bye")</code></div><div class="s-card ok"><strong>Fixed ✓:</strong><br><code>print("Hi")</code><br><code>print("Bye")</code></div></div></div>` },

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 2 — Urdu Visual Explainer Series (All 14 Slides)</title>
+<title>Lesson 3 — Urdu Visual Explainer Series (All 13 Slides)</title>
 <style>
   :root {
     --bg: #0b161b; --bg-elev: #102028; --bg-card: #13252e; --bg-input: #070f13;
@@ -61,8 +61,9 @@
   .scene-tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
   .scene h2 { margin: 0; font-size: clamp(20px, 3vw, 32px); line-height: 1.18; }
   .s-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .s-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .s-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  @media (max-width: 720px) { .s-grid-2, .s-grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .s-grid-2, .s-grid-3, .s-grid-4 { grid-template-columns: 1fr 1fr; } }
   .s-card { background: rgba(19,37,46,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; line-height: 1.45; }
   body.light .s-card { background: #ffffff; }
   .s-card.ok { border-color: rgba(82,209,143,0.5); background: var(--green-soft); }
@@ -129,18 +130,18 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
   <header class="topbar">
     <div class="brand">
       <span class="brand-bars"><span></span><span></span><span></span></span>
-      <span>PYTHON FOUNDATIONS · LESSON 2 URDU SERIES</span>
+      <span>PYTHON FOUNDATIONS · LESSON 3 URDU SERIES</span>
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html">← Hub</a>
-      <a class="icon-btn" href="CIT_Week5_Interactive.html">Lesson 2 Slides →</a>
+      <a class="icon-btn" href="Lesson3_Interactive.html">Lesson 3 Slides →</a>
       <button class="icon-btn" id="themeBtn">☀ Light</button>
     </div>
   </header>
 
   <div class="head">
-    <div class="eyebrow">2 PARTS · 3:25 TOTAL · COVERS ALL 14 LESSON 2 SLIDES</div>
-    <h1>Variables, Data Types &amp; I/O — Urdu Visual Explainers</h1>
+    <div class="eyebrow">2 PARTS · 3:03 TOTAL · COVERS ALL 13 LESSON 3 SLIDES</div>
+    <h1>Operators &amp; Decision-Making — Urdu Visual Explainers</h1>
     <p>Switch between Part 1 &amp; Part 2 below. Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
   </div>
 
@@ -152,7 +153,7 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
       <div class="subtitle-bar" id="subtitleBar"></div>
     </div>
     <div class="controls">
-      <input type="range" class="scrubber" id="scrubber" min="0" max="109.4" step="0.1" value="0">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="99.7" step="0.1" value="0">
       <div class="ctrl-row">
         <div class="ctrl-left">
           <button class="play-btn" id="playBtn">▶ Play</button>
@@ -167,7 +168,7 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
   </div>
 
   <div class="chapters" id="chapters"></div>
-  <div class="note" id="audioStatus">Audio files in the same folder: <code>week5_part1_urdu.mp3</code>, <code>week5_part2_urdu.mp3</code>.</div>
+  <div class="note" id="audioStatus">Audio files in the same folder: <code>lesson3_part1_urdu.mp3</code>, <code>lesson3_part2_urdu.mp3</code>.</div>
 </div>
 
 <audio id="audio" preload="metadata"></audio>
@@ -175,31 +176,31 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
 <script>
 const PARTS = [
   {
-    id: 0, kicker: 'PART 1 · 1:03', title: 'Variables, Naming, Types & Functions', slides: 'Slides 1–6',
-    src: 'week5_part1_urdu.mp3', duration: 63.1,
+    id: 0, kicker: 'PART 1 · 1:03', title: 'Indentation, Spacing & All Operators', slides: 'Slides 1–7',
+    src: 'lesson3_part1_urdu.mp3', duration: 63.2,
     chapters: [
-      { start: 0, title: 'Variables & RAM Boxes', roman: 'RAM ek table hai; variable ka naam sticky note hai jo value ke box ko point karta hai. = assignment hai!', urdu: 'ریم ایک میز ہے؛ ویری ایبل کا نام اسٹیکی نوٹ ہے جو ویلیو کے باکس کو پوائنٹ کرتا ہے۔ = اسائنمنٹ ہے!',
-        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 1–2</div><h2>Variable = <span style="color:var(--cyan);">Sticky Note</span> on RAM Box</h2><div class="s-grid-2"><div class="s-card cyan"><strong>LABEL (Stack)</strong><br><code>age</code> → points to box</div><div class="s-card orange"><strong>BOX (Heap / RAM)</strong><br><code>20</code> (stored inside)</div></div><div class="code-box"><span class="kw">age</span> = 20  <span class="cm"># Right side value goes INTO left side box</span></div></div>` },
-      { start: 17, title: '4 Naming Rules', roman: 'snake_case use karein, number se start na karein, spaces/symbols se bachein, aur print/input/def na rakhein.', urdu: 'اسنیک کیس استعمال کریں، نمبر سے شروع نہ کریں، اسپیس سے بچیں اور ریزرو نام نہ رکھیں۔',
-        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 3</div><h2>Variable Naming Rules (<code>snake_case</code>)</h2><div class="s-grid-2"><div class="s-card ok"><strong>✓ VALID</strong><br><code>user_name</code>, <code>place_1</code></div><div class="s-card err"><strong>✗ INVALID</strong><br><code>1st_place</code>, <code>total-price</code>, <code>print</code></div></div></div>` },
-      { start: 33, title: '4 Core Data Types', roman: 'str (quotes), int (whole), float (decimal), bool (True/False capital!). "42" quotes ki wajah se text hai.', urdu: 'str (کوٹس)، int (پورے نمبر)، float (اشاریہ)، bool (True/False کیپٹل)۔ "42" ٹیکسٹ ہے۔',
-        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 4–5</div><h2>The 4 Core Data Types</h2><div class="s-grid-4"><div class="s-card cyan"><strong>str</strong><br><code>"42"</code>, <code>"Ali"</code></div><div class="s-card orange"><strong>int</strong><br><code>5</code>, <code>-10</code>, <code>0</code></div><div class="s-card cyan"><strong>float</strong><br><code>3.14</code>, <code>19.99</code></div><div class="s-card ok"><strong>bool</strong><br><code>True</code>, <code>False</code></div></div></div>` },
-      { start: 49, title: 'Built-in vs def Functions', roman: 'print, input, type built-in hain; def likh kar apna custom function banayein — colon : aur indent mat bhoolein!', urdu: 'پرنٹ، ان پٹ، ٹائپ بلٹ ان ہیں؛ def سے اپنا فنکشن بنائیں — کولن : اور انڈینٹ مت بھولیں!',
-        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 6</div><h2>Built-in vs. Custom (<code>def</code>) Functions</h2><div class="code-box"><span class="kw">def</span> greet_user(name):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">f"Hello, {name}!"</span>)<br>greet_user(<span class="str">"Hamza"</span>)</div></div>` }
+      { start: 0, title: 'Indentation & PEP 8', roman: 'Python {} ke bajaye 4 spaces (1 Tab) use karta hai. Operators ke dono taraf aur comma ke baad space dein.', urdu: 'پائتھن {} کے بجائے 4 اسپیس (1 ٹیب) استعمال کرتا ہے۔ آپریٹرز کے دونوں طرف اور کوما کے بعد اسپیس دیں۔',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 1–3</div><h2>Indentation (<code>4 Spaces</code>) &amp; Clean Code</h2><div class="code-box"><span class="kw">if</span> age >= 18:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">"You can vote!"</span>)  <span class="cm"># 4 spaces / 1 Tab</span><br>x = 5 + 3  <span class="cm"># clean PEP 8 spacing</span></div></div>` },
+      { start: 16, title: 'Arithmetic & PEMDAS', roman: '/ decimal deta hai, // decimal girata hai, % remainder (even/odd!), ** power hai. 10 - 2 * 3 = 4!', urdu: '/ اشاریہ دیتا ہے، // اشاریہ گراتا ہے، % باقی (ایون/آڈ)، ** پاور ہے۔ 10 - 2 * 3 = 4!',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 4</div><h2>Special Math Operators &amp; PEMDAS</h2><div class="s-grid-4"><div class="s-card cyan"><code>4 / 2</code><br><strong>2.0</strong> (float)</div><div class="s-card orange"><code>7 // 2</code><br><strong>3</strong> (floor)</div><div class="s-card cyan"><code>17 % 5</code><br><strong>2</strong> (remainder)</div><div class="s-card ok"><code>2 ** 4</code><br><strong>16</strong> (power)</div></div></div>` },
+      { start: 36, title: '= vs == Comparison', roman: 'Ek = value STORE karta hai; do == sawal poochta hai. "Ali" == "ali" False hai (case-sensitive)!', urdu: 'ایک = ویلیو اسٹور کرتا ہے؛ دو == سوال پوچھتا ہے۔ "Ali" == "ali" غلط (False) ہے!',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 5</div><h2>One Equals <span style="color:var(--orange);">Stores</span> · Two Equals <span style="color:var(--cyan);">Asks</span></h2><div class="s-grid-2"><div class="s-card cyan"><code>score = 100</code><br>Stores 100</div><div class="s-card orange"><code>score == 100</code><br>True or False?</div></div></div>` },
+      { start: 49, title: 'Logical: and, or, not', roman: 'Cinema = ticket AND ID (dono True). Payment = cash OR card (ek True). not truth flip kar deta hai!', urdu: 'سنیما = ٹکٹ AND آئی ڈی (دونوں سچ)۔ ادائیگی = کیش OR کارڈ (ایک سچ)۔ not الٹا کر دیتا ہے!',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 6–7</div><h2>Logical Operators: <code>and</code> · <code>or</code> · <code>not</code></h2><div class="s-grid-3"><div class="s-card cyan"><strong>and</strong><br>Both must be True</div><div class="s-card orange"><strong>or</strong><br>At least one True</div><div class="s-card ok"><strong>not</strong><br>Flips True ↔ False</div></div></div>` }
     ]
   },
   {
-    id: 1, kicker: 'PART 2 · 1:36', title: 'input() Trap, Casting, f-Strings & Calculator', slides: 'Slides 7–14',
-    src: 'week5_part2_urdu.mp3', duration: 51.3,
+    id: 1, kicker: 'PART 2 · 0:57', title: 'if / elif / else, Order Trap & Calculator', slides: 'Slides 8–13',
+    src: 'lesson3_part2_urdu.mp3', duration: 57.4,
     chapters: [
-      { start: 0, title: 'The input() Text Trap', roman: 'input() hamesha text (str) deta hai! "5" + "5" = "55" ban jata hai, 10 nahi!', urdu: 'input() ہمیشہ ٹیکسٹ (str) دیتا ہے! "5" + "5" مل کر "55" بنتا ہے، 10 نہیں!',
-        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 7</div><h2>#1 Beginner Trap: <code>input()</code> = Text!</h2><div class="s-grid-2"><div class="s-card err"><strong>✗ Without Casting:</strong><br><code>"5" + "5"</code> → <strong>"55"</strong></div><div class="s-card ok"><strong>✓ With float():</strong><br><code>5.0 + 5.0</code> → <strong>10.0</strong></div></div></div>` },
-      { start: 15, title: 'Type Casting', roman: 'Math ke liye int() ya float() mein wrap karein. "hello" ya "3.14" ko int() mein dalne se ValueError aata hai.', urdu: 'حساب کے لیے int() یا float() میں بند کریں۔ لفظ یا اشاریہ کو int() میں ڈالنے سے ValueError آتا ہے۔',
-        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 8</div><h2>Type Casting: <code>int()</code>, <code>float()</code>, <code>str()</code></h2><div class="code-box">num1 = <span class="kw">float</span>(input(<span class="str">"Enter number: "</span>))<br><span class="cm"># int("3.14") → ValueError! Use float()</span></div></div>` },
-      { start: 27, title: 'f-Strings', roman: 'Quotes se pehle f lagayein aur variables {} mein likhein — f bhool gaye to literal {name} print hoga!', urdu: 'کوٹس سے پہلے f لگائیں اور ویری ایبل {} میں لکھیں — f بھول گئے تو {name} ویسے ہی پرنٹ ہوگا!',
-        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 9</div><h2>Formatting Output with <code>f-Strings</code></h2><div class="s-grid-2"><div class="s-card ok"><code>print(f"Score: {score}")</code><br>→ Score: 95</div><div class="s-card err"><code>print("Score: {score}")</code><br>→ Score: {score}</div></div></div>` },
-      { start: 39, title: 'Calculator Projects & Next', roman: 'calculator.py aur def functions wala calculator VS Code mein test karein — ab Lesson 3 if/else ke liye taiyar!', urdu: 'دونوں کیلکولیٹر وی ایس کوڈ میں ٹیسٹ کریں — اب آپ لیسن 3 (if/else) کے لیے بالکل تیار ہیں!',
-        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDES 10–14</div><h2>🎉 Build Your <span style="color:var(--green);">Python Calculator!</span></h2><div class="s-grid-2"><div class="s-card cyan"><strong>Version 1:</strong><br><code>num1 = float(input(...))</code> + f-strings</div><div class="s-card orange"><strong>Version 2:</strong><br><code>def add/subtract/multiply/divide</code></div></div></div>` }
+      { start: 0, title: 'if / elif / else', roman: 'Traffic signal ki tarah: green = drive, yellow = slow, else = stop. Pehli True condition jeet jaati hai!', urdu: 'ٹریفک سگنل کی طرح: سبز = چلو، پیلی = آہستہ، else = رک جاؤ۔ پہلی سچ شرط جیت جاتی ہے!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 8</div><h2><code>if / elif / else</code> — First True Wins!</h2><div class="s-grid-3"><div class="s-card ok"><strong>if green:</strong><br>Drive!</div><div class="s-card orange"><strong>elif yellow:</strong><br>Slow down!</div><div class="s-card err"><strong>else:</strong><br>Stop!</div></div></div>` },
+      { start: 15, title: 'Order Matters Trap', roman: 'Agar >= 50 pehle aur >= 80 baad mein rakha to 85 bhi Pass print karega! Hamesha sabse bara pehle rakhein.', urdu: 'اگر >= 50 پہلے رکھا تو 85 نمبر پر بھی Pass پرنٹ ہوگا! ہمیشہ سب سے بڑی شرط اوپر رکھیں۔',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 9</div><h2>Always Check <span style="color:var(--cyan);">Highest First!</span></h2><div class="s-grid-2"><div class="s-card err"><strong>✗ Wrong Order:</strong><br><code>>= 50</code> first → 85 prints Pass!</div><div class="s-card ok"><strong>✓ Fixed Order:</strong><br><code>>= 80</code> first → 85 prints Distinction!</div></div></div>` },
+      { start: 26, title: 'Nested if & Tree', roman: 'Ek if ke andar doosra if = nested condition (jaise age >= 18 aur license). Pehle paper par decision tree banayein!', urdu: 'ایک if کے اندر دوسرا if = نیسٹڈ کنڈیشن۔ کوڈ لکھنے سے پہلے کاغذ پر ڈسیژن ٹری بنائیں!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 10</div><h2>Nested Conditions &amp; Ticket Tree</h2><div class="code-box"><span class="kw">if</span> age &lt; 12: &nbsp;print(<span class="str">"Child: Rs 100"</span>)<br><span class="kw">elif</span> age &lt; 60: print(<span class="str">"Adult: Rs 300"</span>)<br><span class="kw">else</span>: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">"Senior: Rs 150"</span>)</div></div>` },
+      { start: 37, title: 'Mistakes & Grade Project', roman: 'Colon :, 4-space indent, == compare aur int(input()) yaad rakhein. Grade Calculator test karein — Lesson 4 mein Loops!', urdu: 'کولن :، انڈینٹ، == موازنہ اور int(input()) یاد رکھیں۔ گریڈ کیلکولیٹر بنائیں — اگلے لیسن 4 میں Loops!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDES 11–13</div><h2>🎉 Grade Calculator &amp; <span style="color:var(--green);">Lesson 4: Loops!</span></h2><div class="s-grid-2"><div class="s-card cyan"><strong>Boundary Tests</strong><br>80 (A) · 60 (B) · 50 (C) · 49 (Fail)</div><div class="s-card orange"><strong>4 Fixes</strong><br><code>:</code> · Indent · <code>==</code> · <code>int()</code></div></div></div>` }
     ]
   }
 ];

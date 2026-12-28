@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 5 — Urdu Visual Explainer Series (All 13 Slides)</title>
+<title>Lesson 2 — Urdu Visual Explainer Series (All 14 Slides)</title>
 <style>
   :root {
     --bg: #0b161b; --bg-elev: #102028; --bg-card: #13252e; --bg-input: #070f13;
@@ -40,7 +40,7 @@
   .head h1 { margin: 6px 0 4px; font-size: clamp(23px, 3.4vw, 33px); letter-spacing: -0.02em; }
   .head p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
 
-  .part-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .part-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 640px) { .part-tabs { grid-template-columns: 1fr; } }
   .part-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px 14px; text-align: left; cursor: pointer; }
   .part-tab:hover { border-color: var(--cyan); }
@@ -61,9 +61,8 @@
   .scene-tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
   .scene h2 { margin: 0; font-size: clamp(20px, 3vw, 32px); line-height: 1.18; }
   .s-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .s-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .s-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  @media (max-width: 720px) { .s-grid-2, .s-grid-3, .s-grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .s-grid-2, .s-grid-4 { grid-template-columns: 1fr 1fr; } }
   .s-card { background: rgba(19,37,46,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; line-height: 1.45; }
   body.light .s-card { background: #ffffff; }
   .s-card.ok { border-color: rgba(82,209,143,0.5); background: var(--green-soft); }
@@ -130,19 +129,19 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
   <header class="topbar">
     <div class="brand">
       <span class="brand-bars"><span></span><span></span><span></span></span>
-      <span>PYTHON FOUNDATIONS · LESSON 5 URDU SERIES</span>
+      <span>PYTHON FOUNDATIONS · LESSON 2 URDU SERIES</span>
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html">← Hub</a>
-      <a class="icon-btn" href="CIT_Lesson5_Interactive.html">Lesson 5 Slides →</a>
+      <a class="icon-btn" href="Lesson2_Interactive.html">Lesson 2 Slides →</a>
       <button class="icon-btn" id="themeBtn">☀ Light</button>
     </div>
   </header>
 
   <div class="head">
-    <div class="eyebrow">3 PARTS · 3:37 TOTAL · COVERS ALL 13 LESSON 5 SLIDES</div>
-    <h1>Functions, Return &amp; Scope — Urdu Visual Explainers</h1>
-    <p>Switch between Parts 1–3 below. Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
+    <div class="eyebrow">2 PARTS · 3:25 TOTAL · COVERS ALL 14 LESSON 2 SLIDES</div>
+    <h1>Variables, Data Types &amp; I/O — Urdu Visual Explainers</h1>
+    <p>Switch between Part 1 &amp; Part 2 below. Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
   </div>
 
   <div class="part-tabs" id="partTabs"></div>
@@ -153,11 +152,11 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
       <div class="subtitle-bar" id="subtitleBar"></div>
     </div>
     <div class="controls">
-      <input type="range" class="scrubber" id="scrubber" min="0" max="69.6" step="0.1" value="0">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="109.4" step="0.1" value="0">
       <div class="ctrl-row">
         <div class="ctrl-left">
           <button class="play-btn" id="playBtn">▶ Play</button>
-          <span class="time-lbl" id="timeLbl">0:00 / 1:10</span>
+          <span class="time-lbl" id="timeLbl">0:00 / 1:03</span>
         </div>
         <div class="ctrl-right">
           <button class="icon-btn" id="langBtn">Subtitles: Roman Urdu</button>
@@ -168,13 +167,43 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
   </div>
 
   <div class="chapters" id="chapters"></div>
-  <div class="note" id="audioStatus">Audio files in the same folder: <code>lesson5_part1_urdu.mp3</code>, <code>lesson5_part2_urdu.mp3</code>, <code>lesson5_part3_urdu.mp3</code>.</div>
+  <div class="note" id="audioStatus">Audio files in the same folder: <code>lesson2_part1_urdu.mp3</code>, <code>lesson2_part2_urdu.mp3</code>.</div>
 </div>
 
 <audio id="audio" preload="metadata"></audio>
 
 <script>
-const PARTS = [{"id": 0, "kicker": "PART 1 · 1:10", "title": "DRY, def Syntax & Calling", "slides": "Slides 1–4", "src": "lesson5_part1_urdu.mp3", "duration": 69.6, "chapters": [{"start": 0, "title": "Why Functions? (DRY)", "roman": "Ek hi logic 10 jagah paste karne ke bajaye ek function banayein — Don't Repeat Yourself!", "urdu": "ایک ہی لاجک 10 جگہ کاپی کرنے کے بجائے ایک فنکشن بنائیں — Don't Repeat Yourself!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDES 1–2</div><h2>DRY: Don't Repeat Yourself</h2><div class=\"code-box\"><span class=\"kw\">def</span> welcome(name):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class=\"str\">f\"Salam, {name}!\"</span>)</div></div>"}, {"start": 30, "title": "def, Colon & Indent", "roman": "def keyword, function name, brackets (), colon :, aur andar 4 spaces indent!", "urdu": "def کی ورڈ، فنکشن کا نام، بریکٹس ()، کولن :، اور اندر 4 اسپیس انڈینٹ!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 3</div><h2>Anatomy of a Function</h2><div class=\"s-grid-3\"><div class=\"s-card cyan\"><code>def</code><br>Starts definition</div><div class=\"s-card orange\"><code>:</code><br>Opens block</div><div class=\"s-card ok\">4 Spaces<br>Body indent</div></div></div>"}, {"start": 47, "title": "Defining vs Calling", "roman": "Sirf def likhne se function run nahi hota! Usay greet() se call karna zaroori hai.", "urdu": "صرف def لکھنے سے فنکشن نہیں چلتا! اسے greet() لکھ کر کال کرنا ضروری ہے۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 4</div><h2>Defining ≠ Running!</h2><div class=\"s-grid-2\"><div class=\"s-card err\"><strong>✗ Defined only</strong><br>Saves recipe, prints nothing</div><div class=\"s-card ok\"><strong>✓ Called <code>say_hi()</code></strong><br>Runs the code!</div></div></div>"}]}, {"id": 1, "kicker": "PART 2 · 1:14", "title": "Parameters, Defaults & return", "slides": "Slides 5–8", "src": "lesson5_part2_urdu.mp3", "duration": 73.6, "chapters": [{"start": 0, "title": "Parameters vs Arguments", "roman": "def header mein naam = parameter; call mein asli value = argument!", "urdu": "def ہیڈر میں نام = parameter؛ کال کرتے وقت اصلی ویلیو = argument!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDE 5</div><h2>Parameters vs Arguments</h2><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>Parameter</strong><br><code>def greet(name):</code></div><div class=\"s-card orange\"><strong>Argument</strong><br><code>greet(\"Hassan\")</code></div></div></div>"}, {"start": 23, "title": "Default Parameters", "roman": "name=\"Student\" dene se agar argument na dein to bhi default value kaam karti hai!", "urdu": "name=\"Student\" دینے سے خالی کال پر بھی ڈیفالٹ ویلیو کام کرتی ہے!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDE 6</div><h2>Default Parameters</h2><div class=\"code-box\"><span class=\"kw\">def</span> greet(name=<span class=\"str\">\"Student\"</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class=\"kw\">return</span> <span class=\"str\">f\"Salam, {name}!\"</span></div></div>"}, {"start": 38, "title": "return vs print()", "roman": "print() sirf dikhata hai (None bach jata hai); return real value wapas bhejta hai!", "urdu": "print() صرف دکھاتا ہے (None بچتا ہے)؛ return اصلی ویلیو واپس بھیجتا ہے!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDES 7–8</div><h2><code>return</code> vs <code>print()</code> &amp; Multiple Values</h2><div class=\"s-grid-2\"><div class=\"s-card err\"><strong>print()</strong> → <code>None</code></div><div class=\"s-card ok\"><strong>return a, p</strong> → Saves both!</div></div></div>"}]}, {"id": 2, "kicker": "PART 3 · 1:14", "title": "Scope, Bugs & Discount Calculator", "slides": "Slides 9–13", "src": "lesson5_part3_urdu.mp3", "duration": 73.8, "chapters": [{"start": 0, "title": "Local vs Global Scope", "roman": "Function ke andar wala variable local hai; bahar wala global. Parameters aur return use karein!", "urdu": "فنکشن کے اندر لوکل اور باہر گلوبل۔ parameters اور return استعمال کریں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 3 · SLIDE 9</div><h2>Local vs Global Scope</h2><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>Local</strong><br>Lives inside its function</div><div class=\"s-card orange\"><strong>Global</strong><br>Visible everywhere</div></div></div>"}, {"start": 30, "title": "4 Function Bugs", "roman": "Call bhoolna, print instead of return, local bahar parhna, aur missing arguments se bachein!", "urdu": "کال بھولنا، print بجائے return، لوکل باہر پڑھنا، اور missing arguments سے بچیں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 3 · SLIDES 10–11</div><h2>4 Classic Function Bugs</h2><div class=\"s-grid-4\"><div class=\"s-card err\">No Call</div><div class=\"s-card orange\"><code>None</code> Trap</div><div class=\"s-card err\">Local Error</div><div class=\"s-card orange\">Arg Count</div></div></div>"}, {"start": 47, "title": "Calculator → Lesson 6", "roman": "Discount & Tax Calculator test karein, checklist poori karein — agle Lesson 6 mein Lists & Tuples!", "urdu": "ڈسکاؤنٹ کیلکولیٹر ٹیسٹ کریں — اگلے لیسن 6 میں Lists & Tuples!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 3 · SLIDES 12–13</div><h2>🎉 Discount Calculator &amp; <span style=\"color:var(--green);\">Lesson 6: Lists!</span></h2><div class=\"s-card ok\"><strong>Try Live:</strong> <code>final_bill(2500, 15, 5)</code> inside Lesson 5 Slides!</div></div>"}]}];
+const PARTS = [
+  {
+    id: 0, kicker: 'PART 1 · 1:03', title: 'Variables, Naming, Types & Functions', slides: 'Slides 1–6',
+    src: 'lesson2_part1_urdu.mp3', duration: 63.1,
+    chapters: [
+      { start: 0, title: 'Variables & RAM Boxes', roman: 'RAM ek table hai; variable ka naam sticky note hai jo value ke box ko point karta hai. = assignment hai!', urdu: 'ریم ایک میز ہے؛ ویری ایبل کا نام اسٹیکی نوٹ ہے جو ویلیو کے باکس کو پوائنٹ کرتا ہے۔ = اسائنمنٹ ہے!',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 1–2</div><h2>Variable = <span style="color:var(--cyan);">Sticky Note</span> on RAM Box</h2><div class="s-grid-2"><div class="s-card cyan"><strong>LABEL (Stack)</strong><br><code>age</code> → points to box</div><div class="s-card orange"><strong>BOX (Heap / RAM)</strong><br><code>20</code> (stored inside)</div></div><div class="code-box"><span class="kw">age</span> = 20  <span class="cm"># Right side value goes INTO left side box</span></div></div>` },
+      { start: 17, title: '4 Naming Rules', roman: 'snake_case use karein, number se start na karein, spaces/symbols se bachein, aur print/input/def na rakhein.', urdu: 'اسنیک کیس استعمال کریں، نمبر سے شروع نہ کریں، اسپیس سے بچیں اور ریزرو نام نہ رکھیں۔',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 3</div><h2>Variable Naming Rules (<code>snake_case</code>)</h2><div class="s-grid-2"><div class="s-card ok"><strong>✓ VALID</strong><br><code>user_name</code>, <code>place_1</code></div><div class="s-card err"><strong>✗ INVALID</strong><br><code>1st_place</code>, <code>total-price</code>, <code>print</code></div></div></div>` },
+      { start: 33, title: '4 Core Data Types', roman: 'str (quotes), int (whole), float (decimal), bool (True/False capital!). "42" quotes ki wajah se text hai.', urdu: 'str (کوٹس)، int (پورے نمبر)، float (اشاریہ)، bool (True/False کیپٹل)۔ "42" ٹیکسٹ ہے۔',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDES 4–5</div><h2>The 4 Core Data Types</h2><div class="s-grid-4"><div class="s-card cyan"><strong>str</strong><br><code>"42"</code>, <code>"Ali"</code></div><div class="s-card orange"><strong>int</strong><br><code>5</code>, <code>-10</code>, <code>0</code></div><div class="s-card cyan"><strong>float</strong><br><code>3.14</code>, <code>19.99</code></div><div class="s-card ok"><strong>bool</strong><br><code>True</code>, <code>False</code></div></div></div>` },
+      { start: 49, title: 'Built-in vs def Functions', roman: 'print, input, type built-in hain; def likh kar apna custom function banayein — colon : aur indent mat bhoolein!', urdu: 'پرنٹ، ان پٹ، ٹائپ بلٹ ان ہیں؛ def سے اپنا فنکشن بنائیں — کولن : اور انڈینٹ مت بھولیں!',
+        html: `<div class="scene"><div class="scene-tag">PART 1 · SLIDE 6</div><h2>Built-in vs. Custom (<code>def</code>) Functions</h2><div class="code-box"><span class="kw">def</span> greet_user(name):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">f"Hello, {name}!"</span>)<br>greet_user(<span class="str">"Hamza"</span>)</div></div>` }
+    ]
+  },
+  {
+    id: 1, kicker: 'PART 2 · 1:36', title: 'input() Trap, Casting, f-Strings & Calculator', slides: 'Slides 7–14',
+    src: 'lesson2_part2_urdu.mp3', duration: 51.3,
+    chapters: [
+      { start: 0, title: 'The input() Text Trap', roman: 'input() hamesha text (str) deta hai! "5" + "5" = "55" ban jata hai, 10 nahi!', urdu: 'input() ہمیشہ ٹیکسٹ (str) دیتا ہے! "5" + "5" مل کر "55" بنتا ہے، 10 نہیں!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 7</div><h2>#1 Beginner Trap: <code>input()</code> = Text!</h2><div class="s-grid-2"><div class="s-card err"><strong>✗ Without Casting:</strong><br><code>"5" + "5"</code> → <strong>"55"</strong></div><div class="s-card ok"><strong>✓ With float():</strong><br><code>5.0 + 5.0</code> → <strong>10.0</strong></div></div></div>` },
+      { start: 15, title: 'Type Casting', roman: 'Math ke liye int() ya float() mein wrap karein. "hello" ya "3.14" ko int() mein dalne se ValueError aata hai.', urdu: 'حساب کے لیے int() یا float() میں بند کریں۔ لفظ یا اشاریہ کو int() میں ڈالنے سے ValueError آتا ہے۔',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 8</div><h2>Type Casting: <code>int()</code>, <code>float()</code>, <code>str()</code></h2><div class="code-box">num1 = <span class="kw">float</span>(input(<span class="str">"Enter number: "</span>))<br><span class="cm"># int("3.14") → ValueError! Use float()</span></div></div>` },
+      { start: 27, title: 'f-Strings', roman: 'Quotes se pehle f lagayein aur variables {} mein likhein — f bhool gaye to literal {name} print hoga!', urdu: 'کوٹس سے پہلے f لگائیں اور ویری ایبل {} میں لکھیں — f بھول گئے تو {name} ویسے ہی پرنٹ ہوگا!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDE 9</div><h2>Formatting Output with <code>f-Strings</code></h2><div class="s-grid-2"><div class="s-card ok"><code>print(f"Score: {score}")</code><br>→ Score: 95</div><div class="s-card err"><code>print("Score: {score}")</code><br>→ Score: {score}</div></div></div>` },
+      { start: 39, title: 'Calculator Projects & Next', roman: 'calculator.py aur def functions wala calculator VS Code mein test karein — ab Lesson 3 if/else ke liye taiyar!', urdu: 'دونوں کیلکولیٹر وی ایس کوڈ میں ٹیسٹ کریں — اب آپ لیسن 3 (if/else) کے لیے بالکل تیار ہیں!',
+        html: `<div class="scene"><div class="scene-tag">PART 2 · SLIDES 10–14</div><h2>🎉 Build Your <span style="color:var(--green);">Python Calculator!</span></h2><div class="s-grid-2"><div class="s-card cyan"><strong>Version 1:</strong><br><code>num1 = float(input(...))</code> + f-strings</div><div class="s-card orange"><strong>Version 2:</strong><br><code>def add/subtract/multiply/divide</code></div></div></div>` }
+    ]
+  }
+];
+
 const audio = document.getElementById('audio');
 const playBtn = document.getElementById('playBtn');
 const scrubber = document.getElementById('scrubber');
@@ -221,7 +250,7 @@ function loadPart(idx, autoPlay) {
   playBtn.textContent = '▶ Play'; renderTabs(); syncUI(0);
   if (autoPlay) togglePlay();
 }
-audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep all 3 .mp3 files in the same folder for Urdu voiceover).'; });
+audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep both .mp3 files in the same folder for Urdu voiceover).'; });
 audio.addEventListener('timeupdate', () => { if (!usingFallback) syncUI(audio.currentTime); });
 audio.addEventListener('ended', () => { if (partIdx < PARTS.length - 1) loadPart(partIdx + 1, true); else playBtn.textContent = '▶ Replay'; });
 function togglePlay() {
