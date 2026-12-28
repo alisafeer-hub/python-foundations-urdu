@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LESSON 7 — Urdu Visual Explainer</title>
+<title>Lesson 7 — Urdu Visual Explainer Series (All 13 Slides)</title>
 <style>
   :root {
     --bg: #0b161b; --bg-elev: #102028; --bg-card: #13252e; --bg-input: #070f13;
@@ -40,7 +40,7 @@
   .head h1 { margin: 6px 0 4px; font-size: clamp(23px, 3.4vw, 33px); letter-spacing: -0.02em; }
   .head p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
 
-  .part-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .part-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 640px) { .part-tabs { grid-template-columns: 1fr; } }
   .part-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px 14px; text-align: left; cursor: pointer; }
   .part-tab:hover { border-color: var(--cyan); }
@@ -90,6 +90,39 @@
   .ch-time { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
   .ch-title { font-size: 13px; font-weight: 600; margin-top: 3px; }
   .note { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+
+/* === Responsive Tablet & Mobile Polish === */
+html, body { max-width: 100vw; overflow-x: hidden; }
+pre, .code-pre, .code-box, code { word-break: break-word; }
+pre, .code-pre, .code-box { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+@media (max-width: 900px) {
+  .grid-4, .s-grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .grid-3, .s-grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
+  .hero { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .stage { padding: 20px 22px 68px !important; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px 28px !important; }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px !important; }
+  .top-right, .top-actions { flex-wrap: wrap; gap: 6px !important; width: 100%; }
+  .grid-4, .grid-3, .grid-2, .grid-2-eq, .s-grid-4, .s-grid-3, .s-grid-2, .part-tabs, .chapters {
+    grid-template-columns: 1fr !important;
+  }
+  .hero h1, .slide-title, .head h1 { font-size: clamp(22px, 6.2vw, 30px) !important; line-height: 1.2 !important; }
+  .hero-btns, .hero-actions { flex-direction: column; align-items: stretch !important; }
+  .hero-btns .btn, .hero-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .stage { aspect-ratio: auto !important; min-height: 260px !important; padding: 18px 16px 86px !important; }
+  .subtitle-bar { font-size: 13px !important; padding: 9px 12px !important; }
+  .ctrl-row { flex-direction: column; align-items: stretch !important; gap: 8px !important; }
+  .ctrl-left, .ctrl-right { justify-content: space-between; width: 100%; flex-wrap: wrap; }
+  .play-btn { flex: 0 0 auto; }
+  .footer-nav, .bottombar { padding: 10px 12px !important; flex-wrap: wrap; gap: 8px; }
+  .repo-toast { left: 12px !important; right: 12px !important; bottom: 12px !important; max-width: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -97,7 +130,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-bars"><span></span><span></span><span></span></span>
-      <span>PYTHON FOUNDATIONS · LESSON 7 URDU EXPLAINER</span>
+      <span>PYTHON FOUNDATIONS · LESSON 7 URDU SERIES</span>
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html">← Hub</a>
@@ -107,10 +140,12 @@
   </header>
 
   <div class="head">
-    <div class="eyebrow">4 CHAPTERS · 1:15 TOTAL · COVERS LESSON 7</div>
-    <h1>Dictionaries &amp; Sets — Urdu Visual Explainer</h1>
-    <p>Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
+    <div class="eyebrow">3 PARTS · 3:06 TOTAL · COVERS ALL 13 LESSON 7 SLIDES</div>
+    <h1>Dictionaries &amp; Sets — Urdu Visual Explainers</h1>
+    <p>Switch between Parts 1–3 below. Space = Play/Pause · T = Theme · Subtitles toggle between Roman Urdu &amp; اردو.</p>
   </div>
+
+  <div class="part-tabs" id="partTabs"></div>
 
   <div class="player">
     <div class="stage">
@@ -118,11 +153,11 @@
       <div class="subtitle-bar" id="subtitleBar"></div>
     </div>
     <div class="controls">
-      <input type="range" class="scrubber" id="scrubber" min="0" max="75.1" step="0.1" value="0">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="61.6" step="0.1" value="0">
       <div class="ctrl-row">
         <div class="ctrl-left">
           <button class="play-btn" id="playBtn">▶ Play</button>
-          <span class="time-lbl" id="timeLbl">0:00 / 1:15</span>
+          <span class="time-lbl" id="timeLbl">0:00 / 1:02</span>
         </div>
         <div class="ctrl-right">
           <button class="icon-btn" id="langBtn">Subtitles: Roman Urdu</button>
@@ -133,15 +168,13 @@
   </div>
 
   <div class="chapters" id="chapters"></div>
-  <div class="note" id="audioStatus">Audio file in the same folder: <code>lesson7_urdu_explainer.mp3</code>.</div>
+  <div class="note" id="audioStatus">Audio files in the same folder: <code>lesson7_part1_urdu.mp3</code>, <code>lesson7_part2_urdu.mp3</code>, <code>lesson7_part3_urdu.mp3</code>.</div>
 </div>
 
-<audio id="audio" preload="metadata" src="lesson7_urdu_explainer.mp3"></audio>
+<audio id="audio" preload="metadata"></audio>
 
 <script>
-const DURATION = 75.1;
-const CHAPTERS = [{"start": 0, "title": "Key-Value Dictionaries", "roman": "Dictionary curly braces {} se banti hai. Index ke bajaye naam (key) se value dhoondhein — bilkul phonebook ya result card ki tarah!", "urdu": "ڈکشنری کرلی بریسز {} سے بنتی ہے۔ انڈیکس کے بجائے نام (key) سے ویلیو ڈھونڈیں — بالکل فون بک یا رزلٹ کارڈ کی طرح!", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 1 · DICTIONARIES</div><h2>Key → Value Lookup <code>{ }</code></h2><div class=\"code-box\">student = {<span class=\"str\">\"name\"</span>: <span class=\"str\">\"Ali\"</span>, <span class=\"str\">\"marks\"</span>: 92}<br>print(student[<span class=\"str\">\"name\"</span>])   <span class=\"cm\"># \"Ali\"</span><br>print(student[<span class=\"str\">\"marks\"</span>])  <span class=\"cm\"># 92</span></div></div>"}, {"start": 18, "title": ".get() vs KeyError", "roman": "Agar missing key [] se maangein to KeyError crash ho jata hai! Hamesha safe .get(key, default) use karein taake program na ruke.", "urdu": "اگر موجود نہ ہونے والی key کو [] سے مانگیں تو KeyError آ جاتا ہے! محفوظ رہنے کے لیے .get(key, default) استعمال کریں۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 2 · SAFE LOOKUP</div><h2>Avoid <code>KeyError</code> with <code>.get()</code></h2><div class=\"s-grid-2\"><div class=\"s-card err\"><strong>✗ Crash Risk:</strong><br><code>student[\"city\"]</code> → KeyError!</div><div class=\"s-card ok\"><strong>✓ Safe Lookup:</strong><br><code>student.get(\"city\", \"N/A\")</code></div></div></div>"}, {"start": 37, "title": "Sets & Empty set() Trap", "roman": "Set sirf unique values rakhta hai aur duplicates hata deta hai. Yaad rakhein: {} empty dict banata hai, khali set ke liye set() likhein!", "urdu": "سیٹ صرف یونیک ویلیوز رکھتا ہے اور ڈپلیکیٹس ہٹا دیتا ہے۔ یاد رکھیں: {} خالی ڈکشنری بناتا ہے، خالی سیٹ کے لیے set() لکھیں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 3 · SETS</div><h2>Unique Values &amp; the Empty <code>set()</code> Trap</h2><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>Remove Duplicates</strong><br><code>set([1, 2, 2, 3])</code> → <code>{1, 2, 3}</code></div><div class=\"s-card orange\"><strong>Empty Trap!</strong><br><code>{}</code> = dict · <code>set()</code> = empty set</div></div></div>"}, {"start": 56, "title": "Grade Tracker & Finish!", "roman": "Grade Tracker project mein dictionary, loops aur sets mila kar averages aur top scores nikalte hain. Mubarak ho — Lessons 1–7 complete!", "urdu": "گریڈ ٹریکر پروجیکٹ میں ڈکشنری، لوپس اور سیٹس ملا کر ایوریج نکالتے ہیں۔ مبارک ہو — لیسن 1 سے 7 مکمل!", "html": "<div class=\"scene\"><div class=\"scene-tag\">CHAPTER 4 · CAPSTONE</div><h2>🎉 Grade Tracker &amp; <span style=\"color:var(--green);\">Python Foundations Complete!</span></h2><div class=\"s-grid-2\"><div class=\"s-card cyan\"><strong>Combine Everything</strong><br>Dicts + Loops + Sets + Functions</div><div class=\"s-card ok\"><strong>Next Step</strong><br>Build all 4 projects in the Playground!</div></div></div>"}];
-
+const PARTS = [{"id": 0, "kicker": "PART 1 · 1:02", "title": "Dictionaries, Updates & .get()", "slides": "Slides 1–4", "src": "lesson7_part1_urdu.mp3", "duration": 61.6, "chapters": [{"start": 0, "title": "Why Dictionaries?", "roman": "Index number ke bajaye naam (key) se value dhoondhein — phonebook ya result card ki tarah!", "urdu": "انڈیکس نمبر کے بجائے نام (key) سے ویلیو ڈھونڈیں — فون بک یا رزلٹ کارڈ کی طرح!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDES 1–2</div><h2>Key → Value Lookup <code>{ }</code></h2><div class=\"code-box\">student = {<span class=\"str\">\"name\"</span>: <span class=\"str\">\"Ali\"</span>, <span class=\"str\">\"marks\"</span>: 92}</div></div>"}, {"start": 23, "title": "Create & Update", "roman": "student[\"marks\"] = 95 se update karein; student[\"city\"] = \"KHI\" se nayi key add karein!", "urdu": "student[\"marks\"] = 95 سے اپڈیٹ کریں؛ نئی key اسی طرح شامل کریں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 3</div><h2>Creating &amp; Updating Dicts</h2><div class=\"code-box\">student[<span class=\"str\">\"marks\"</span>] = 95<br>student[<span class=\"str\">\"city\"</span>] = <span class=\"str\">\"KHI\"</span></div></div>"}, {"start": 40, "title": ".get() vs KeyError", "roman": "Missing key [] se crash karti hai! Safe rehne ke liye .get(key, \"N/A\") use karein.", "urdu": "موجود نہ ہونے والی key سے KeyError آتا ہے! محفوظ رہنے کے لیے .get(key, \"N/A\") استعمال کریں۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 1 · SLIDE 4</div><h2>Avoid <code>KeyError</code> with <code>.get()</code></h2><div class=\"s-grid-2\"><div class=\"s-card err\"><code>student[\"city\"]</code> → Crash!</div><div class=\"s-card ok\"><code>.get(\"city\", \"N/A\")</code> → Safe!</div></div></div>"}]}, {"id": 1, "kicker": "PART 2 · 1:00", "title": "Looping, Sets & Set Math", "slides": "Slides 5–8", "src": "lesson7_part2_urdu.mp3", "duration": 59.8, "chapters": [{"start": 0, "title": ".keys() .values() .items()", "roman": "Dictionary loop ke 3 tareeqe: .keys(), .values(), aur dono ke liye .items()!", "urdu": "ڈکشنری لوپ کے 3 طریقے: .keys(), .values()، اور دونوں کے لیے .items()!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDE 5</div><h2>Looping Dictionaries</h2><div class=\"s-grid-3\"><div class=\"s-card cyan\">.keys()</div><div class=\"s-card orange\">.values()</div><div class=\"s-card ok\">.items()</div></div></div>"}, {"start": 19, "title": "Sets & Empty Trap", "roman": "set() duplicates hata deta hai. Yaad rakhein: {} empty dict banata hai, khali set ke liye set() likhein!", "urdu": "set() ڈپلیکیٹس ہٹاتا ہے۔ یاد رکھیں: {} خالی ڈکشنری بناتا ہے، خالی سیٹ کے لیے set() لکھیں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDES 6–7</div><h2>Sets &amp; Empty <code>set()</code> Trap</h2><div class=\"s-grid-2\"><div class=\"s-card err\"><code>{}</code> → dict!</div><div class=\"s-card ok\"><code>set()</code> → empty set!</div></div></div>"}, {"start": 40, "title": "Set Math (| & -)", "roman": "| union (milana), & intersection (common), - difference (sirf pehle set mein).", "urdu": "| یونین، & مشترک آئٹمز، - صرف پہلے سیٹ میں۔", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 2 · SLIDE 8</div><h2>Set Operations</h2><div class=\"s-grid-3\"><div class=\"s-card cyan\"><code>a | b</code><br>Union</div><div class=\"s-card orange\"><code>a &amp; b</code><br>Common</div><div class=\"s-card ok\"><code>a - b</code><br>Difference</div></div></div>"}]}, {"id": 2, "kicker": "PART 3 · 1:05", "title": "Cheat Sheet & Grade Tracker", "slides": "Slides 9–13", "src": "lesson7_part3_urdu.mp3", "duration": 64.8, "chapters": [{"start": 0, "title": "4-Collection Cheat Sheet", "roman": "List [] changeable, Tuple () locked, Dict {k:v} named lookup, Set set() unique!", "urdu": "List [] قابل تبدیلی، Tuple () لاک، Dict {k:v} نام سے تلاش، Set set() منفرد!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 3 · SLIDE 9</div><h2>List · Tuple · Dict · Set</h2><div class=\"s-grid-4\"><div class=\"s-card cyan\">List <code>[]</code></div><div class=\"s-card orange\">Tuple <code>()</code></div><div class=\"s-card ok\">Dict <code>{k:v}</code></div><div class=\"s-card cyan\">Set <code>set()</code></div></div></div>"}, {"start": 23, "title": "4 Dict/Set Bugs", "roman": "KeyError, {} empty dict trap, unordered set indexing, aur duplicate keys se bachein!", "urdu": "KeyError، {} خالی ڈکشنری ٹریپ، سیٹ انڈیکسنگ اور ڈپلیکیٹ keys سے بچیں!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 3 · SLIDES 10–11</div><h2>4 Classic Dict &amp; Set Bugs</h2><div class=\"s-grid-4\"><div class=\"s-card err\">KeyError</div><div class=\"s-card orange\"><code>{}</code> trap</div><div class=\"s-card err\"><code>set[0]</code></div><div class=\"s-card orange\">Dup Keys</div></div></div>"}, {"start": 43, "title": "Capstone & Graduation!", "roman": "Mubarak ho! Grade Tracker complete karein — aapne Lessons 1 se 7 tak Python Foundations poori kar li!", "urdu": "مبارک ہو! گریڈ ٹریکر مکمل کریں — لیسن 1 سے 7 تک پائتھن فاؤنڈیشنز مکمل!", "html": "<div class=\"scene\"><div class=\"scene-tag\">PART 3 · SLIDES 12–13</div><h2>🎉 <span style=\"color:var(--green);\">Python Foundations Complete!</span></h2><div class=\"s-card ok\"><strong>Grade Tracker:</strong> Open Lesson 7 Slides &amp; build all capstone projects!</div></div>"}]}];
 const audio = document.getElementById('audio');
 const playBtn = document.getElementById('playBtn');
 const scrubber = document.getElementById('scrubber');
@@ -149,35 +182,48 @@ const timeLbl = document.getElementById('timeLbl');
 const subBar = document.getElementById('subtitleBar');
 const sceneHost = document.getElementById('sceneHost');
 
-let activeChap = -1, showUrdu = false, speedIdx = 1;
+let partIdx = 0, activeChap = -1, showUrdu = false, speedIdx = 1;
 const SPEEDS = [0.75, 1, 1.25];
 let fallbackTimer = null, fallbackPlaying = false, usingFallback = false, currentTime = 0;
 
 function fmt(s) { return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`; }
+function renderTabs() {
+  document.getElementById('partTabs').innerHTML = PARTS.map((p,i) => `
+    <button class="part-tab ${i===partIdx?'active':''}" onclick="loadPart(${i}, false)">
+      <div class="part-kicker">${p.kicker}</div><div class="part-title">${p.title}</div><div class="part-slides">${p.slides}</div>
+    </button>`).join('');
+}
 function renderChapters() {
-  document.getElementById('chapters').innerHTML = CHAPTERS.map((c,i) => `
+  document.getElementById('chapters').innerHTML = PARTS[partIdx].chapters.map((c,i) => `
     <button class="ch-btn ${i===activeChap?'active':''}" onclick="seekTo(${c.start})">
       <div class="ch-time">${fmt(c.start)}</div><div class="ch-title">${c.title}</div>
     </button>`).join('');
 }
 function getChapIdx(t) {
-  let idx = 0;
-  for (let i = 0; i < CHAPTERS.length; i++) if (t >= CHAPTERS[i].start) idx = i;
+  const chs = PARTS[partIdx].chapters; let idx = 0;
+  for (let i = 0; i < chs.length; i++) if (t >= chs[i].start) idx = i;
   return idx;
 }
 function syncUI(t) {
-  currentTime = Math.max(0, Math.min(DURATION, t));
-  scrubber.max = DURATION; scrubber.value = currentTime;
-  timeLbl.textContent = `${fmt(currentTime)} / ${fmt(DURATION)}`;
+  const p = PARTS[partIdx];
+  currentTime = Math.max(0, Math.min(p.duration, t));
+  scrubber.max = p.duration; scrubber.value = currentTime;
+  timeLbl.textContent = `${fmt(currentTime)} / ${fmt(p.duration)}`;
   const idx = getChapIdx(currentTime);
-  if (idx !== activeChap) { activeChap = idx; sceneHost.innerHTML = CHAPTERS[idx].html; renderChapters(); }
-  subBar.textContent = showUrdu ? CHAPTERS[idx].urdu : CHAPTERS[idx].roman;
+  if (idx !== activeChap) { activeChap = idx; sceneHost.innerHTML = p.chapters[idx].html; renderChapters(); }
+  subBar.textContent = showUrdu ? p.chapters[idx].urdu : p.chapters[idx].roman;
   subBar.classList.toggle('urdu', showUrdu);
 }
 function stopFallback() { if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; } fallbackPlaying = false; }
-audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep lesson7_urdu_explainer.mp3 in the same folder for Urdu voiceover).'; });
+function loadPart(idx, autoPlay) {
+  stopFallback(); audio.pause(); partIdx = idx; activeChap = -1; usingFallback = false;
+  audio.src = PARTS[idx].src; audio.playbackRate = SPEEDS[speedIdx];
+  playBtn.textContent = '▶ Play'; renderTabs(); syncUI(0);
+  if (autoPlay) togglePlay();
+}
+audio.addEventListener('error', () => { usingFallback = true; document.getElementById('audioStatus').textContent = 'Visual preview mode (keep all 3 .mp3 files in the same folder for Urdu voiceover).'; });
 audio.addEventListener('timeupdate', () => { if (!usingFallback) syncUI(audio.currentTime); });
-audio.addEventListener('ended', () => { playBtn.textContent = '▶ Replay'; });
+audio.addEventListener('ended', () => { if (partIdx < PARTS.length - 1) loadPart(partIdx + 1, true); else playBtn.textContent = '▶ Replay'; });
 function togglePlay() {
   if (!usingFallback) {
     if (audio.paused) audio.play().then(() => playBtn.textContent = '❚❚ Pause').catch(() => { usingFallback = true; togglePlay(); });
@@ -187,7 +233,7 @@ function togglePlay() {
     if (fallbackPlaying) {
       if (fallbackTimer) clearInterval(fallbackTimer);
       fallbackTimer = setInterval(() => {
-        if (currentTime >= DURATION) { stopFallback(); playBtn.textContent = '▶ Replay'; return; }
+        if (currentTime >= PARTS[partIdx].duration) { stopFallback(); if (partIdx < PARTS.length - 1) loadPart(partIdx + 1, true); else playBtn.textContent = '▶ Replay'; return; }
         syncUI(currentTime + 0.1 * SPEEDS[speedIdx]);
       }, 100);
     } else stopFallback();
@@ -200,7 +246,7 @@ document.getElementById('langBtn').addEventListener('click', () => { showUrdu = 
 document.getElementById('speedBtn').addEventListener('click', () => { speedIdx = (speedIdx + 1) % SPEEDS.length; audio.playbackRate = SPEEDS[speedIdx]; document.getElementById('speedBtn').textContent = `Speed: ${SPEEDS[speedIdx]}x`; });
 document.getElementById('themeBtn').addEventListener('click', () => { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light'; });
 document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); } if (e.key === 't' || e.key === 'T') document.getElementById('themeBtn').click(); });
-syncUI(0);
+loadPart(0, false);
 </script>
 </body>
 </html>

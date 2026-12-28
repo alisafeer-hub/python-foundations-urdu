@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 5 — Functions, Return & Scope (Interactive Slides)</title>
+<title>Lesson 5 — Functions, Return &amp; Scope (Interactive Slides)</title>
 <style>
   :root {
     --bg: #0b161b;
@@ -252,30 +252,6 @@
   .ov-num { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
   .ov-title { font-size: 13.5px; font-weight: 600; margin-top: 4px; }
 
-  .lab-box { background: var(--bg-input); border: 1px solid var(--border-bright); border-radius: 10px; padding: 16px 18px; margin-top: 12px; }
-  .lab-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .lab-input { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 7px 11px; border-radius: 6px; font-family: var(--mono); font-size: 13px; width: 90px; }
-  .lab-btn { background: var(--cyan-soft); border: 1px solid var(--cyan); color: var(--cyan); padding: 7px 14px; border-radius: 6px; font-family: var(--mono); font-size: 12.5px; cursor: pointer; font-weight: 600; }
-  .lab-btn:hover { background: var(--cyan); color: #071418; }
-  .lab-out { font-family: var(--mono); font-size: 13px; color: var(--green); margin-top: 10px; background: rgba(82,209,143,0.08); padding: 10px 12px; border-radius: 6px; border: 1px solid rgba(82,209,143,0.22); white-space: pre-wrap; }
-  .bug-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; cursor: pointer; transition: border-color 0.15s; }
-  .bug-card:hover { border-color: var(--orange); }
-  .bug-card .fix { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--green); font-size: 13px; }
-  .bug-card.open .fix { display: block; }
-  .check-list { display: grid; gap: 8px; margin-top: 10px; }
-  .check-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .check-item.done { border-color: rgba(82,209,143,0.45); background: rgba(82,209,143,0.08); }
-  .check-box { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--border-bright); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--green); flex-shrink: 0; }
-  .footer-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-top: 1px solid var(--border); background: var(--bg-elev); gap: 12px; }
-  .nav-btn { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 8px 16px; border-radius: 7px; font-family: var(--mono); font-size: 12px; cursor: pointer; }
-  .nav-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
-  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .overview { position: fixed; inset: 0; background: rgba(7,15,19,0.92); z-index: 500; padding: 30px; overflow-y: auto; display: none; }
-  .overview.open { display: block; }
-  .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-width: 1100px; margin: 18px auto 0; }
-  .ov-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; text-align: left; color: var(--text); }
-  .ov-card:hover, .ov-card.active { border-color: var(--cyan); background: var(--cyan-soft); }
-
 /* === Responsive Tablet & Mobile Polish === */
 html, body { max-width: 100vw; overflow-x: hidden; }
 pre, .code-pre, .code-box, code { word-break: break-word; }
@@ -319,118 +295,325 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html" title="Back to Course Hub">← Hub</a>
-      <a class="icon-btn" href="CIT_Lesson5_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 5 Urdu Visual Explainer">▶ Video (Urdu)</a>
+      <a class="icon-btn" href="CIT_Lesson5_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 5 Urdu Visual Explainers">▶ Video (Urdu)</a>
       <button class="icon-btn" id="overviewBtn" title="Slide Overview (G)">G · Grid</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
-      <span class="counter" id="slideCounter">01 / 10</span>
+      <span class="counter" id="slideCounter">01 / 13</span>
     </div>
   </header>
 
   <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
 
   <main class="stage">
-<section class="slide active" data-title="Welcome & Roadmap">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-title="Welcome &amp; Roadmap">
       <div class="hero">
         <span class="hero-badge">LESSON 5 · FUNCTIONS, RETURN &amp; SCOPE</span>
-        <h1>Functions &amp; <span class="accent">Return</span><br>Write Once, Reuse Anywhere</h1>
-        <p class="lead">Master <code>def</code>, parameters vs arguments, <code>return</code> vs <code>print()</code>, and local vs global scope.</p>
-      </div>
-    </section>
-<section class="slide" data-title="DRY Principle">
-      <div class="kicker">CONCEPT 01</div><h2>DRY: Don't Repeat Yourself</h2>
-      <p style="color:var(--text-muted); font-size:16px;">Instead of pasting the same logic 10 times across a program, wrap it in a named function and call it whenever you need it.</p>
-      <pre class="code" style="margin-top:14px;">def welcome_student(name):
-    print(f"Salam {name}! Welcome to Python.")
-
-welcome_student("Ali")
-welcome_student("Ayesha")</pre>
-    </section>
-<section class="slide" data-title="def Syntax">
-      <div class="kicker">CONCEPT 02</div><h2>Anatomy of a Function</h2>
-      <pre class="code">def function_name(param1, param2):  # Header + colon
-    result = param1 + param2         # 4-space indent
-    return result                    # Optional output</pre>
-      <p style="color:var(--text-muted); margin-top:10px;">Defining a function does <strong>not</strong> run it — you must <strong>call</strong> it with parentheses: <code>function_name(3, 5)</code>.</p>
-    </section>
-<section class="slide" data-title="Parameters vs Arguments">
-      <div class="kicker">CONCEPT 03</div><h2>Parameters vs Arguments</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
-        <div class="card"><strong style="color:var(--cyan);">Parameter</strong><p>The placeholder variable inside <code>def</code>.</p><pre class="code">def greet(name):  # name = parameter</pre></div>
-        <div class="card"><strong style="color:var(--orange);">Argument</strong><p>The actual value passed when calling.</p><pre class="code">greet("Hassan")  # "Hassan" = argument</pre></div>
-      </div>
-    </section>
-<section class="slide" data-title="Default Values">
-      <div class="kicker">CONCEPT 04</div><h2>Default Parameters</h2>
-      <pre class="code">def greet(name="Student"):
-    print("Salam,", name)
-
-greet()        # Salam, Student
-greet("Zara")  # Salam, Zara</pre>
-    </section>
-<section class="slide" data-title="return vs print()">
-      <div class="kicker">CRITICAL DIFFERENCE</div><h2><code>return</code> vs <code>print()</code></h2>
-      <div class="lab-box">
-        <div class="lab-row">
-          <button class="lab-btn" onclick="simRet('print')">Test print(a + b)</button>
-          <button class="lab-btn" onclick="simRet('return')">Test return a + b</button>
+        <h1>Functions &amp; <span class="accent">return</span><br>Write Once, Reuse Anywhere</h1>
+        <p>Stop copying the same logic across your program. Learn how to bundle reusable steps inside named functions, pass inputs, return results, and avoid scope bugs.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goSlide(1)">Start Lesson →</button>
+          <button class="btn btn-orange" onclick="goSlide(11)">Jump to Discount Calculator</button>
+          <button class="btn" onclick="toggleOverview()">View All 13 Slides</button>
         </div>
-        <div class="lab-out" id="retOut">Choose a button to compare total = add(5, 3).</div>
       </div>
-    </section>
-<section class="slide" data-title="Local vs Global Scope">
-      <div class="kicker">CONCEPT 05</div><h2>Local vs Global Scope</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
-        <div class="card"><strong style="color:var(--cyan);">Local Scope</strong><p>Created <em>inside</em> a function — vanishes when the function ends.</p></div>
-        <div class="card"><strong style="color:var(--orange);">Global Scope</strong><p>Created <em>outside</em> all functions — visible everywhere in the file.</p></div>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="card cyan-top"><h3>1. DRY &amp; <code>def</code></h3><p>Why functions exist, syntax, indentation &amp; calling.</p></div>
+        <div class="card orange-top"><h3>2. Inputs</h3><p>Parameters vs arguments &amp; default values.</p></div>
+        <div class="card cyan-top"><h3>3. Outputs</h3><p><code>return</code> vs <code>print()</code> &amp; multiple return values.</p></div>
+        <div class="card green-top"><h3>4. Scope &amp; Lab</h3><p>Local vs global scope &amp; reusable Discount Calculator.</p></div>
       </div>
+      <div class="takeaway"><strong>Warm-Up Thought:</strong> Think of a coffee machine button: you press it once (<em>call</em>) and it runs the whole recipe behind the scenes automatically.</div>
     </section>
-<section class="slide" data-title="Discount Calculator">
-      <div class="kicker">MINI-PROJECT</div><h2>Reusable Discount Calculator</h2>
-      <pre class="code">def apply_discount(price, percent):
-    final = price - (price * percent / 100)
-    return round(final, 2)
 
-bill = apply_discount(2500, 15)
-print("Final Bill: Rs", bill)  # Rs 2125.0</pre>
+    <!-- SLIDE 2 -->
+    <section class="slide" data-title="DRY Principle">
+      <div>
+        <div class="eyebrow">02 · CLEAN CODE PRINCIPLE</div>
+        <h1 class="slide-title">DRY: Don't Repeat Yourself</h1>
+        <p class="slide-sub">If you need the same logic in 10 places, put it in <strong>one</strong> function—change it once, and everywhere updates.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card red-top">
+          <span class="badge red">REPEATED ✗</span>
+          <div class="code-pre">print(<span class="str">"Salam, Ali! Welcome."</span>)
+print(<span class="str">"Salam, Sara! Welcome."</span>)
+print(<span class="str">"Salam, Zain! Welcome."</span>)
+<span class="cm"># Hard to update 50 places!</span></div>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">REUSABLE ✓</span>
+          <div class="code-pre"><span class="kw">def</span> welcome(name):
+    print(<span class="str">f"Salam, {name}! Welcome."</span>)
+
+welcome(<span class="str">"Ali"</span>)
+welcome(<span class="str">"Sara"</span>)</div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Golden Rule:</strong> Functions make big programs short, readable, and far easier to debug.</div>
     </section>
-<section class="slide" data-title="Bug Spotter">
-      <div class="kicker">PRACTICE</div><h2>Click Each Card to Reveal the Fix</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
-        <div class="bug-card"><strong>1. Forgetting to call</strong><br>Only writing <code>def hi(): ...</code><div class="fix">Add <code>hi()</code> below the function.</div></div>
-        <div class="bug-card"><strong>2. Using <code>print</code> instead of <code>return</code></strong><br><code>x = add(2, 3)</code> gives <code>None</code><div class="fix">Use <code>return a + b</code> inside <code>add()</code>.</div></div>
-        <div class="bug-card"><strong>3. Reading local variable outside</strong><br><code>NameError</code> outside function<div class="fix">Return the value instead of reading inside.</div></div>
-        <div class="bug-card"><strong>4. Wrong argument count</strong><br><code>TypeError: missing 1 argument</code><div class="fix">Pass every required parameter or add a default.</div></div>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-title="def Syntax &amp; Anatomy">
+      <div>
+        <div class="eyebrow">03 · FUNCTION SYNTAX</div>
+        <h1 class="slide-title">Anatomy of a Python Function</h1>
+        <p class="slide-sub">Every function starts with <code>def</code>, a descriptive name, parentheses <code>()</code>, a colon <code>:</code>, and an indented body.</p>
+      </div>
+      <div class="card cyan-top">
+        <div class="code-pre"><span class="kw">def</span> add_numbers(a, b):   <span class="cm"># 1. Header + parameters + colon</span>
+    total = a + b        <span class="cm"># 2. 4-space indented body</span>
+    <span class="kw">return</span> total         <span class="cm"># 3. Return value (optional)</span></div>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="card cyan-top"><strong><code>def</code> keyword</strong><p>Tells Python you are defining a new function.</p></div>
+          <div class="card orange-top"><strong>Colon <code>:</code></strong><p>Opens the indented function block.</p></div>
+          <div class="card green-top"><strong>4 Spaces</strong><p>Everything indented belongs to this function.</p></div>
+        </div>
       </div>
     </section>
-<section class="slide" data-title="Checklist & Next">
-      <div class="kicker">WRAP-UP</div><h2>Lesson 5 Checklist</h2>
-      <div class="check-list">
-        <div class="check-item"><div class="check-box"></div>I can define and call functions with <code>def</code></div>
-        <div class="check-item"><div class="check-box"></div>I know parameters vs arguments</div>
-        <div class="check-item"><div class="check-box"></div>I understand <code>return</code> vs <code>print()</code></div>
-        <div class="check-item"><div class="check-box"></div>I understand local vs global scope</div>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-title="Defining vs Calling">
+      <div>
+        <div class="eyebrow">04 · COMMON BEGINNER TRAP</div>
+        <h1 class="slide-title">Defining ≠ Running!</h1>
+        <p class="slide-sub">Writing <code>def greet():</code> only <strong>saves</strong> the recipe. Python won't run it until you <strong>call</strong> it with parentheses <code>()</code>.</p>
       </div>
-      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="lab-btn" href="CIT_Lesson5_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 5 Urdu Video</a>
-        <a class="lab-btn" href="CIT_Lesson6_Interactive.html" style="text-decoration:none;">Next: Lesson 6 Slides →</a>
+      <div class="grid-2-eq">
+        <div class="card red-top">
+          <span class="badge red">DEFINED ONLY (NO OUTPUT)</span>
+          <div class="code-pre"><span class="kw">def</span> say_hi():
+    print(<span class="str">"Hello!"</span>)
+<span class="cm"># Nothing prints! Never called.</span></div>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">DEFINED &amp; CALLED ✓</span>
+          <div class="code-pre"><span class="kw">def</span> say_hi():
+    print(<span class="str">"Hello!"</span>)
+
+say_hi()  <span class="cm"># Prints: Hello!</span></div>
+        </div>
+      </div>
+      <div class="takeaway"><strong>Watch Out:</strong> Writing <code>say_hi</code> without <code>()</code> references the function instead of running it.</div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-title="Parameters vs Arguments">
+      <div>
+        <div class="eyebrow">05 · PASSING INPUTS</div>
+        <h1 class="slide-title">Parameters vs Arguments</h1>
+        <p class="slide-sub">Two words beginners mix up—easy to remember once you see where each one lives.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">PARAMETER (PLACEHOLDER)</span>
+          <div class="code-pre"><span class="kw">def</span> greet(name):  <span class="cm"># name = parameter</span>
+    print(<span class="str">"Hi,"</span>, name)</div>
+          <p class="muted" style="margin-top:8px;">Lives inside the <code>def</code> header. Acts like an empty label waiting for data.</p>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">ARGUMENT (ACTUAL VALUE)</span>
+          <div class="code-pre">greet(<span class="str">"Hassan"</span>)  <span class="cm"># "Hassan" = argument</span></div>
+          <p class="muted" style="margin-top:8px;">Passed when you <strong>call</strong> the function. Fills the parameter slot.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-title="Default Parameters Lab">
+      <div>
+        <div class="eyebrow">06 · FLEXIBLE INPUTS</div>
+        <h1 class="slide-title">Multiple &amp; Default Parameters</h1>
+        <p class="slide-sub">Give parameters a fallback value so your function works even when an argument is omitted.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">PYTHON CODE</span>
+          <div class="code-pre"><span class="kw">def</span> greet(name=<span class="str">"Student"</span>, lang=<span class="str">"Python"</span>):
+    <span class="kw">return</span> <span class="str">f"Salam {name}! Learning {lang}."</span>
+
+greet()           <span class="cm"># uses defaults</span>
+greet(<span class="str">"Ayesha"</span>)   <span class="cm"># overrides name</span></div>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">TRY IT LIVE</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+            <input id="gName" type="text" placeholder="name (optional)" style="flex:1; min-width:120px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
+            <input id="gLang" type="text" placeholder="lang (optional)" style="flex:1; min-width:120px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
+          </div>
+          <button class="btn btn-primary" onclick="runGreet()">Call greet()</button>
+          <div class="code-pre" id="gOut" style="margin-top:10px;">Salam Student! Learning Python.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-title="return vs print()">
+      <div>
+        <div class="eyebrow">07 · CRITICAL DIFFERENCE</div>
+        <h1 class="slide-title"><code>return</code> vs <code>print()</code></h1>
+        <p class="slide-sub"><code>print()</code> only shows text on screen and leaves <code>None</code>. <code>return</code> sends a real value back to save or calculate with.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card red-top">
+          <span class="badge red">PRINT (DISPLAYS ONLY)</span>
+          <div class="code-pre"><span class="kw">def</span> add_bad(a, b):
+    print(a + b)
+
+x = add_bad(<span class="num">5</span>, <span class="num">3</span>)  <span class="cm"># x is None!</span></div>
+          <button class="btn" style="margin-top:10px;" onclick="simRet('print')">Simulate add_bad(5, 3)</button>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">RETURN (GIVES BACK)</span>
+          <div class="code-pre"><span class="kw">def</span> add_good(a, b):
+    <span class="kw">return</span> a + b
+
+x = add_good(<span class="num">5</span>, <span class="num">3</span>)  <span class="cm"># x is 8!</span></div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="simRet('return')">Simulate add_good(5, 3)</button>
+        </div>
+      </div>
+      <div class="code-pre" id="retSimOut" style="margin-top:12px;">Click either button above to compare what gets saved inside x.</div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-title="Returning Multiple Values">
+      <div>
+        <div class="eyebrow">08 · PYTHON SUPERPOWER</div>
+        <h1 class="slide-title">Return Multiple Values at Once</h1>
+        <p class="slide-sub">Separate values with commas after <code>return</code>, then unpack them cleanly into variables.</p>
+      </div>
+      <div class="card cyan-top">
+        <div class="code-pre"><span class="kw">def</span> rect_stats(w, h):
+    area = w * h
+    perimeter = <span class="num">2</span> * (w + h)
+    <span class="kw">return</span> area, perimeter
+
+a, p = rect_stats(<span class="num">5</span>, <span class="num">3</span>)
+print(<span class="str">f"Area: {a}, Perimeter: {p}"</span>)  <span class="cm"># Area: 15, Perimeter: 16</span></div>
+      </div>
+      <div class="takeaway"><strong>Behind the Scenes:</strong> Python packs multiple return values into a lightweight tuple automatically (covered in Lesson 6!).</div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-title="Local vs Global Scope">
+      <div>
+        <div class="eyebrow">09 · VARIABLE VISIBILITY</div>
+        <h1 class="slide-title">Local vs Global Scope</h1>
+        <p class="slide-sub">Where you create a variable decides where Python can see it.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">LOCAL (INSIDE FUNCTION)</span>
+          <div class="code-pre"><span class="kw">def</span> calc():
+    secret = <span class="num">42</span>  <span class="cm"># Local only!</span>
+    <span class="kw">return</span> secret
+
+<span class="cm"># print(secret) → NameError!</span></div>
+          <p class="muted" style="margin-top:8px;">Exists only while the function runs; vanishes afterward.</p>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">GLOBAL (OUTSIDE ALL)</span>
+          <div class="code-pre">tax = <span class="num">0.15</span>  <span class="cm"># Global variable</span>
+
+<span class="kw">def</span> total(price):
+    <span class="kw">return</span> price * (<span class="num">1</span> + tax)</div>
+          <p class="muted" style="margin-top:8px;">Readable everywhere—best practice: pass values via parameters instead of modifying globals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-title="Quick Drill: Output">
+      <div>
+        <div class="eyebrow">10 · CHECKPOINT</div>
+        <h1 class="slide-title">Quick Drill: Predict the Output</h1>
+        <p class="slide-sub">Click the right answer to test your function instincts.</p>
+      </div>
+      <div class="card orange-top" id="l5QuizBox"></div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" data-title="4 Common Function Bugs">
+      <div>
+        <div class="eyebrow">11 · COMMON MISTAKES</div>
+        <h1 class="slide-title">Spot &amp; Fix the 4 Function Bugs</h1>
+        <p class="slide-sub">Click each card to reveal the fix.</p>
+      </div>
+      <div class="grid-2-eq" id="l5Bugs"></div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-title="Live Discount Calculator">
+      <div>
+        <div class="eyebrow">12 · MINI-PROJECT</div>
+        <h1 class="slide-title">Reusable Discount &amp; Tax Calculator</h1>
+        <p class="slide-sub">Combine parameters, math, and <code>return</code> to build a real billing helper.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">PYTHON CODE</span>
+          <div class="code-pre"><span class="kw">def</span> final_bill(price, disc=<span class="num">0</span>, tax=<span class="num">0</span>):
+    after_disc = price * (<span class="num">1</span> - disc / <span class="num">100</span>)
+    total = after_disc * (<span class="num">1</span> + tax / <span class="num">100</span>)
+    <span class="kw">return</span> round(total, <span class="num">2</span>)
+
+print(final_bill(<span class="num">2500</span>, <span class="num">15</span>, <span class="num">5</span>))</div>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">LIVE SIMULATOR</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+            <label style="font-family:var(--mono); font-size:12px;">Price (Rs)<br><input id="dcPrice" type="number" value="2500" style="width:92px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+            <label style="font-family:var(--mono); font-size:12px;">Discount %<br><input id="dcDisc" type="number" value="15" style="width:82px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+            <label style="font-family:var(--mono); font-size:12px;">Tax %<br><input id="dcTax" type="number" value="5" style="width:72px; padding:6px 8px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);"></label>
+          </div>
+          <button class="btn btn-primary" onclick="runDiscount()">Calculate Bill</button>
+          <div class="code-pre" id="dcOut" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide" data-title="Checklist &amp; Next Steps">
+      <div>
+        <div class="eyebrow">13 · WRAP-UP</div>
+        <h1 class="slide-title">Lesson 5 Checklist &amp; Next Lesson</h1>
+        <p class="slide-sub" id="l5Progress">Completed: 0 / 5</p>
+      </div>
+      <div id="l5Checklist" style="display:grid; gap:9px;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a class="btn btn-primary" href="CIT_Lesson5_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 5 Urdu Videos</a>
+        <a class="btn btn-orange" href="CIT_Python_Playground_W4_W10.html" style="text-decoration:none;">&lt;/&gt; Practice in Playground</a>
+        <a class="btn" href="CIT_Lesson6_Interactive.html" style="text-decoration:none;">Next: Lesson 6 →</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer-nav">
-    <button class="nav-btn" id="prevBtn">← Prev</button>
-    <span style="font-family:var(--mono); font-size:11.5px; color:var(--text-dim);">← / → Navigate · G Grid · T Theme</span>
-    <button class="nav-btn" id="nextBtn">Next →</button>
-  </footer>
+  
+
+  
+
+  <nav class="navbar">
+    <button class="btn btn-sm" id="prevBtn" onclick="prevSlide()">← Previous</button>
+    <span class="nav-hint">Shortcuts: ← / → navigate · G grid · T theme</span>
+    <button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </nav>
+
 </div>
 
-<div class="overview" id="overviewModal">
-  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
-    <strong style="font-family:var(--mono); letter-spacing:0.1em; color:var(--cyan);">SLIDE OVERVIEW · PYTHON FOUNDATIONS · LESSON 5</strong>
-    <button class="nav-btn" id="closeOvBtn">✕ Close (Esc)</button>
+<!-- Overview Modal -->
+<div class="modal-bg" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;">Slide Overview — Lesson 3 (13 Slides)</h3>
+      <button class="icon-btn" onclick="toggleOverview()">✕ Close</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
   </div>
-  <div class="ov-grid" id="ovGrid"></div>
 </div>
+
+
+
+
 
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
@@ -438,54 +621,113 @@ let cur = 0;
 function goSlide(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-  document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-  document.getElementById('progressFill').style.width = (((cur + 1) / slides.length) * 100) + '%';
-  document.getElementById('prevBtn').disabled = cur === 0;
-  document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+  document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+  const pb = document.getElementById('prevBtn'), nb = document.getElementById('nextBtn');
+  if (pb) pb.disabled = cur === 0;
+  if (nb) nb.disabled = cur === slides.length - 1;
 }
-function renderOverview() {
-  document.getElementById('ovGrid').innerHTML = slides.map((s, i) => `
-    <button class="ov-card ${i===cur?'active':''}" onclick="goSlide(${i}); toggleOv(false);">
-      <div style="font-family:var(--mono); font-size:11px; color:var(--orange);">SLIDE ${String(i+1).padStart(2,'0')}</div>
-      <div style="font-weight:700; margin-top:4px; font-size:14px;">${s.dataset.title || 'Slide '+(i+1)}</div>
-    </button>`).join('');
-}
-function toggleOv(force) {
-  const ov = document.getElementById('overviewModal');
+function toggleOverview(force) {
+  const ov = document.getElementById('overview') || document.getElementById('overviewModal');
+  if (!ov) return;
   const open = force !== undefined ? force : !ov.classList.contains('open');
   ov.classList.toggle('open', open);
-  if (open) renderOverview();
+  const grid = document.getElementById('overviewGrid') || document.getElementById('ovGrid');
+  if (open && grid) grid.innerHTML = slides.map((s, i) => `
+    <button class="ov-card ${i===cur?'active':''}" onclick="goSlide(${i}); toggleOverview(false);">
+      <div class="ov-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="ov-title">${s.dataset.title || 'Slide '+(i+1)}</div>
+    </button>`).join('');
 }
-document.getElementById('prevBtn').addEventListener('click', () => goSlide(cur - 1));
-document.getElementById('nextBtn').addEventListener('click', () => goSlide(cur + 1));
-document.getElementById('overviewBtn').addEventListener('click', () => toggleOv());
-document.getElementById('closeOvBtn').addEventListener('click', () => toggleOv(false));
-document.getElementById('themeBtn').addEventListener('click', () => {
+const ob = document.getElementById('overviewBtn'); if (ob) ob.addEventListener('click', () => toggleOverview());
+const cb = document.getElementById('closeOverview') || document.getElementById('closeOvBtn'); if (cb) cb.addEventListener('click', () => toggleOverview(false));
+const pb = document.getElementById('prevBtn'); if (pb) pb.addEventListener('click', () => goSlide(cur - 1));
+const nb = document.getElementById('nextBtn'); if (nb) nb.addEventListener('click', () => goSlide(cur + 1));
+const tb = document.getElementById('themeBtn'); if (tb) tb.addEventListener('click', () => {
   document.body.classList.toggle('light');
-  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+  tb.textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
 });
 document.addEventListener('keydown', (e) => {
   if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowRight') goSlide(cur + 1);
   if (e.key === 'ArrowLeft') goSlide(cur - 1);
-  if (e.key === 'g' || e.key === 'G') toggleOv();
-  if (e.key === 'Escape') toggleOv(false);
-  if (e.key === 't' || e.key === 'T') document.getElementById('themeBtn').click();
+  if (e.key === 'g' || e.key === 'G') toggleOverview();
+  if (e.key === 'Escape') toggleOverview(false);
+  if ((e.key === 't' || e.key === 'T') && tb) tb.click();
 });
-document.querySelectorAll('.bug-card').forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
-document.querySelectorAll('.check-item').forEach(el => el.addEventListener('click', () => {
-  el.classList.toggle('done');
-  el.querySelector('.check-box').textContent = el.classList.contains('done') ? '✓' : '';
-}));
 
-function simRet(mode) {
-  if (mode === 'print') {
-    document.getElementById('retOut').textContent = 'Screen prints: 8\nStored value of total: None  (Cannot do total * 2!)';
-  } else {
-    document.getElementById('retOut').textContent = 'Returned value: 8\nStored value of total: 8  (Ready to do total * 2 = 16!)';
-  }
+function runGreet() {
+  const n = document.getElementById('gName').value.trim() || 'Student';
+  const l = document.getElementById('gLang').value.trim() || 'Python';
+  document.getElementById('gOut').textContent = `Salam ${n}! Learning ${l}.`;
 }
+function simRet(mode) {
+  document.getElementById('retSimOut').textContent = mode === 'print'
+    ? 'Screen prints: 8\nSaved value in x: None  → x * 2 crashes with TypeError!'
+    : 'Returned value: 8\nSaved value in x: 8  → x * 2 = 16 ✓';
+}
+const L5_QUIZ = [
+  { q: 'What is stored in x if a function uses print(10) instead of return 10?', opts: ['10', 'None', '"10"'], ans: 1, exp: 'Functions without return automatically return None.' },
+  { q: 'In def greet(name): greet("Ali"), what is "Ali"?', opts: ['Parameter', 'Argument', 'Global'], ans: 1, exp: 'name is the parameter; "Ali" is the argument passed in.' },
+];
+function renderL5Quiz() {
+  document.getElementById('l5QuizBox').innerHTML = L5_QUIZ.map((it, qi) => `
+    <div style="margin-bottom:14px;">
+      <div style="font-weight:700; margin-bottom:8px;">${qi+1}. ${it.q}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">${it.opts.map((o, oi) => `<button class="btn" onclick="checkL5Q(${qi},${oi})">${o}</button>`).join('')}</div>
+      <div id="l5qf_${qi}" style="font-size:13px; margin-top:6px;"></div>
+    </div>`).join('');
+}
+function checkL5Q(qi, oi) {
+  const it = L5_QUIZ[qi]; const el = document.getElementById('l5qf_' + qi);
+  el.innerHTML = oi === it.ans ? `<span style="color:var(--green);">✓ Correct! ${it.exp}</span>` : `<span style="color:var(--red);">✗ Not quite — ${it.exp}</span>`;
+}
+const L5_BUGS = [
+  ['Forgot to call function', 'def hi(): print("Hi")', 'Add hi() below the definition to run it.'],
+  ['print() instead of return', 'total = add(2, 3)  # None', 'Replace print(a+b) with return a + b.'],
+  ['Reading local outside', 'print(local_var)  # NameError', 'Return the value from the function first.'],
+  ['Missing argument', 'greet()  # needs name', 'Pass greet("Ali") or set name="Student".'],
+];
+let l5Open = new Set();
+function renderL5Bugs() {
+  document.getElementById('l5Bugs').innerHTML = L5_BUGS.map((b, i) => `
+    <div class="card ${l5Open.has(i)?'green-top':'red-top'}" style="cursor:pointer;" onclick="toggleL5Bug(${i})">
+      <span class="badge ${l5Open.has(i)?'green':'red'}">${l5Open.has(i)?'FIX REVEALED ✓':'CLICK TO FIX'}</span>
+      <h3 style="margin:8px 0 4px;">${b[0]}</h3>
+      <div class="code-pre" style="padding:8px 10px;">${b[1]}</div>
+      ${l5Open.has(i)?`<p style="color:var(--green); margin-top:8px; font-size:13.5px;"><strong>Fix:</strong> ${b[2]}</p>`:''}
+    </div>`).join('');
+}
+function toggleL5Bug(i) { if (l5Open.has(i)) l5Open.delete(i); else l5Open.add(i); renderL5Bugs(); }
+function runDiscount() {
+  const price = parseFloat(document.getElementById('dcPrice').value) || 0;
+  const disc = parseFloat(document.getElementById('dcDisc').value) || 0;
+  const tax = parseFloat(document.getElementById('dcTax').value) || 0;
+  const after = price * (1 - disc / 100);
+  const total = after * (1 + tax / 100);
+  document.getElementById('dcOut').textContent = `After ${disc}% discount: Rs ${after.toFixed(2)}\nFinal bill (+${tax}% tax): Rs ${total.toFixed(2)}`;
+}
+const L5_ITEMS = [
+  'Define and call a function using def and parentheses ()',
+  'Explain the difference between parameters and arguments',
+  'Use default parameter values cleanly',
+  'Choose return instead of print() when saving results',
+  'Build & test the reusable Discount Calculator'
+];
+let l5Done = new Set();
+function renderL5Check() {
+  document.getElementById('l5Checklist').innerHTML = L5_ITEMS.map((t, i) => `
+    <div class="check-item ${l5Done.has(i)?'done':''}" onclick="toggleL5Check(${i})">
+      <div class="check-box">${l5Done.has(i)?'✓':''}</div><div style="font-size:14px;">${t}</div>
+    </div>`).join('');
+  document.getElementById('l5Progress').textContent = `Completed: ${l5Done.size} / ${L5_ITEMS.length}`;
+}
+function toggleL5Check(i) { if (l5Done.has(i)) l5Done.delete(i); else l5Done.add(i); renderL5Check(); }
 
+renderL5Quiz();
+renderL5Bugs();
+runDiscount();
+renderL5Check();
 goSlide(0);
 </script>
 </body>

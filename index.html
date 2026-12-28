@@ -262,6 +262,47 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
   .repo-toast { left: 12px !important; right: 12px !important; bottom: 12px !important; max-width: none !important; }
 }
 
+
+/* === Quick First-Time Hub Tutorial === */
+.tour-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(5, 12, 16, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px;
+}
+.tour-overlay.hidden { display: none; }
+.tour-card {
+  width: 100%; max-width: 440px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-bright);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.45);
+  animation: toastIn 0.25s ease;
+}
+.tour-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.tour-step { font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: 0.1em; }
+.tour-skip {
+  background: transparent; border: none; color: var(--text-dim);
+  font-family: var(--mono); font-size: 11.5px; cursor: pointer; padding: 3px 6px; border-radius: 5px;
+}
+.tour-skip:hover { color: var(--text); background: rgba(128,128,128,0.12); }
+.tour-card h3 { margin: 0 0 8px; font-size: 19px; color: var(--text); }
+.tour-card p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.tour-dots { display: flex; gap: 6px; align-items: center; }
+.tour-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--border-bright); transition: width 0.2s, background 0.2s; }
+.tour-dot.active { width: 20px; background: var(--cyan); }
+.tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tour-btns { display: flex; gap: 8px; }
+.tour-btn {
+  background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text);
+  padding: 7px 14px; border-radius: 7px; font-family: var(--mono); font-size: 12px; cursor: pointer;
+}
+.tour-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.tour-btn.primary { background: var(--cyan); color: #071418; border-color: var(--cyan); font-weight: 700; }
+.tour-btn.primary:hover { filter: brightness(1.06); color: #071418; }
+
 </style>
 </head>
 <body>
@@ -274,6 +315,7 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
     </div>
     <div class="top-actions">
       <span>LESSONS 1–7 · 7 DECKS · 7 URDU VIDEOS · 1 LAB</span>
+      <button class="chip-btn" id="tourReplayBtn" title="Quick Hub Tour">? Tour</button>
       <button class="chip-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
     </div>
   </header>
@@ -386,27 +428,27 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
       <p><code>for</code> and <code>range()</code>, running totals, <code>while</code> loops, <code>break</code> vs <code>continue</code>, dry-run trace tables, and the Guessing Game.</p>
       <span class="card-link">Open deck →</span>
     </a>
-    <div class="card">
-      <div class="card-top"><div class="card-kicker">LESSON 5 · INTERACTIVE DECK</div><span class="badge">10 slides</span></div>
-      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Functions, Return &amp; Scope</h3></div>
+    <a class="card" href="CIT_Lesson5_Interactive.html">
+      <div class="card-top"><div class="card-kicker">LESSON 5 · INTERACTIVE DECK</div><span class="badge">13 slides</span></div>
+      <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Functions, Return &amp; Scope</h3></div>
       <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
       <p><code>def</code> syntax, parameters vs arguments, <code>return</code> values vs <code>print()</code>, and local vs global variable scope.</p>
-      <div class="card-actions"><a class="card-sub-link" href="CIT_Lesson5_Explainer_Urdu.html">▶ Urdu Video</a><a class="card-link" href="CIT_Lesson5_Interactive.html" style="margin-top:0;">Open deck →</a></div>
-    </div>
-    <div class="card">
-      <div class="card-top"><div class="card-kicker">LESSON 6 · INTERACTIVE DECK</div><span class="badge">10 slides</span></div>
-      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Lists, Tuples &amp; Contact List</h3></div>
+      <span class="card-link">Open deck →</span>
+    </a>
+    <a class="card" href="CIT_Lesson6_Interactive.html">
+      <div class="card-top"><div class="card-kicker">LESSON 6 · INTERACTIVE DECK</div><span class="badge">13 slides</span></div>
+      <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Lists, Tuples &amp; Contact List</h3></div>
       <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
       <p>Ordered collections, positive &amp; negative indexing, <code>append()</code>, tuples inside lists, and the Contact List mini-project.</p>
-      <div class="card-actions"><a class="card-sub-link" href="CIT_Lesson6_Explainer_Urdu.html">▶ Urdu Video</a><a class="card-link" href="CIT_Lesson6_Interactive.html" style="margin-top:0;">Open deck →</a></div>
-    </div>
-    <div class="card">
-      <div class="card-top"><div class="card-kicker">LESSON 7 · INTERACTIVE DECK</div><span class="badge">10 slides</span></div>
-      <div class="card-title-row"><span class="icon-box orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Dictionaries &amp; Sets</h3></div>
+      <span class="card-link">Open deck →</span>
+    </a>
+    <a class="card" href="CIT_Lesson7_Interactive.html">
+      <div class="card-top"><div class="card-kicker">LESSON 7 · INTERACTIVE DECK</div><span class="badge">13 slides</span></div>
+      <div class="card-title-row"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Dictionaries &amp; Sets</h3></div>
       <div class="mini-tags"><span class="mini-tag has-deck">Slides</span><span class="mini-tag has-video">▶ Urdu Video</span><span class="mini-tag has-lab">Playground</span></div>
       <p>Key-value lookup, <code>.get()</code> vs <code>KeyError</code>, removing duplicates with <code>set()</code>, empty <code>set()</code> trap, and the Grade Tracker.</p>
-      <div class="card-actions"><a class="card-sub-link" href="CIT_Lesson7_Explainer_Urdu.html">▶ Urdu Video</a><a class="card-link" href="CIT_Lesson7_Interactive.html" style="margin-top:0;">Open deck →</a></div>
-    </div>
+      <span class="card-link">Open deck →</span>
+    </a>
   </div>
 
   <footer>
@@ -452,6 +494,73 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
       });
     }
   })();
+</script>
+
+<!-- Quick 4-step First-Time Tutorial -->
+<div class="tour-overlay hidden" id="tourOverlay" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tour-card">
+    <div class="tour-top">
+      <span class="tour-step" id="tourStep">STEP 1 / 4</span>
+      <button class="tour-skip" id="tourSkip">Skip tour ×</button>
+    </div>
+    <h3 id="tourTitle">Pick Any Lesson Card</h3>
+    <p id="tourBody">Click any Lesson 1–7 card to open its interactive slide deck with live examples, quizzes, and bug spotters.</p>
+    <div class="tour-foot">
+      <div class="tour-dots" id="tourDots"></div>
+      <div class="tour-btns">
+        <button class="tour-btn" id="tourPrev">← Back</button>
+        <button class="tour-btn primary" id="tourNext">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const STEPS = [
+    { t: 'Pick Any Lesson Card', b: 'Click any Lesson 1–7 card to open its interactive slide deck with live examples, quizzes, and bug spotters.' },
+    { t: 'Navigate Inside Slides', b: 'Use ← / → to move slides, press G for the slide grid, T for Light/Dark mode, and click ▶ Video (Urdu) anytime.' },
+    { t: 'Urdu Visual Explainers', b: 'Each lesson includes a multi-part Urdu voiceover player with Roman Urdu & اردو subtitles, speed control, and auto-advance.' },
+    { t: 'Practice in the Playground', b: 'Open the Playground to run coding challenges and mini-projects right in your browser—zero installation required.' }
+  ];
+  const overlay = document.getElementById('tourOverlay');
+  const titleEl = document.getElementById('tourTitle');
+  const bodyEl = document.getElementById('tourBody');
+  const stepEl = document.getElementById('tourStep');
+  const dotsEl = document.getElementById('tourDots');
+  const prevBtn = document.getElementById('tourPrev');
+  const nextBtn = document.getElementById('tourNext');
+  const skipBtn = document.getElementById('tourSkip');
+  const replayBtn = document.getElementById('tourReplayBtn');
+  let i = 0;
+
+  function render() {
+    stepEl.textContent = 'STEP ' + (i + 1) + ' / ' + STEPS.length;
+    titleEl.textContent = STEPS[i].t;
+    bodyEl.textContent = STEPS[i].b;
+    dotsEl.innerHTML = STEPS.map((_, idx) => '<span class="tour-dot' + (idx === i ? ' active' : '') + '"></span>').join('');
+    prevBtn.style.visibility = i === 0 ? 'hidden' : 'visible';
+    nextBtn.textContent = i === STEPS.length - 1 ? 'Got it ✓' : 'Next →';
+  }
+  function closeTour() {
+    overlay.classList.add('hidden');
+    try { localStorage.setItem('pfh_tour_seen', '1'); } catch (e) {}
+  }
+  function openTour() {
+    i = 0; render(); overlay.classList.remove('hidden');
+  }
+  prevBtn.addEventListener('click', () => { if (i > 0) { i--; render(); } });
+  nextBtn.addEventListener('click', () => { if (i < STEPS.length - 1) { i++; render(); } else closeTour(); });
+  skipBtn.addEventListener('click', closeTour);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeTour(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closeTour();
+  });
+  if (replayBtn) replayBtn.addEventListener('click', openTour);
+
+  try {
+    if (localStorage.getItem('pfh_tour_seen') !== '1') openTour();
+  } catch (e) { openTour(); }
+})();
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 7 — Dictionaries & Sets (Interactive Slides)</title>
+<title>Lesson 7 — Dictionaries &amp; Sets (Interactive Slides)</title>
 <style>
   :root {
     --bg: #0b161b;
@@ -252,30 +252,6 @@
   .ov-num { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
   .ov-title { font-size: 13.5px; font-weight: 600; margin-top: 4px; }
 
-  .lab-box { background: var(--bg-input); border: 1px solid var(--border-bright); border-radius: 10px; padding: 16px 18px; margin-top: 12px; }
-  .lab-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .lab-input { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 7px 11px; border-radius: 6px; font-family: var(--mono); font-size: 13px; width: 90px; }
-  .lab-btn { background: var(--cyan-soft); border: 1px solid var(--cyan); color: var(--cyan); padding: 7px 14px; border-radius: 6px; font-family: var(--mono); font-size: 12.5px; cursor: pointer; font-weight: 600; }
-  .lab-btn:hover { background: var(--cyan); color: #071418; }
-  .lab-out { font-family: var(--mono); font-size: 13px; color: var(--green); margin-top: 10px; background: rgba(82,209,143,0.08); padding: 10px 12px; border-radius: 6px; border: 1px solid rgba(82,209,143,0.22); white-space: pre-wrap; }
-  .bug-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; cursor: pointer; transition: border-color 0.15s; }
-  .bug-card:hover { border-color: var(--orange); }
-  .bug-card .fix { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--green); font-size: 13px; }
-  .bug-card.open .fix { display: block; }
-  .check-list { display: grid; gap: 8px; margin-top: 10px; }
-  .check-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .check-item.done { border-color: rgba(82,209,143,0.45); background: rgba(82,209,143,0.08); }
-  .check-box { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--border-bright); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--green); flex-shrink: 0; }
-  .footer-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-top: 1px solid var(--border); background: var(--bg-elev); gap: 12px; }
-  .nav-btn { background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text); padding: 8px 16px; border-radius: 7px; font-family: var(--mono); font-size: 12px; cursor: pointer; }
-  .nav-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
-  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .overview { position: fixed; inset: 0; background: rgba(7,15,19,0.92); z-index: 500; padding: 30px; overflow-y: auto; display: none; }
-  .overview.open { display: block; }
-  .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-width: 1100px; margin: 18px auto 0; }
-  .ov-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; text-align: left; color: var(--text); }
-  .ov-card:hover, .ov-card.active { border-color: var(--cyan); background: var(--cyan-soft); }
-
 /* === Responsive Tablet & Mobile Polish === */
 html, body { max-width: 100vw; overflow-x: hidden; }
 pre, .code-pre, .code-box, code { word-break: break-word; }
@@ -319,117 +295,272 @@ table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max
     </div>
     <div class="top-right">
       <a class="icon-btn" href="index.html" title="Back to Course Hub">← Hub</a>
-      <a class="icon-btn" href="CIT_Lesson7_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 7 Urdu Visual Explainer">▶ Video (Urdu)</a>
+      <a class="icon-btn" href="CIT_Lesson7_Explainer_Urdu.html" style="border-color:rgba(82,209,143,0.4); color:#7fd8a9;" title="Watch Lesson 7 Urdu Visual Explainers">▶ Video (Urdu)</a>
       <button class="icon-btn" id="overviewBtn" title="Slide Overview (G)">G · Grid</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Theme (T)">☀ Light</button>
-      <span class="counter" id="slideCounter">01 / 10</span>
+      <span class="counter" id="slideCounter">01 / 13</span>
     </div>
   </header>
 
   <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
 
   <main class="stage">
-<section class="slide active" data-title="Welcome & Roadmap">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-title="Welcome &amp; Roadmap">
       <div class="hero">
         <span class="hero-badge">LESSON 7 · DICTIONARIES &amp; SETS</span>
         <h1>Dictionaries &amp; <span class="accent">Sets</span><br>Smart Lookups &amp; Unique Data</h1>
-        <p class="lead">Master key-value lookup, safe <code>.get()</code>, removing duplicates with <code>set()</code>, and the Grade Tracker.</p>
-      </div>
-    </section>
-<section class="slide" data-title="Why Dictionaries?">
-      <div class="kicker">CONCEPT 01</div><h2>Look Up by Name Instead of Number</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
-        <div class="card"><strong>List (Harder to Read)</strong><pre class="code">s = ["Ali", 92, "Karachi"]
-print(s[1])  # What is 1?</pre></div>
-        <div class="card"><strong style="color:var(--cyan);">Dictionary (Self-Documenting)</strong><pre class="code">s = {"name": "Ali", "marks": 92}
-print(s["marks"])  # 92</pre></div>
-      </div>
-    </section>
-<section class="slide" data-title="Dictionary Syntax">
-      <div class="kicker">CONCEPT 02</div><h2>Key → Value Pairs</h2>
-      <pre class="code">student = {
-    "name": "Ayesha",
-    "course": "Python",
-    "marks": 95
-}</pre>
-      <p style="color:var(--text-muted); margin-top:10px;">Dictionaries use <strong>curly braces <code>{ }</code></strong> with <code>key: value</code> pairs separated by commas.</p>
-    </section>
-<section class="slide" data-title="Safe .get() Lab">
-      <div class="kicker">CRITICAL SAFETY</div><h2><code>.get()</code> vs <code>KeyError</code></h2>
-      <div class="lab-box">
-        <div style="font-family:var(--mono); font-size:13px; margin-bottom:10px;">student = {"name": "Ali", "marks": 92}</div>
-        <div class="lab-row">
-          <button class="lab-btn" onclick="tryDict('marks')">Try .get("marks")</button>
-          <button class="lab-btn" onclick="tryDict('city')">Try .get("city", "N/A")</button>
-          <button class="lab-btn" style="border-color:var(--red); color:var(--red);" onclick="tryDict('crash')">Try ["city"]</button>
+        <p>Your final Python Foundations lesson! Look up values by meaningful names instead of numbers, remove duplicates instantly with sets, and build the Student Grade Tracker.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goSlide(1)">Start Lesson →</button>
+          <button class="btn btn-orange" onclick="goSlide(11)">Jump to Grade Tracker</button>
+          <button class="btn" onclick="toggleOverview()">View All 13 Slides</button>
         </div>
-        <div class="lab-out" id="dictOut">Test safe lookup vs KeyError!</div>
+      </div>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="card cyan-top"><h3>1. Dictionaries</h3><p>Key → value pairs <code>{}</code> &amp; safe <code>.get()</code> lookup.</p></div>
+        <div class="card orange-top"><h3>2. Looping</h3><p><code>.keys()</code>, <code>.values()</code>, and <code>.items()</code>.</p></div>
+        <div class="card cyan-top"><h3>3. Sets</h3><p>Unique items, empty <code>set()</code> trap &amp; set math.</p></div>
+        <div class="card green-top"><h3>4. Capstone</h3><p>Interactive Student Grade Tracker &amp; graduation!</p></div>
+      </div>
+      <div class="takeaway"><strong>Warm-Up Thought:</strong> A dictionary works like your phone's contacts: you search by <strong>name</strong> (key) to get the <strong>number</strong> (value)—never by memorizing slot #47!</div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-title="Why Dictionaries?">
+      <div>
+        <div class="eyebrow">02 · READABLE LOOKUPS</div>
+        <h1 class="slide-title">Name Lookup Beats Index Numbers</h1>
+        <p class="slide-sub">Compare reading a list index vs reading a dictionary key.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card red-top">
+          <span class="badge red">LIST (HARD TO GUESS)</span>
+          <div class="code-pre">student = [<span class="str">"Ali"</span>, <span class="num">92</span>, <span class="str">"Karachi"</span>]
+print(student[<span class="num">1</span>])  <span class="cm"># Age? Marks? ID?</span></div>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">DICTIONARY (CRYSTAL CLEAR ✓)</span>
+          <div class="code-pre">student = {<span class="str">"name"</span>: <span class="str">"Ali"</span>, <span class="str">"marks"</span>: <span class="num">92</span>}
+print(student[<span class="str">"marks"</span>])  <span class="cm"># 92!</span></div>
+        </div>
       </div>
     </section>
-<section class="slide" data-title="Updating & Looping">
-      <div class="kicker">CONCEPT 03</div><h2>Updating &amp; Looping with <code>.items()</code></h2>
-      <pre class="code">student["marks"] = 98     # Update value
-student["city"] = "KHI"   # Add new key
-for k, v in student.items():
-    print(k, "→", v)</pre>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-title="Dictionary Syntax &amp; Updates">
+      <div>
+        <div class="eyebrow">03 · KEY → VALUE PAIRS</div>
+        <h1 class="slide-title">Creating &amp; Updating Dictionaries</h1>
+        <p class="slide-sub">Dictionaries use curly braces <code>{ }</code> with unique keys mapped to values via colons <code>:</code>.</p>
+      </div>
+      <div class="card cyan-top">
+        <div class="code-pre">student = {
+    <span class="str">"name"</span>: <span class="str">"Ayesha"</span>,
+    <span class="str">"marks"</span>: <span class="num">88</span>
+}
+student[<span class="str">"marks"</span>] = <span class="num">95</span>     <span class="cm"># Update existing key</span>
+student[<span class="str">"city"</span>] = <span class="str">"KHI"</span>   <span class="cm"># Add a brand-new key</span></div>
+      </div>
     </section>
-<section class="slide" data-title="Sets & Duplicates">
-      <div class="kicker">CONCEPT 04</div><h2>Sets Remove Duplicates Automatically</h2>
-      <pre class="code">raw = ["Ali", "Sara", "Ali", "Zain", "Sara"]
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-title="Safe .get() vs KeyError">
+      <div>
+        <div class="eyebrow">04 · CRASH-PROOF LOOKUPS</div>
+        <h1 class="slide-title">Safe <code>.get()</code> vs <code>KeyError</code></h1>
+        <p class="slide-sub">Asking for a missing key with <code>[]</code> crashes your program. Always use <code>.get(key, default)</code> when unsure.</p>
+      </div>
+      <div class="card orange-top">
+        <div class="code-pre" style="margin-bottom:12px;">student = {<span class="str">"name"</span>: <span class="str">"Ali"</span>, <span class="str">"marks"</span>: <span class="num">92</span>}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-primary" onclick="tryDict('marks')">.get("marks")</button>
+          <button class="btn btn-primary" onclick="tryDict('city')">.get("city", "N/A")</button>
+          <button class="btn" style="border-color:var(--red); color:var(--red);" onclick="tryDict('crash')">student["city"]</button>
+        </div>
+        <div class="code-pre" id="dictOut">Click any button above to test safe lookup vs KeyError!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-title="Looping Through Dictionaries">
+      <div>
+        <div class="eyebrow">05 · DICTIONARIES + LOOPS</div>
+        <h1 class="slide-title"><code>.keys()</code> · <code>.values()</code> · <code>.items()</code></h1>
+        <p class="slide-sub">Three clean ways to loop over any dictionary.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card cyan-top"><h3><code>.keys()</code></h3><p>Gives every key name (<code>"Ali"</code>, <code>"Sara"</code>).</p></div>
+        <div class="card orange-top"><h3><code>.values()</code></h3><p>Gives every value (<code>88</code>, <code>94</code>).</p></div>
+        <div class="card green-top"><h3><code>.items()</code></h3><p>Gives both <code>key, val</code> together!</p></div>
+      </div>
+      <div class="card cyan-top" style="margin-top:12px;">
+        <div class="code-pre"><span class="kw">for</span> name, score <span class="kw">in</span> grades.items():
+    print(<span class="str">f"{name} scored {score}"</span>)</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-title="Sets &amp; Removing Duplicates">
+      <div>
+        <div class="eyebrow">06 · UNIQUE COLLECTIONS</div>
+        <h1 class="slide-title">Sets Remove Duplicates Automatically</h1>
+        <p class="slide-sub">Convert any list to a <code>set()</code> to keep only unique items instantly.</p>
+      </div>
+      <div class="card green-top">
+        <div class="code-pre">raw = [<span class="str">"Ali"</span>, <span class="str">"Sara"</span>, <span class="str">"Ali"</span>, <span class="str">"Zain"</span>, <span class="str">"Sara"</span>]
 unique = set(raw)
-print(unique)  # {'Ali', 'Sara', 'Zain'}</pre>
+print(unique)  <span class="cm"># {'Ali', 'Sara', 'Zain'}</span></div>
+      </div>
+      <div class="takeaway"><strong>Remember:</strong> Sets are <strong>unordered</strong>—you cannot index them with <code>unique[0]</code>.</div>
     </section>
-<section class="slide" data-title="Empty set() Trap">
-      <div class="kicker">WATCH OUT</div><h2>The Empty <code>set()</code> Trap</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
-        <div class="card"><strong style="color:var(--orange);"><code>empty = {}</code></strong><p>Creates an empty <strong>dictionary</strong>, NOT a set!</p></div>
-        <div class="card"><strong style="color:var(--green);"><code>empty = set()</code></strong><p>Creates a real empty <strong>set</strong>.</p></div>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-title="Empty set() Trap">
+      <div>
+        <div class="eyebrow">07 · FAMOUS PYTHON TRAP</div>
+        <h1 class="slide-title">The Empty <code>set()</code> Trap</h1>
+        <p class="slide-sub">Don't let empty curly braces fool you!</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card red-top">
+          <span class="badge red">EMPTY DICT, NOT SET!</span>
+          <div class="code-pre">x = {}
+print(type(x))  <span class="cm"># &lt;class 'dict'&gt;</span></div>
+        </div>
+        <div class="card green-top">
+          <span class="badge green">REAL EMPTY SET ✓</span>
+          <div class="code-pre">y = set()
+print(type(y))  <span class="cm"># &lt;class 'set'&gt;</span></div>
+        </div>
       </div>
     </section>
-<section class="slide" data-title="Grade Tracker Project">
-      <div class="kicker">CAPSTONE MINI-PROJECT</div><h2>Student Grade Tracker</h2>
-      <pre class="code">grades = {"Ali": 88, "Sara": 94, "Zain": 79}
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-title="Set Math Operations">
+      <div>
+        <div class="eyebrow">08 · SET OPERATIONS</div>
+        <h1 class="slide-title">Union · Intersection · Difference</h1>
+        <p class="slide-sub">Compare two groups in a single character.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card cyan-top"><h3><code>a | b</code></h3><p><strong>Union:</strong> all unique items from both sets.</p></div>
+        <div class="card orange-top"><h3><code>a &amp; b</code></h3><p><strong>Intersection:</strong> items present in BOTH sets.</p></div>
+        <div class="card green-top"><h3><code>a - b</code></h3><p><strong>Difference:</strong> items only in <code>a</code>.</p></div>
+      </div>
+      <div class="card cyan-top" style="margin-top:12px;">
+        <div class="code-pre">a = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>}
+b = {<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>}
+print(a | b)  <span class="cm"># {1, 2, 3, 4}</span>
+print(a &amp; b)  <span class="cm"># {2, 3}</span>
+print(a - b)  <span class="cm"># {1}</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-title="4 Collections Cheat Sheet">
+      <div>
+        <div class="eyebrow">09 · COMPLETE CHEAT SHEET</div>
+        <h1 class="slide-title">List vs Tuple vs Dict vs Set</h1>
+        <p class="slide-sub">Pick the right Python collection every time.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card cyan-top"><h3>List <code>[]</code></h3><p>Ordered, mutable, allows duplicates.</p></div>
+        <div class="card orange-top"><h3>Tuple <code>()</code></h3><p>Ordered, immutable (locked pairs).</p></div>
+        <div class="card green-top"><h3>Dict <code>{k:v}</code></h3><p>Key → value lookup, unique keys.</p></div>
+        <div class="card cyan-top"><h3>Set <code>set()</code></h3><p>Unordered, unique values only.</p></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-title="Quick Drill: Output">
+      <div>
+        <div class="eyebrow">10 · CHECKPOINT</div>
+        <h1 class="slide-title">Quick Drill: Predict the Output</h1>
+        <p class="slide-sub">Check your dictionary &amp; set knowledge.</p>
+      </div>
+      <div class="card orange-top" id="l7QuizBox"></div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" data-title="4 Common Dict/Set Bugs">
+      <div>
+        <div class="eyebrow">11 · COMMON MISTAKES</div>
+        <h1 class="slide-title">Spot &amp; Fix the 4 Dict &amp; Set Bugs</h1>
+        <p class="slide-sub">Click each card to reveal the fix.</p>
+      </div>
+      <div class="grid-2-eq" id="l7Bugs"></div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-title="Live Grade Tracker Capstone">
+      <div>
+        <div class="eyebrow">12 · CAPSTONE PROJECT</div>
+        <h1 class="slide-title">Interactive Student Grade Tracker</h1>
+        <p class="slide-sub">Add students and scores—Python computes the class average and top scorer instantly.</p>
+      </div>
+      <div class="grid-2-eq">
+        <div class="card cyan-top">
+          <span class="badge cyan">PYTHON CODE</span>
+          <div class="code-pre">grades = {<span class="str">"Ali"</span>: <span class="num">88</span>, <span class="str">"Sara"</span>: <span class="num">94</span>, <span class="str">"Zain"</span>: <span class="num">79</span>}
 avg = sum(grades.values()) / len(grades)
-print(f"Class Average: {avg:.1f}")  # 87.0</pre>
-    </section>
-<section class="slide" data-title="Bug Spotter">
-      <div class="kicker">PRACTICE</div><h2>Click Each Card to Reveal the Fix</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
-        <div class="bug-card"><strong>1. KeyError crash</strong><br><code>d["missing"]</code><div class="fix">Use <code>d.get("missing", "N/A")</code>.</div></div>
-        <div class="bug-card"><strong>2. Empty set mistake</strong><br><code>s = {}</code><div class="fix">Always write <code>s = set()</code>.</div></div>
-        <div class="bug-card"><strong>3. Indexing a set</strong><br><code>my_set[0]</code> crashes<div class="fix">Sets are unordered — loop over them or convert to <code>list()</code>.</div></div>
-        <div class="bug-card"><strong>4. Duplicate keys</strong><br><code>{"a": 1, "a": 2}</code><div class="fix">Keys must be unique; the later value overwrites the first.</div></div>
+top = max(grades, key=grades.get)
+print(<span class="str">f"Avg: {avg:.1f}, Top: {top}"</span>)</div>
+        </div>
+        <div class="card orange-top">
+          <span class="badge orange">LIVE TRACKER</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+            <input id="gtName" type="text" placeholder="Student name" style="flex:1; min-width:110px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
+            <input id="gtScore" type="number" placeholder="0–100" min="0" max="100" style="width:80px; padding:7px 9px; border-radius:6px; border:1px solid var(--border-bright); background:var(--bg-input); color:var(--text);">
+            <button class="btn btn-primary" onclick="addGrade()">Save</button>
+          </div>
+          <div class="code-pre" id="gtOut" style="font-size:12.5px; line-height:1.55;"></div>
+        </div>
       </div>
     </section>
-<section class="slide" data-title="Course Complete!">
-      <div class="kicker">🎉 CONGRATULATIONS</div><h2>Python Foundations Complete!</h2>
-      <div class="check-list">
-        <div class="check-item"><div class="check-box"></div>I can store &amp; look up data with dictionaries</div>
-        <div class="check-item"><div class="check-box"></div>I use <code>.get()</code> to prevent <code>KeyError</code></div>
-        <div class="check-item"><div class="check-box"></div>I can remove duplicates with <code>set()</code></div>
-        <div class="check-item"><div class="check-box"></div>I completed Lessons 1–7!</div>
+
+    <!-- SLIDE 13 -->
+    <section class="slide" data-title="Course Complete!">
+      <div>
+        <div class="eyebrow">13 · 🎉 CONGRATULATIONS</div>
+        <h1 class="slide-title">Python Foundations Complete!</h1>
+        <p class="slide-sub" id="l7Progress">Completed: 0 / 5</p>
       </div>
-      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="lab-btn" href="CIT_Lesson7_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 7 Urdu Video</a>
-        <a class="lab-btn" href="CIT_Python_Playground_W4_W10.html" style="text-decoration:none;">&lt;/&gt; Open Playground</a>
+      <div id="l7Checklist" style="display:grid; gap:9px;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a class="btn btn-primary" href="CIT_Lesson7_Explainer_Urdu.html" style="text-decoration:none;">▶ Watch Lesson 7 Urdu Videos</a>
+        <a class="btn btn-orange" href="CIT_Python_Playground_W4_W10.html" style="text-decoration:none;">&lt;/&gt; Open Playground</a>
+        <a class="btn" href="index.html" style="text-decoration:none;">← Back to Hub</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer-nav">
-    <button class="nav-btn" id="prevBtn">← Prev</button>
-    <span style="font-family:var(--mono); font-size:11.5px; color:var(--text-dim);">← / → Navigate · G Grid · T Theme</span>
-    <button class="nav-btn" id="nextBtn">Next →</button>
-  </footer>
+  
+
+  
+
+  <nav class="navbar">
+    <button class="btn btn-sm" id="prevBtn" onclick="prevSlide()">← Previous</button>
+    <span class="nav-hint">Shortcuts: ← / → navigate · G grid · T theme</span>
+    <button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </nav>
+
 </div>
 
-<div class="overview" id="overviewModal">
-  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
-    <strong style="font-family:var(--mono); letter-spacing:0.1em; color:var(--cyan);">SLIDE OVERVIEW · PYTHON FOUNDATIONS · LESSON 7</strong>
-    <button class="nav-btn" id="closeOvBtn">✕ Close (Esc)</button>
+<!-- Overview Modal -->
+<div class="modal-bg" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;">Slide Overview — Lesson 3 (13 Slides)</h3>
+      <button class="icon-btn" onclick="toggleOverview()">✕ Close</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
   </div>
-  <div class="ov-grid" id="ovGrid"></div>
 </div>
+
+
+
+
 
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
@@ -437,52 +568,119 @@ let cur = 0;
 function goSlide(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-  document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-  document.getElementById('progressFill').style.width = (((cur + 1) / slides.length) * 100) + '%';
-  document.getElementById('prevBtn').disabled = cur === 0;
-  document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+  document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+  const pb = document.getElementById('prevBtn'), nb = document.getElementById('nextBtn');
+  if (pb) pb.disabled = cur === 0;
+  if (nb) nb.disabled = cur === slides.length - 1;
 }
-function renderOverview() {
-  document.getElementById('ovGrid').innerHTML = slides.map((s, i) => `
-    <button class="ov-card ${i===cur?'active':''}" onclick="goSlide(${i}); toggleOv(false);">
-      <div style="font-family:var(--mono); font-size:11px; color:var(--orange);">SLIDE ${String(i+1).padStart(2,'0')}</div>
-      <div style="font-weight:700; margin-top:4px; font-size:14px;">${s.dataset.title || 'Slide '+(i+1)}</div>
-    </button>`).join('');
-}
-function toggleOv(force) {
-  const ov = document.getElementById('overviewModal');
+function toggleOverview(force) {
+  const ov = document.getElementById('overview') || document.getElementById('overviewModal');
+  if (!ov) return;
   const open = force !== undefined ? force : !ov.classList.contains('open');
   ov.classList.toggle('open', open);
-  if (open) renderOverview();
+  const grid = document.getElementById('overviewGrid') || document.getElementById('ovGrid');
+  if (open && grid) grid.innerHTML = slides.map((s, i) => `
+    <button class="ov-card ${i===cur?'active':''}" onclick="goSlide(${i}); toggleOverview(false);">
+      <div class="ov-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="ov-title">${s.dataset.title || 'Slide '+(i+1)}</div>
+    </button>`).join('');
 }
-document.getElementById('prevBtn').addEventListener('click', () => goSlide(cur - 1));
-document.getElementById('nextBtn').addEventListener('click', () => goSlide(cur + 1));
-document.getElementById('overviewBtn').addEventListener('click', () => toggleOv());
-document.getElementById('closeOvBtn').addEventListener('click', () => toggleOv(false));
-document.getElementById('themeBtn').addEventListener('click', () => {
+const ob = document.getElementById('overviewBtn'); if (ob) ob.addEventListener('click', () => toggleOverview());
+const cb = document.getElementById('closeOverview') || document.getElementById('closeOvBtn'); if (cb) cb.addEventListener('click', () => toggleOverview(false));
+const pb = document.getElementById('prevBtn'); if (pb) pb.addEventListener('click', () => goSlide(cur - 1));
+const nb = document.getElementById('nextBtn'); if (nb) nb.addEventListener('click', () => goSlide(cur + 1));
+const tb = document.getElementById('themeBtn'); if (tb) tb.addEventListener('click', () => {
   document.body.classList.toggle('light');
-  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
+  tb.textContent = document.body.classList.contains('light') ? '☾ Dark' : '☀ Light';
 });
 document.addEventListener('keydown', (e) => {
   if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowRight') goSlide(cur + 1);
   if (e.key === 'ArrowLeft') goSlide(cur - 1);
-  if (e.key === 'g' || e.key === 'G') toggleOv();
-  if (e.key === 'Escape') toggleOv(false);
-  if (e.key === 't' || e.key === 'T') document.getElementById('themeBtn').click();
+  if (e.key === 'g' || e.key === 'G') toggleOverview();
+  if (e.key === 'Escape') toggleOverview(false);
+  if ((e.key === 't' || e.key === 'T') && tb) tb.click();
 });
-document.querySelectorAll('.bug-card').forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
-document.querySelectorAll('.check-item').forEach(el => el.addEventListener('click', () => {
-  el.classList.toggle('done');
-  el.querySelector('.check-box').textContent = el.classList.contains('done') ? '✓' : '';
-}));
 
 function tryDict(k) {
-  if (k === 'marks') document.getElementById('dictOut').textContent = 'student.get("marks") → 92';
-  else if (k === 'city') document.getElementById('dictOut').textContent = 'student.get("city", "N/A") → "N/A"  (Safe, no crash!)';
-  else document.getElementById('dictOut').textContent = 'student["city"] → KeyError: "city"  (Program crashed!)';
+  const el = document.getElementById('dictOut');
+  if (k === 'marks') el.textContent = 'student.get("marks") → 92  ✓';
+  else if (k === 'city') el.textContent = 'student.get("city", "N/A") → "N/A"  (Safe, no crash!)';
+  else el.textContent = 'student["city"] → KeyError: "city"  (Program crashed!)';
 }
+const L7_QUIZ = [
+  { q: 'What is type({}) in Python?', opts: ['set', 'dict', 'list'], ans: 1, exp: 'Empty curly braces create a dict; use set() for an empty set.' },
+  { q: 'What does {1, 2, 2, 3} & {2, 3, 4} return?', opts: ['{1, 2, 3, 4}', '{2, 3}', '{1}'], ans: 1, exp: '& finds the intersection (common items).' },
+];
+function renderL7Quiz() {
+  document.getElementById('l7QuizBox').innerHTML = L7_QUIZ.map((it, qi) => `
+    <div style="margin-bottom:14px;">
+      <div style="font-weight:700; margin-bottom:8px;">${qi+1}. ${it.q}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">${it.opts.map((o, oi) => `<button class="btn" onclick="checkL7Q(${qi},${oi})">${o}</button>`).join('')}</div>
+      <div id="l7qf_${qi}" style="font-size:13px; margin-top:6px;"></div>
+    </div>`).join('');
+}
+function checkL7Q(qi, oi) {
+  const it = L7_QUIZ[qi]; const el = document.getElementById('l7qf_' + qi);
+  el.innerHTML = oi === it.ans ? `<span style="color:var(--green);">✓ Correct! ${it.exp}</span>` : `<span style="color:var(--red);">✗ Not quite — ${it.exp}</span>`;
+}
+const L7_BUGS = [
+  ['KeyError crash', 'student["missing"]', 'Use student.get("missing", "N/A").'],
+  ['Empty set mistake', 's = {}  # makes a dict!', 'Always write s = set().'],
+  ['Indexing a set', 'my_set[0]  # TypeError', 'Sets are unordered — loop or convert to list().'],
+  ['Duplicate dict keys', '{"a": 1, "a": 2}', 'Keys must be unique; the last value wins.'],
+];
+let l7Open = new Set();
+function renderL7Bugs() {
+  document.getElementById('l7Bugs').innerHTML = L7_BUGS.map((b, i) => `
+    <div class="card ${l7Open.has(i)?'green-top':'red-top'}" style="cursor:pointer;" onclick="toggleL7Bug(${i})">
+      <span class="badge ${l7Open.has(i)?'green':'red'}">${l7Open.has(i)?'FIX REVEALED ✓':'CLICK TO FIX'}</span>
+      <h3 style="margin:8px 0 4px;">${b[0]}</h3>
+      <div class="code-pre" style="padding:8px 10px;">${b[1]}</div>
+      ${l7Open.has(i)?`<p style="color:var(--green); margin-top:8px; font-size:13.5px;"><strong>Fix:</strong> ${b[2]}</p>`:''}
+    </div>`).join('');
+}
+function toggleL7Bug(i) { if (l7Open.has(i)) l7Open.delete(i); else l7Open.add(i); renderL7Bugs(); }
+const grades = { Ali: 88, Sara: 94, Zain: 79 };
+function renderGrades() {
+  const entries = Object.entries(grades);
+  const avg = entries.reduce((s, [,v]) => s + v, 0) / entries.length;
+  const top = entries.reduce((a, b) => (b[1] > a[1] ? b : a));
+  document.getElementById('gtOut').textContent =
+    entries.map(([k,v]) => `${k}: ${v}`).join('\n') +
+    `\n──────────────\nAverage: ${avg.toFixed(1)} | Top: ${top[0]} (${top[1]})`;
+}
+function addGrade() {
+  const n = document.getElementById('gtName').value.trim();
+  const s = parseFloat(document.getElementById('gtScore').value);
+  if (!n || isNaN(s) || s < 0 || s > 100) return;
+  grades[n] = s;
+  document.getElementById('gtName').value = '';
+  document.getElementById('gtScore').value = '';
+  renderGrades();
+}
+const L7_ITEMS = [
+  'Create and update dictionaries with key-value pairs',
+  'Prevent KeyError crashes using .get(key, default)',
+  'Loop cleanly with .keys(), .values(), and .items()',
+  'Use set() to remove duplicates and avoid the {} trap',
+  'Completed all 7 Python Foundations lessons!'
+];
+let l7Done = new Set();
+function renderL7Check() {
+  document.getElementById('l7Checklist').innerHTML = L7_ITEMS.map((t, i) => `
+    <div class="check-item ${l7Done.has(i)?'done':''}" onclick="toggleL7Check(${i})">
+      <div class="check-box">${l7Done.has(i)?'✓':''}</div><div style="font-size:14px;">${t}</div>
+    </div>`).join('');
+  document.getElementById('l7Progress').textContent = `Completed: ${l7Done.size} / ${L7_ITEMS.length}`;
+}
+function toggleL7Check(i) { if (l7Done.has(i)) l7Done.delete(i); else l7Done.add(i); renderL7Check(); }
 
+renderL7Quiz();
+renderL7Bugs();
+renderGrades();
+renderL7Check();
 goSlide(0);
 </script>
 </body>
